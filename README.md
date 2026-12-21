@@ -1,6 +1,6 @@
 # Radeon Studio by EjderG
 
-Windows x64 · Stable 2.0.3
+Windows x64 · Stable 2.0.4
 
 İmzalı güncelleme bileşenleri. Güncellemeleri Radeon Studio içinde **Hakkında → Güncellemeler** bölümünden denetleyin. 2.0.2 ve sonraki sürümlerde Git veya GitHub hesabı gerekmez.
 
