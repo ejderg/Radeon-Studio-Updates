@@ -1,0 +1,8 @@
+*
+!/.gitignore
+!/README.md
+!/channels/
+!/channels/stable.json
+!/channels/beta.json
+!/objects/
+!/objects/*.bin
