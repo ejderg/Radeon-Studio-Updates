@@ -10,3 +10,5 @@
 !/channels/linux-stable.json
 !/channels/linux-beta.json
 !/.gitattributes
+
+!/channels/linux-previous.json

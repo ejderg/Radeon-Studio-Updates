@@ -1,6 +1,6 @@
 # Radeon Studio by EjderG
 
-Windows x64 · Stable 4.0.1 · Linux x86_64 Önizleme 4.0.1
+Windows x64 · Stable 4.0.2 · Linux x86_64 Önizleme 4.0.2
 
 İmzalı Windows ve Linux güncelleme bileşenleri. Linux önizlemesi FFmpeg, FFprobe ve OpenSSL gerektirir. Güncellemeleri Radeon Studio içinde **Hakkında → Güncellemeler** bölümünden denetleyin. 2.0.2 ve sonraki sürümlerde Git veya GitHub hesabı gerekmez.
 
