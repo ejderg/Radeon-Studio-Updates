@@ -7,3 +7,6 @@
 !/objects/
 !/objects/*.bin
 !/channels/previous.json
+!/channels/linux-stable.json
+!/channels/linux-beta.json
+!/.gitattributes
