@@ -1,7 +1,23 @@
 # Radeon Studio by EjderG
 
-Windows x64 · Stable 4.0.1 · Linux x86_64 Önizleme 4.0.1
+**Windows x64 · Stable 4.5.0 | Linux x86_64 · Preview 4.5.0**
 
-İmzalı Windows ve Linux güncelleme bileşenleri. Linux önizlemesi FFmpeg, FFprobe ve OpenSSL gerektirir. Güncellemeleri Radeon Studio içinde **Hakkında → Güncellemeler** bölümünden denetleyin. 2.0.2 ve sonraki sürümlerde Git veya GitHub hesabı gerekmez.
+Bu depo, Radeon Studio için dijital imzalı Windows ve Linux güncelleme bileşenlerini barındırır.
 
-Signed Windows and Linux updates. Linux preview requires FFmpeg, FFprobe and OpenSSL. Use the built-in updater. No standalone installer is hosted here.
+Güncellemeleri uygulama içerisindeki **Hakkında → Güncellemeler** bölümünden denetleyebilirsiniz.
+
+Güncelleme güvenliği RSA dijital imzaları ve SHA-256 bütünlük doğrulaması ile sağlanır.
+
+Linux önizlemesi FFmpeg, FFprobe ve OpenSSL gerektirir.
+
+2.0.2 ve sonraki sürümlerde Git veya GitHub hesabı gerekmez.
+
+---
+
+This repository hosts digitally signed Windows and Linux update components for Radeon Studio.
+
+Updates are managed through the built-in updater with RSA signature and SHA-256 integrity verification.
+
+Linux Preview requires FFmpeg, FFprobe and OpenSSL.
+
+No standalone installers are hosted in this repository.
