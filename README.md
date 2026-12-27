@@ -1,11 +1,11 @@
-# Radeon Studio by EjderG
+﻿# Radeon Studio by EjderG
 
-**Windows x64 · Stable 5.1.0 | Linux x86_64 · Stable 5.1.0**
+**Windows x64 · Stable 5.2.0 | Linux x86_64 · Stable 5.2.0**
 
 Bu depo, Radeon Studio için dijital imzalı Windows ve Linux ikili güncelleme bileşenlerini barındırır (kaynak kod içermez).
 
-- **Windows x64 5.1.0 Stable:** Flutter Dart AOT + Rust `RadeonEngine+ EG` (AVX-512 / AsyncPipe / Akıllı Zamanlayıcı), 165 Hz+ çerçevesiz 2.5D Soft Liquid Glass arayüz, SVT-AV1 Essential 4.3.1 Pro ve çoklu kodek optimizasyonları.
-- **Linux x86_64 5.1.0 Stable:** Rust SIMD + 1 MB `AsyncPipe` yerel motoru (`radeon_studio_native.so`), otomatik VA-API (AV1 / HEVC 10-bit / H.264) sürücü doğrulaması, ONNX Runtime oturum önbelleği (`ORT_ENABLE_ALL`), Exact Frame Reuse ve çok çekirdekli kodek optimizasyonları.
+- **Windows x64 5.2.0 Stable:** Flutter Dart AOT + Rust `RadeonEngine+ EG` (AVX-512 / AsyncPipe / Akıllı Zamanlayıcı), 165 Hz+ çerçevesiz 2.5D Soft Liquid Glass arayüz, SVT-AV1 Essential 4.3.1 Pro ve çoklu kodek optimizasyonları.
+- **Linux x86_64 5.2.0 Stable:** Rust SIMD + 1 MB `AsyncPipe` yerel motoru (`radeon_studio_native.so`), otomatik VA-API (AV1 / HEVC 10-bit / H.264) sürücü doğrulaması, ONNX Runtime oturum önbelleği (`ORT_ENABLE_ALL`), Exact Frame Reuse ve çok çekirdekli kodek optimizasyonları.
 
 Güncellemeleri uygulama içerisindeki **Hakkında → Güncellemeler** bölümünden denetleyebilirsiniz.
 
@@ -22,3 +22,4 @@ Updates are managed through the built-in updater with RSA digital signatures and
 Linux Stable requires FFmpeg, FFprobe, and OpenSSL.
 
 No standalone installers or source files are hosted in this repository.
+
