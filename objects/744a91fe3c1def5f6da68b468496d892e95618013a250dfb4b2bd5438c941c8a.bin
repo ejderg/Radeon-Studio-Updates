@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export LD_LIBRARY_PATH="$HERE/lib:${LD_LIBRARY_PATH:-}"
+export RADEON_DESKTOP_ROOT="$HERE"
+# Match Windows 1-3 ms Skia GPU fast path: Mesa multi-threaded GL command dispatch
+export MESA_GLTHREAD="${MESA_GLTHREAD:-true}"
+# Match Windows HighPerformancePreference on hybrid AMD discrete GPU laptops
+if [[ -z "${DRI_PRIME:-}" ]] && [[ -e /dev/dri/renderD129 ]]; then
+  for v in /sys/class/drm/card*/device/vendor; do
+    if [[ -f "$v" ]] && grep -qi "0x1002" "$v"; then
+      export DRI_PRIME=1
+      break
+    fi
+  done
+fi
+exec "$HERE/radeon_studio" "$@"
