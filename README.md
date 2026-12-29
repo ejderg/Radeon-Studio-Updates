@@ -1,6 +1,6 @@
 # Radeon Studio by EjderG
 
-**v6.13.0 Stable · Windows x64 & Linux x86_64**  
+**v6.13.0 Stable · Windows x64 & Linux x86_64**
 **Copyright © 2025–2026 EjderG (EjderGörkem). Tüm Hakları Saklıdır / All Rights Reserved.**
 
 > **Türkçe** · [English ↓](#english)
@@ -31,28 +31,78 @@
 
 ---
 
-## İndirme ve Kurulum (v6.13.0)
+## İndirme ve kurulum · 6.13.0
 
-### Windows x64 (Tek Tık Kurulum)
-1. **`RadeonStudio-Setup-v6.13.0-Win64.exe`** dosyasını indirin:
-   - [RadeonStudio-Setup-v6.13.0-Win64.exe (v6.13.0)](https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/RadeonStudio-Setup-v6.13.0-Win64.exe)
-2. Kurulum dosyasını çalıştırın — FFmpeg, SVT-AV1 Essential, DirectML ve ONNX modelleri tek kurulumda hazır gelir.
+**Kurulum düzeltmesi · Derleme 61300**
+Sürüm numarası değişmedi. Uygulama güncel görünse bile eski kurulum paketinde kalan hatalar için aşağıdaki adımları kullanın. Önce açık işleri bitirin ve uygulamayı kapatın.
 
-### Linux x86_64 (Tek Satır Kurulum)
-Sistemde `ffmpeg`, `ffprobe` ve `openssl` kurulu olmalıdır:
+### Windows x64
+
+[RadeonStudio-Setup-v6.13.0-Win64.exe](https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/RadeonStudio-Setup-v6.13.0-Win64.exe) · [SHA-256](https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/RadeonStudio-Setup-v6.13.0-Win64.exe.sha256)
+
+Kurulum paketi, imzalı 6.13.0 kanalındaki dosyalarla eşitlendi. Artık boş kuyruk dosyası kurmuyor. Windows'ta uygulama zaten çalışıyor ve güncelse yeniden kurulum gerekmez. Eski paketi kullandıysanız düzeltilmiş dosyayı indirip Radeon Studio için ayrılmış kurulum klasörünü seçin.
+
+### Linux x86_64
+
+[Linux paketi](https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/Radeon-Studio-Linux-x86_64-v6.13.0.tar.gz) · [SHA-256](https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/Radeon-Studio-Linux-x86_64-v6.13.0.tar.gz.sha256)
+
+**`/usr/local/bin/radeon_studio: Böyle bir dosya ya da dizin yok`** hatası için [sistem geneli kurulum](#linux-system) bloğunu çalıştırın. Artık başlatıcı sembolik bağlantıyı izleyerek uygulamayı /opt/radeon-studio içinde bulur. Eski arşivi tekrar kullanmayın.
+
+**Gereksinimler** — glibc 2.34 veya üzeri, GTK 3, EGL, OpenGL ES, FFmpeg, FFprobe ve OpenSSL. Linux Mint 21/22 ve Ubuntu 22.04/24.04 için eksik paketleri şu komutla kurabilirsiniz.
+
 ```bash
-curl -fsSL https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/Radeon-Studio-Linux-x86_64-v6.13.0.tar.gz -o /tmp/rs.tar.gz && mkdir -p ~/RadeonStudio && tar -xzf /tmp/rs.tar.gz -C ~/RadeonStudio --strip-components=1 && ~/RadeonStudio/install-desktop.sh
+sudo apt update && sudo apt install -y curl ffmpeg openssl libgtk-3-0 libegl1 libgles2 libgl1 libgl1-mesa-dri
 ```
-Sistem geneli kurulum (`/opt/radeon-studio`, `udev` DRM ve `systemd --user`):
+
+Aşağıdaki iki yöntemden birini seçin. Bloklar bağımsızdır ve indirilen arşivin SHA-256 özetini doğrular.
+
+<a id="linux-system"></a>
+
+#### Sistem geneli kurulum veya onarım
+
+Bloğun tamamını normal kullanıcı terminaline yapıştırın. Betik, sistem dosyaları için sudo izni ister. Kullanıcı hizmeti oturum sahibine kurulur. Önceden kullanıcı kurulumu yapmanız gerekmez.
+
 ```bash
-sudo ~/RadeonStudio/install-system.sh
+(
+  set -eu
+  tmp="$(mktemp -d)"
+  trap 'rm -rf -- "${tmp:?}"' EXIT
+  curl -fL --retry 3 "https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/Radeon-Studio-Linux-x86_64-v6.13.0.tar.gz" -o "$tmp/studio.tar.gz"
+  printf '%s  %s\n' "188e6456df25ce7b1af12a18fcb76226f26b7c9842d89f2f9440a6ce33236eb2" "$tmp/studio.tar.gz" | sha256sum -c -
+  tar -xzf "$tmp/studio.tar.gz" -C "$tmp"
+  "$tmp/radeon-studio-linux/install-system.sh"
+  if [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/radeon-studio.desktop" ]; then
+    /opt/radeon-studio/install-desktop.sh
+  fi
+)
 ```
+
+Yeni bir terminalde `radeon-studio` komutunu çalıştırın. Hedefi kontrol etmek için `readlink -f /usr/local/bin/radeon-studio` komutu `/opt/radeon-studio/radeon-studio` döndürmelidir. Sistem genelinde kurulu dosyaları değiştirmek için aynı bloğu tekrar çalıştırın.
+
+<a id="linux-user"></a>
+
+#### Yalnızca mevcut kullanıcı için kurulum
+
+```bash
+(
+  set -eu
+  tmp="$(mktemp -d)"
+  trap 'rm -f -- "$tmp/studio.tar.gz" && rmdir -- "$tmp"' EXIT
+  curl -fL --retry 3 "https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/Radeon-Studio-Linux-x86_64-v6.13.0.tar.gz" -o "$tmp/studio.tar.gz"
+  printf '%s  %s\n' "188e6456df25ce7b1af12a18fcb76226f26b7c9842d89f2f9440a6ce33236eb2" "$tmp/studio.tar.gz" | sha256sum -c -
+  mkdir -p "$HOME/RadeonStudio"
+  tar -xzf "$tmp/studio.tar.gz" -C "$HOME/RadeonStudio" --strip-components=1
+  "$HOME/RadeonStudio/install-desktop.sh"
+)
+```
+
+Uygulamalar menüsünden veya `"$HOME/RadeonStudio/radeon-studio"` komutuyla başlatın. Bu yöntem /usr/local/bin altında komut oluşturmaz.
 
 ---
 
-## Sürüm Geçerliliği & Güvenlik
-- **Zorunlu Minimum Sürüm:** **`v6.13.0`** (`build 61300`). `v6.13.0` altındaki tüm eski sürümler kullanılamaz; açılışta zorunlu olarak **`v6.13.0`** sürümüne güncelleme ister.
-- **İmza Doğrulama:** Tüm güncelleme kanalları RSA-2048 (`SHA-256`) ile imzalanır ve dosya bütünlüğü doğrulanır.
+## Sürüm ve imza doğrulaması
+
+- **6.13.0 · 61300** — Güncelleme kanalları RSA-3072 ve SHA-256 ile doğrulanır.
 - **Yasal Haklar:** Bu depo yalnızca derlenmiş yayın dosyalarını ve imzalı güncelleme kanallarını barındırır; kaynak kodu içermez. Tüm hakları **EjderG (EjderGörkem)** adına saklıdır ([LICENSE](LICENSE), [COPYRIGHT.txt](COPYRIGHT.txt)).
 
 ---
@@ -81,15 +131,15 @@ sudo ~/RadeonStudio/install-system.sh
 - **Customization & Integrations:**
   - 38 built-in themes, 3D surface finishes & HSL **Theme Studio**, instant **Turkish / English** language switching, and **Discord Rich Presence** (`Encoding...` / `Recording...`).
 
-### Download & Install (`v6.13.0 Stable`)
+### Download and install · 6.13.0
 
-- **Windows x64 (One-Click Installer — includes FFmpeg, SVT-AV1 Essential, DirectML & ONNX models):**  
-  Download and run [`RadeonStudio-Setup-v6.13.0-Win64.exe`](https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/RadeonStudio-Setup-v6.13.0-Win64.exe)
-- **Linux x86_64 (One-Line Install — requires `ffmpeg`, `ffprobe`, `openssl`):**
-  ```bash
-  curl -fsSL https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/Radeon-Studio-Linux-x86_64-v6.13.0.tar.gz -o /tmp/rs.tar.gz && mkdir -p ~/RadeonStudio && tar -xzf /tmp/rs.tar.gz -C ~/RadeonStudio --strip-components=1 && ~/RadeonStudio/install-desktop.sh
-  ```
+**Installer fix · Build 61300.** The version is unchanged. Close the application before reinstalling.
 
-### Version Validity & License
-- **Mandatory Minimum Version:** **`v6.13.0`** (`build 61300`). Versions older than `v6.13.0` are locked from running and require updating to **`v6.13.0`** via the built-in updater.
-- **Copyright:** Proprietary software. All rights reserved by **EjderG (EjderGörkem)** ([LICENSE](LICENSE), [COPYRIGHT.txt](COPYRIGHT.txt)). This repository hosts compiled release artifacts and RSA-2048 signed update manifests only (no source code).
+- **Windows x64** — [Download the installer](https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/RadeonStudio-Setup-v6.13.0-Win64.exe) · [SHA-256](https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/RadeonStudio-Setup-v6.13.0-Win64.exe.sha256). The installer now matches the signed channel and no longer includes an empty queue. Select a dedicated Radeon Studio folder.
+- **Linux x86_64** — [Download the archive](https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/Radeon-Studio-Linux-x86_64-v6.13.0.tar.gz) · [SHA-256](https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/Radeon-Studio-Linux-x86_64-v6.13.0.tar.gz.sha256). The launcher resolves symbolic links. The package targets glibc 2.34 or later and requires GTK 3, EGL, GLES, FFmpeg, FFprobe and OpenSSL.
+- **System installation or repair** — Run the entire [system block](#linux-system) as your regular user, then run `radeon-studio`. It downloads and verifies the archive without requiring a user installation. The service belongs to your desktop account.
+- **Per-user installation** — Run the [user block](#linux-user) and launch from the application menu or with `"$HOME/RadeonStudio/radeon-studio"`. Choose one installation method.
+
+### License
+
+- **Copyright:** Proprietary software. All rights reserved by **EjderG (EjderGörkem)** ([LICENSE](LICENSE), [COPYRIGHT.txt](COPYRIGHT.txt)). This repository hosts compiled release artifacts and RSA-3072 signed update manifests only (no source code).

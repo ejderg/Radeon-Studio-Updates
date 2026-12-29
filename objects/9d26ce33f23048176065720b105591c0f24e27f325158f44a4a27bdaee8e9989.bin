@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+script="$(readlink -e -- "${BASH_SOURCE[0]}")" || exit 1
+HERE="$(dirname -- "$script")"
+if [[ ! -x "$HERE/radeon_studio" || ! -f "$HERE/lib/libradeon_engine_eg.so" || ! -f "$HERE/data/icudtl.dat" ]]; then
+  printf 'Radeon Studio: Eksik kurulum veya çalıştırma izni yok (%s).\n' "$HERE" >&2
+  exit 1
+fi
+appdir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+mkdir -p "$appdir"
+launcher="$(printf '%s' "$HERE/radeon-studio" | sed -e 's/[%]/%%/g' -e 's/["`$]/\\\\&/g')"
+cat > "$appdir/radeon-studio.desktop" <<DESK
+[Desktop Entry]
+Type=Application
+Name=Radeon Studio by EjderG
+X-GNOME-FullName=Radeon Studio by EjderG (Copyright © 2025-2026 EjderG / EjderGörkem)
+Comment=Pure Rust + Flutter AOT Video Encoding, AI Upscaling & Screen Recorder Pro — All Rights Reserved
+Exec="$launcher"
+Path=$HERE
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+DESK
+chmod +x "$appdir/radeon-studio.desktop"
+echo "Radeon Studio masaüstü menüsüne eklendi: $appdir/radeon-studio.desktop"

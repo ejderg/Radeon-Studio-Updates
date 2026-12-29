@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -euo pipefail
+script="$(readlink -e -- "${BASH_SOURCE[0]}")" || exit 1
+HERE="$(dirname -- "$script")"
+if [[ ! -x "$HERE/radeon_studio" || ! -f "$HERE/lib/libradeon_engine_eg.so" || ! -f "$HERE/data/icudtl.dat" ]]; then
+  printf 'Radeon Studio: Eksik kurulum veya çalıştırma izni yok (%s).\n' "$HERE" >&2
+  exit 1
+fi
+TARGET="/opt/radeon-studio"
+if (( EUID == 0 )) && [[ -n "${SUDO_USER:-}" && "$SUDO_USER" != root ]]; then
+  user_id="$(id -u -- "$SUDO_USER")"
+  exec sudo -H -u "$SUDO_USER" -- env XDG_RUNTIME_DIR="/run/user/$user_id" bash "$script"
+fi
+admin=()
+if (( EUID != 0 )); then
+  admin=(sudo)
+  sudo -v
+fi
+echo "[1/4] Sistem geneline kuruluyor: $TARGET ..."
+"${admin[@]}" install -d -m 0755 /usr/local/bin /usr/share/licenses/radeon-studio /usr/share/applications /etc/udev/rules.d
+if [[ "$HERE" != "$TARGET" ]]; then
+  if [[ -L "$TARGET" ]]; then
+    echo "Hedef bir sembolik bağlantı: $TARGET" >&2
+    exit 1
+  fi
+  files=(radeon-studio radeon_studio install-desktop.sh install-system.sh studio-release.json radeon_studio_product.json Publisher.pem studio.ico LICENSE COPYRIGHT.txt THIRD_PARTY_NOTICES.txt compat/radeon_studio_product.json lib data)
+  for item in "${files[@]}"; do
+    if [[ ! -e "$HERE/$item" || -L "$HERE/$item" ]]; then
+      printf 'Eksik veya geçersiz dosya: %s\n' "$item" >&2
+      exit 1
+    fi
+  done
+  "${admin[@]}" install -d -m 0755 "$TARGET"
+  (cd -- "$HERE" && tar -cf - -- "${files[@]}") | "${admin[@]}" tar --no-same-owner --no-same-permissions -xf - -C "$TARGET"
+fi
+"${admin[@]}" chmod 0755 "$TARGET/radeon-studio" "$TARGET/radeon_studio" "$TARGET/install-desktop.sh" "$TARGET/install-system.sh"
+"${admin[@]}" ln -sfnT "$TARGET/radeon-studio" /usr/local/bin/radeon-studio
+"${admin[@]}" install -m 0644 "$TARGET/LICENSE" "$TARGET/COPYRIGHT.txt" "$TARGET/THIRD_PARTY_NOTICES.txt" /usr/share/licenses/radeon-studio/
+
+echo "[2/4] Sistem masaüstü kısayolu oluşturuluyor..."
+"${admin[@]}" tee /usr/share/applications/radeon-studio.desktop >/dev/null <<DESK
+[Desktop Entry]
+Type=Application
+Name=Radeon Studio by EjderG
+X-GNOME-FullName=Radeon Studio by EjderG (Copyright © 2025-2026 EjderG / EjderGörkem)
+Comment=Pure Rust + Flutter AOT Video Encoding, AI Upscaling & Screen Recorder Pro — All Rights Reserved
+Exec=/usr/local/bin/radeon-studio
+Path=/opt/radeon-studio
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+DESK
+
+echo "[3/4] AMD Radeon DRM/VA-API udev erişim kuralı ekleniyor..."
+"${admin[@]}" tee /etc/udev/rules.d/99-radeon-studio-drm.rules >/dev/null <<UDEV
+# Grant video/render group seamless VA-API / KMS access to AMD Radeon GPUs (vendor 0x1002)
+SUBSYSTEM=="drm", KERNEL=="renderD*", ATTRS{vendor}=="0x1002", GROUP="render", MODE="0660"
+SUBSYSTEM=="drm", KERNEL=="card*", ATTRS{vendor}=="0x1002", GROUP="video", MODE="0660"
+UDEV
+"${admin[@]}" udevadm control --reload-rules 2>/dev/null || true
+
+echo "[4/4] Kullanıcı systemd arka plan servisi (--tray) hazırlanıyor..."
+if (( EUID == 0 )); then
+  echo "Sistem kurulumu tamamlandı. Kullanıcı hizmeti root hesabında etkinleştirilmedi."
+  exit 0
+fi
+mkdir -p "$HOME/.config/systemd/user"
+cat > "$HOME/.config/systemd/user/radeon-studio.service" <<UNIT
+[Unit]
+Description=Radeon Studio by EjderG (Background Tray & Instant Replay Service)
+After=graphical-session.target pipewire.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/radeon-studio --tray
+WorkingDirectory=/opt/radeon-studio
+Environment=MESA_GLTHREAD=true
+IOSchedulingClass=best-effort
+IOSchedulingPriority=0
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target
+UNIT
+if ! systemctl --user daemon-reload || ! systemctl --user enable radeon-studio.service; then
+  echo "Kullanıcı hizmeti etkinleştirilemedi. Grafik oturumunda systemctl --user enable radeon-studio.service çalıştırın." >&2
+fi
+echo "Tamamlandı! Başlatmak için: radeon-studio"
