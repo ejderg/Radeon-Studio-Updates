@@ -1,26 +1,18 @@
-﻿# Radeon Studio by EjderG
+# Radeon Studio by EjderG
 
-**Windows x64 · Stable 5.3.0 | Linux x86_64 · Stable 5.3.0**
+**6.3.0 · Windows x64 ve Linux x86_64 · Kararlı sürüm**
 
-Bu depo, Radeon Studio için dijital imzalı Windows ve Linux ikili güncelleme bileşenlerini barındırır (kaynak kod içermez).
+Güncellemeyi uygulamada **Hakkında → Güncellemeler** bölümünden yükleyebilirsiniz. GitHub hesabı veya Git kurulumu gerekmez.
 
-- **Windows x64 5.3.0 Stable:** Flutter Dart AOT + Rust `RadeonEngine+ EG` (AVX-512 / AsyncPipe / Akıllı Zamanlayıcı), 165 Hz+ çerçevesiz 2.5D Soft Liquid Glass arayüz, SVT-AV1 Essential 4.3.1 Pro ve çoklu kodek optimizasyonları.
-- **Linux x86_64 5.3.0 Stable:** Rust SIMD + 1 MB `AsyncPipe` yerel motoru (`radeon_studio_native.so`), otomatik VA-API (AV1 / HEVC 10-bit / H.264) sürücü doğrulaması, ONNX Runtime oturum önbelleği (`ORT_ENABLE_ALL`), Exact Frame Reuse ve çok çekirdekli kodek optimizasyonları.
+## 6.3.0
 
-Güncellemeleri uygulama içerisindeki **Hakkında → Güncellemeler** bölümünden denetleyebilirsiniz.
+- **Windows** — RIFE ve büyütme aşamalarında kare kopyalama azaltıldı. Uyumlu işlemcilerde FP16 dönüşümleri F16C kullanıyor. 12 iş parçacıklı Ryzen sistemlerde eşzamanlı SVT-AV1, büyütme ve RIFE işlemleri için otomatik iş parçacığı dağılımı güncellendi.
+- **Linux** — RIFE giriş tamponları yeniden kullanılıyor. FFmpeg ile X11 ve KMS kaydında son 30, 60 veya 120 saniye kaydedilebiliyor. Bu özellik wf-recorder ile kullanılamaz.
+- **Kayıt** — Anlık Tekrar son bölümün kapanmasını bekler. Tamamlanan kaydın süresi dosyadan okunur.
+- **Sürüm bilgisi** — Uygulama ve güncelleme kanallarında 6.3.0 sürümü 60300 derleme numarasıyla yayımlandı.
 
-Güncelleme güvenliği RSA-3072 dijital imzaları ve SHA-256 bütünlük doğrulaması ile sağlanır.
+## Dağıtım
 
-Linux sürümü FFmpeg, FFprobe ve OpenSSL gerektirir.
+Bu depo yalnızca imzalı güncelleme bildirimlerini ve ikili paket parçalarını barındırır. Kurulum dosyaları ve kaynak kod içermez. Güncelleyici RSA imzasını ve SHA-256 dosya özetlerini doğrular. Önceki kararlı sürüm 6.2.0’dır.
 
----
-
-This repository hosts digitally signed Windows and Linux binary update components for Radeon Studio (no source code).
-
-Updates are managed through the built-in updater with RSA digital signatures and SHA-256 integrity verification.
-
-Linux Stable requires FFmpeg, FFprobe, and OpenSSL.
-
-No standalone installers or source files are hosted in this repository.
-
-
+Linux için FFmpeg, FFprobe ve OpenSSL gerekir.
