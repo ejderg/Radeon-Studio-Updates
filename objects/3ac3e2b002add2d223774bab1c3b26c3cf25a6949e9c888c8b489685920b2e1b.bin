@@ -1,0 +1,531 @@
+{
+  "name": "Radeon Studio",
+  "creator": "EjderG",
+  "version": "6.8.0",
+  "channel": "Stable",
+  "releases": [
+    {
+      "version": "6.8.0",
+      "date": "2026-12-29",
+      "title": "Tam Stüdyo Paketi: Çoklu Ses İzi Kaydı, Sürükle-Bırak, Sistem Tepsisi, Hızlı Klip Kesici, Klasör İzleme, Görsel Trim & Pro F1 Rehberi (Win + Linux)",
+      "changes": [
+        "Çoklu Ses İzi Kaydı (Multi-Track Audio): Ekran kaydında Masaüstü Sesi (İz 1) ve Mikrofon (İz 2) artık kurgu yazılımları (DaVinci Resolve / Premiere) için MKV/MP4 içine iki bağımsız kanal olarak kaydedilebilir.",
+        "Yerel Sürükle-Bırak (Drag & Drop) ve Sistem Tepsisi (Win32 + GTK3): Dosya ve klasörleri doğrudan pencereye bırakarak kuyruğa ekleyin; Anlık Tekrar veya kayıt sürerken uygulamayı sistem tepsisine küçültün.",
+        "Görsel Kırpma (Trim) + İnteraktif Kayıt Bölgesi Seçici + Hızlı Klip Kesici: Saniye ve piksel yazmadan fareyle bölge/zaman seçin; kayıtları kayıpsız (-c copy, <1 sn) veya Discord <10 MB (+ otomatik pano kopyalama) olarak anında kesin.",
+        "Klasör İzleme (Watch Folder), Kuyruk Bitimi Güç Eylemleri (Ses / Uyku / Kapat), AI Model Yöneticisi (ONNX), gerçek yerel işletim sistemi saat dilimi ve Wayland grim/Hyprland desteği eklendi.",
+        "Profesyonel F1 Teknik Rehberi hem Windows (AMF/DXGI/DirectML) hem Linux (VA-API/Wayland/Mesa GLThread) için 1 tıkla uygulanabilen Uzman Reçeteleriyle yenilendi."
+      ]
+    },
+    {
+      "version": "6.7.0",
+      "date": "2026-12-29",
+      "title": "Yeni Nesil Sıvı Cam Kapsüller, 34 Tema Yenilemesi, Sabit Kare Hızı (CFR) Kilidi & Güçlendirilmiş Ekran Kaydedici Pro (Win + Linux)",
+      "changes": [
+        "Sıvı Cam kapsüller ve animasyon motoru yükseltildi: hıza duyarlı optik ışık taraması, alt kromatik yansıma, geliştirilmiş kritik sönümlü yay fiziği (60 Hz ve 165 Hz'de 1–3 ms akıcılık), yay tabanlı kart/buton kaldırma ve pürüzsüz tema/diyalog geçişleri eklendi.",
+        "34 yerleşik temanın tamamı yenilendi: Titanium Atelier & Porcelain Studio Amiral temaları galeri filtresine eklendi, tüm koyu ve açık temalarda kontrast, yüzey derinliği ve tipografi dengesi iyileştirildi.",
+        "Uygulama geneli UI/GUI düzeltmeleri (Windows + Linux): üst başlık kırpılması giderildi, yan menü aç/kapa taşma hatası çözüldü, masaüstü metin seçimi/kopyalama aktifleştirildi, açılır menü kontrastı güçlendirildi, teknik açıklama tercihi (hints) kalıcı hale getirildi ve kısayol atama penceresi Sıvı Cam tasarımına geçirildi.",
+        "Encode (mevcut FPS değerine dokunmadan) ve Ekran Kaydedici Pro sabit kare hızı (CFR) kilidine alındı; ekran kaydediciye yüksek işlem önceliği, 4096 paket mux tamponu, aresample=async=1 dudak-senkronu, 120–240 FPS AMF hız modu, MKV çökme-korumalı yazım, tek pencere ekran görüntüsü ve Linux Wayland SIGINT güvenli sonlandırma eklendi."
+      ]
+    },
+    {
+      "version": "6.6.0",
+      "date": "2026-12-29",
+      "title": "Windows & Linux %100 Birebir UI/Animasyon/Motor Optimizasyon Eşitliği (4 MB Linux Boru, VA-API, Mesa GLThread, Canlı VU Meter)",
+      "changes": [
+        "Linux motor optimizasyonları Windows ile birebir eşitlendi: 4 MB Linux çekirdek borusu (F_SETPIPE_SZ), yüksek öncelik (setpriority), tam çapraz platform FFmpeg/FFprobe çözümleme, AMD Radeon VA-API donanım kodlama/çözme (AV1/HEVC/H.264) ve Zen 4/5 AVX-512 Paralel GOP tam etkin.",
+        "Linux arayüzü, 3D Sıvı Cam animasyonları ve GUI Windows ile birebir aynı hale getirildi: Mesa çoklu iş parçacıklı OpenGL (MESA_GLTHREAD=true) + hibrit AMD GPU DRI_PRIME=1 hızlandırması, Linux PipeWire/PulseAudio Canlı Ses Seviyesi (VU Meter) ve tüm ayar kontrolleri eşitlendi.",
+        "Linux .tar.gz paketi artık doğrudan POSIX 0755 çalıştırma izinleriyle gelir ve açılış motor günlüğü güncel sürümü dinamik olarak bildirir."
+      ]
+    },
+    {
+      "version": "6.5.0",
+      "date": "2026-12-29",
+      "title": "Linux %100 Saf Rust + Flutter AOT (0 Python · 1-3 ms), CFR + BT.709 QG2 Tam Uyum, Canlı VU Meter & Pencere Yakalama",
+      "changes": [
+        "Linux %100 Saf Rust + Yerel Flutter GTK3 AOT mimarisine geçirildi: sıfır Python, Windows ile birebir aynı 3D Sıvı Cam arayüz, 34 tema, 1-3 ms akıcılık, Ekran Kaydedici Pro ve RSA-imzalı otomatik güncelleme (linux-aot-stable) + eski dosya temizliği.",
+        "Ekran Kaydedici Pro artık sabit kare hızı (CFR 60.000 FPS) ve açık BT.709 yayın-yasal TV aralığı (64–940) ile kayıt alır; Paralel GOP CPU kodlayıcılarına da yayın-yasal sınırlayıcı eklenerek Quality Guardian 2.0 %100 Doğrulandı sonucu garantilendi.",
+        "Ekran Kaydedici Pro’ya Canlı Ses Seviyesi Göstergesi (WASAPI Masaüstü + Mikrofon gerçek zamanlı dB VU Meter, diğer sekmelerde %0 CPU/RAM) ve Tek Pencere Yakalama (Window Capture · Windows + Linux) eklendi."
+      ]
+    },
+    {
+      "version": "6.4.0",
+      "date": "2026-12-29",
+      "title": "Windows + Linux Ekran Kaydedici Pro Fix & WASAPI Loopback, Otomatik Eski Dosya Temizliği",
+      "changes": [
+        "Kritik Ekran Kaydedici düzeltmesi (Windows): AMD RDNA 3/4 AMF sürücülerinde 10-bit (p010le) AV1/HEVC kayıtlarının AMF_ERROR 10 (QVBR) ile çökmesi kökten çözüldü — 10-bit AMF artık donanım CQP + bitdepth 10 (+ HEVC main10) kullanır.",
+        "Saf Rust Doğal Windows WASAPI Loopback eklendi: Stereo Mix veya sanal ses kablosu gerekmeden tüm kulaklık, hoparlör ve HDMI/DP çıkışlarından sıfır gecikmeli masaüstü/oyun sesi kaydı (sessizlikte saat kilitli A/V senkronu ile).",
+        "Windows & Linux Ekran Kaydedici tam yükseltme: akıllı çok katmanlı otomatik yedekleme (DXGI → GDI / 10-bit → 8-bit / donanım → CPU), Anlık Tekrar başlangıç sağlık denetimi + hata tanılama, Linux PipeWire/PulseAudio varsayılan çıkış (.monitor) algılama, Wayland wf-recorder 10-bit/bölge desteği ve Linux çoklu-GPU AMD DRM (/sys/class/drm) seçimi.",
+        "Otomatik Güncelleme Temizliği (Windows + Linux): yeni sürüm kurulduğunda eski sürümden düşen gereksiz dosyalar, eski Python/Setup kalıntıları ve yarım kalmış geçici güncelleme klasörleri kullanıcı projelerine ve modellere dokunulmadan otomatik silinir."
+      ]
+    },
+    {
+      "version": "6.3.0",
+      "date": "2026-12-29",
+      "title": "Video işleme ve kayıt güvenilirliği",
+      "changes": [
+        "RIFE ve büyütme aşamaları aynı kare belleğini paylaşır. FP16 dönüşümlerinde desteklenen işlemcilerde F16C kullanılır.",
+        "Ryzen 12 iş parçacıklı sistemlerde SVT-AV1 ve eşzamanlı RIFE ile büyütme için otomatik işlemci bütçesi güncellendi.",
+        "Anlık Tekrar, son bölüm kapanana kadar bekler. Kayıt süresi dosyadan okunur. Birleştirme başarısız olduğunda kayıt parçaları korunur.",
+        "Paket, uygulama ve güncelleme sürümleri eşitlendi."
+      ]
+    },
+    {
+      "version": "6.2.0",
+      "date": "2026-12-29",
+      "title": "1.57 ms 165 Hz İş İstasyonu 3D Arayüz, Ekran Kaydedici Pro (Win+Linux), 34 Tema ve Minimum RAM",
+      "changes": [
+        "Kare süresi P95 26.58 ms → 1.57 ms (Build 0.5 ms · GPU 1.6 ms) seviyesine indirildi: RX 9070 XT yüksek performans GPU kilidi, Skia hızlı yol, ayrılmış UI iş parçacığı, 60→5 stratejik RepaintBoundary ve sıfır Opacity saveLayer ile gerçek 165 Hz+ akıcılık sağlandı.",
+        "Çalışma RAM kullanımı 197.8 MB → 81 MB (-%59) ve özel bellek 459 MB → 275 MB seviyesine düşürüldü (8 MB görüntü önbelleği, boşta Rust FRAME_POOL temizliği ve otomatik çalışma kümesi budama).",
+        "Yeni sade, çerçevesiz (sıfır outline) 2026 İş İstasyonu 3D tasarımı ve genişletilmiş 3D Sıvı Cam Kapsüller (31+ ayar ve ekran kaydedici kontrolünde).",
+        "Saf Rust + Flutter Ekran Kaydedici Pro (Windows DXGI/GDI + AMF ve Linux X11/KMS + VA-API): Anlık Tekrar tamponu (30/60/120 sn), kayıpsız Duraklat/Devam, küresel kısayollar, 16:9/21:9/9:16 Dikey/1:1/Özel Bölge kırpma, çift ses mikseri + kazanç + stüdyo gürültü engelleme, canlı disk alanı ve bölüm işaretleri (.chapters.txt). FFmpeg 8 -thread_queue_size hatası hem Windows hem Linux’ta giderildi.",
+        "Tüm temalar güncellendi ve 2 yepyeni amiral gemisi tema eklendi: Titanium Atelier · Amiral (koyu mimari lüks) ve Porcelain Studio · Amiral (aydınlık seramik iş istasyonu) — toplam 34 tema."
+      ]
+    },
+    {
+      "version": "6.1.1",
+      "date": "2026-12-28",
+      "title": "Apple 60/165 Hz Sıfır-Lag Arayüz ve 4K Fused DirectML F16C Motor Hızlandırması",
+      "changes": [
+        "Arayüz lagı tasarım ve 3D derinlik korunarak tamamen giderildi: HoverLift, SilkScroll, Capsule ve canlı CPU/GPU/Codec sayaçları bağımsız RepaintBoundary katmanlarına alındı; sekme/bölüm geçişlerindeki Opacity saveLayer kopyaları GPU kompozitör FadeTransition ile değiştirildi; eco modu salınımı ve gereksiz tam-pencere tema animasyonları kaldırıldı.",
+        "4K FPS düşüşü kökten çözüldü: Zen 4/5 donanım F16C+AVX2 SIMD FP16 dönüştürücü (50× hızlı), 4K Fused FP16→P010LE/NV12 yolu (kare başı 200+ MB ara bellek kopyası sıfırlandı), sıfır-kopya Arc<RgbFrame>, RDNA 4 16 GB tek-geçişli 4K DirectML statik-şekil + 3 eşzamanlı oturum ile 1080p→4K 2× hızı 13 FPS → 30+ FPS seviyesine çıkarıldı.",
+        "Güncelleme kanalları (v4.5–v6.1) Base64 zarf ve Studio.Update.exe izinli yol uyumluluğuyla tam doğrulandı."
+      ]
+    },
+    {
+      "version": "6.1.0",
+      "date": "2026-12-28",
+      "title": "RDNA 3/4 & Zen 4/5 Nihai Motor, Doğrudan P010LE/NV12 AMF Borusu, 165 Hz Sıfır-Lag 3D Kristal Arayüz",
+      "changes": [
+        "Boru geri basıncı (32,6 sn duraklama) kökten çözüldü: AMD Radeon AMF için FFmpeg tek çekirdekli swscale dönüştürmesi tamamen kaldırılıp saf Rust Rayon doğrudan P010LE/NV12 ham çıkışı, 8 MB Win32 çekirdek borusu (CreatePipe) ve tembel büyüyen 384–512 MB AsyncPipe eklendi.",
+        "Tüm kodeklere Zen 4/5 AVX-512 ve RDNA 3/4 optimizasyonları eklendi: SVT-AV1 Essential & SVT-AV1 (asm=avx512 + Paralel GOP), libx265 (asm=avx512, pmode=0, pme=0, 10-bit aq-mode=3), libx264 (mbtree + lookahead-threads), libaom-av1 (2×2 döşeme, lag-in-frames 35, enable-qm + arnr), libvpx-vp9 (arnr), FFV1 (30 dilim) ve Vulkan ProRes.",
+        "Saf Rust Auto-FP16 (62,65 dB PSNR), 5 aşamalı eşzamanlı RIFE+Upscale boru hattı, Kare Bellek Havuzu (sıfır VirtualAlloc) ve Kalıcı ONNX Oturum Önbelleği ile 2×+RIFE 75+ FPS, 4× RealESRGAN 1440p 34 FPS hızına ulaşıldı.",
+        "Quality Guardian 2.0 için filtre sonrası yayın-yasal luma sınırlayıcısı (64–940 / 16–235) eklendi; Canlı Boru Hattı Profilleyici artık Saf Rust DirectML AI ve Paralel GOP modlarını tam gösterir.",
+        "165 Hz sıfır-lag ve gerçek 3D Kristal Sıvı Cam arayüz: kaydırılan kartlar, düğmeler ve cam levhalardaki ağır Gaussian BoxShadow geçişleri sıfır-bulanıklık analitik 3D kaide, ışıklı üst cam pahı ve oyma 3D yuvalarla yenilendi."
+      ]
+    },
+    {
+      "version": "6.0.0",
+      "date": "2026-12-28",
+      "title": "%100 Saf Rust + Flutter AOT ve Nihai Darboğaz/FPS Motoru (Sıfır Python, Auto-FP16, 5-Aşamalı DirectML)",
+      "changes": [
+        "Python çalışma zamanı, VapourSynth ve tüm Cython .pyd katmanı tamamen kaldırıldı: Radeon Studio artık %100 Saf Rust (radeon_engine_eg.dll) + Flutter AOT olarak tek süreç içinde çalışır.",
+        "Doğrudan ONNX Runtime 1.23 DirectML C API (ort) motoru Rust içine taşındı: Saf Rust Auto-FP16 grafik hızlandırma (62,65 dB PSNR ile sıfır kalite kaybı), 11 kanallı RIFE v4.x optik akış, çoklu oturum havuzu ve gerçek batch çıkarım eklendi.",
+        "5 aşamalı eşzamanlı darboğaz-kırıcı boru hattı eklendi: D3D11VA donanım çözme, ayrı RIFE ve Upscale iş parçacıkları, SIFIR VirtualAlloc sayfa hatası için Kare Bellek Havuzu (Frame Pool), Kalıcı ONNX Oturum Önbelleği (0 ms kuyruk geçişi) ve 0,0 ms bekleme süreli Rayon YUV420P/10-bit dönüştürücü.",
+        "RX 9070 XT gerçek donanım testlerinde 2× UltraCompact + RIFE 30→60 + av1_amf 10-bit 30,12 FPS → 75,70 FPS (+%151,3), 4× RealESRGAN 1440p + av1_amf 10-bit 16,63 FPS → 34,00 FPS (+%104,5) hızlandı.",
+        "Kare-Kilitli Paralel GOP CPU kodlama (SVT-AV1 Essential, libsvtav1, libx265, libaom-av1, libvpx-vp9), Tam VRAM sıfır-kopya vpp_amf yolu, Quality Guardian 2.0, DXGI/PDH telemetri ve Win32 yerel API'lerin tamamı saf Rust ile birleştirildi."
+      ]
+    },
+    {
+      "version": "5.8.0",
+      "date": "2026-12-28",
+      "title": "Quality Guardian 2.0, A/B Önizleme, Canlı Boru Hattı Profilleyici ve 4 Kritik Motor Düzeltmesi",
+      "changes": [
+        "10-bit renk dönüşümü düzeltildi (Kritik): Doğrudan FFmpeg modunda tam aralık (0–1023) kaynaklar artık sınırlı etiketlenmeden önce açık scale in_range=pc:out_range=tv dönüşümüyle yasal 64–940 aralığına ölçeklenir.",
+        "Paralel GOP anahtar kare algılaması düzeltildi (Kritik): ffprobe paket bayraklarında gerçek anahtar kareler ('K') filtrelenerek her kareyi anahtar kare sayma hatası giderildi.",
+        "Kare tekrar kullanımı (Exact Frame Reuse) %100 kayıpsız bit-düzeyi eşleşmeye (AVX-512/AVX2) ve piksel başı üst sınır korumasına geçirildi; 960×720 karede 24×24 bölgesel değişikliklerde sıfır yanlış pozitif.",
+        "Yerel güncelleme manifesti (studio-release.json) kurulu sürümle tam eşzamanlı ve RSA imzalı olarak yayınlanır.",
+        "Quality Guardian 2.0 eklendi: her çıktı sonrasında Rust + FFmpeg signalstats ile gerçek luma aralığı (64–940 / 16–235), renk etiketleri ve HDR10 bütünlüğü otomatik doğrulanır.",
+        "Adaptive Pipeline Scheduler canlı CPU/GPU/VRAM telemetrisi ve önceki boru bekleme geri beslemesiyle bağlandı; DirectML FP16 uçtan uca I/O Binding ve isteğe bağlı Zamansal Tutarlılık (Temporal Consistency) filtresi eklendi.",
+        "A/B Önizleme (sürüklenebilir bölünmüş ekran karşılaştırma), Canlı Boru Hattı Profilleyici (AI Upscale / RIFE / Kodlama / Boru Bekleme kırılımı) ve tek tıkla Yarım Kalan İşi Kurtarma (Crash Recovery) şeridi eklendi."
+      ]
+    },
+    {
+      "version": "5.7.1",
+      "date": "2026-12-28",
+      "title": "Sıfır Takılma 165 Hz+ Arayüz Optimizasyonu ve Anlık CDN Güncelleme Denetimi",
+      "changes": [
+        "Fare hareketiyle tüm ekran arka planını 165 Hz'de yeniden birleştiren tam ekran kamera döngüsü kaldırıldı; duvar kağıdı artık tek GPU önbellekli katmanda sıfır maliyetle kalır.",
+        "Canlı işlem bilgileri panelinde dış cam levha, başlık, kapsül ve alt düğmeler telemetri akışından izole edildi; yalnızca sayısal değerler, kadran ve grafik güncellenir, boştayken gereksiz yenilemeler sıfırlandı.",
+        "_GlassEdge, _GlassDome3D ve _RecessedWell3D içindeki pahalı stencil clipRRect geçişleri ve çoklu büyük bulanık gölgeler kaldırılıp doğrudan drawRRect ile 3× daha hızlı GPU rasterleştirmeye geçildi.",
+        "HoverLift, Tilt25D ve Press bileşenlerinden piksel başı 165 Hz shader/ölçekleme yeniden çizimleri kaldırılarak saf kompozitör katmanı hareketine geçildi; SilkScroll tepkisi hızlandırıldı.",
+        "Güncelleme kanallarına anlık CDN önbellek aşma (?t=) eklendi."
+      ]
+    },
+    {
+      "version": "5.7.0",
+      "date": "2026-12-27",
+      "title": "RadeonEngine+ EG Nihai Motor, Darboğaz Önleme, Sıfır-Boru FFmpeg ve Paralel Kodlama",
+      "changes": [
+        "Doğrudan Sıfır-Boru FFmpeg Motoru ve 4K/Ölçekleme Tam VRAM Boru Hattı (AMF/D3D11 + vpp_amf) eklendi: AI kapalı işlerde 4+ GB ham YUV boru kopyası sıfırlandı; hevc_amf +%16,2 (235,6 FPS), av1_amf +%2,7, libx265 +%6,4, SVT-AV1 Essential +%4,1 daha hızlı ve birebir SSIM ile çalışır.",
+        "Kare-Kilitli Paralel Sahne/GOP Kodlama eklendi: SVT-AV1 Essential (Kalite/Arşiv M4/M2), libsvtav1, libx265, libx264 ve libaom-av1 çoklu çekirdekli Ryzen işlemcilerde eşzamanlı işçilerle kayıpsız (.ivf/.mkv) birleştirilir (M4’te +%9,5 hız, birebir 0,9939 SSIM).",
+        "Rust AVX-512 / F16C Algısal Kare Tekrarı (eg_frame_near_equal / f16 / f32) eklendi: <2 µs ön eleme ve erken çıkışla anime/ekran kayıtlarındaki sabit karelerde GPU çıkarımı atlanarak AI FPS +%16–50 artırılır ve titreme sıfırlanır.",
+        "Tam Darboğaz Önleme paketi eklendi: AI + Yazılım Kodlayıcı için Çekirdek Yalıtımı (GPU beslemesi için 2 çekirdek garantisi), %78 Boş VRAM Koruma Duvarı (WDDM Paylaşımlı Bellek taşmasını önler), 128–384 MB Dinamik Halka Tamponu + Yüksek Öncelikli Rust AsyncPipe yazıcısı ve canlı darboğaz teşhisi.",
+        "Tek Geçişli Tam Kare AI (720p/1080p) + Dinamik 1024 px Tile, AV1 Canlı Film Grain Synthesis (FGS), 10-bit hassas hata yayılımlı ölçekleme (sws_dither=ed), SVT-AV1 LP 5 kilidi ve RDNA 3/4 AMF LTR + FrameSAD ön analizi eklendi."
+      ]
+    },
+    {
+      "version": "5.6.0",
+      "date": "2026-12-27",
+      "title": "Akıllı Otopilot, Video Röntgeni, Canlı Boyut Tahmini, 3 sn Test ve 11 Modern Bold Yazı Tipi",
+      "changes": [
+        "Akıllı İçerik Otopilotu ve 5 Hedef Kapsülü eklendi: Otopilot (Anime / Oyun / HDR10 / Karanlık algılama), Discord ≤ 9.5 MB, YouTube 4K 10-bit, X / Sosyal 1080p MP4 ve Arşiv Yüksek SSIM.",
+        "Canlı Dosya Boyutu & Tasarruf Tahmincisi eklendi: kodlayıcı, CRF/QP, çözünürlük veya FPS değiştikçe tahmini çıktı boyutu ve % tasarruf anında hesaplanır.",
+        "Video Röntgeni (Media X-Ray) eklendi: VFR, HDR10 renk solma riski, karanlık sahne bantlanma riski, siyah sinema şeritleri (cropdetect) ve yüksek bit hızı otomatik taranıp tek tıkla düzeltme düğmeleri sunulur.",
+        "3 Saniyelik Gerçeklik Testi eklendi: aktif ayarlarla 3 saniyelik gerçek örnek kodlayıp gerçek FPS’yi ölçer, 3 sn önizleme açar ve Canlı Boyut Tahmincisi’ni gerçek bit hızıyla kalibre eder.",
+        "Tek tıkla Panoya Dosya Kopyala (Ctrl+V ile Discord/Telegram/Explorer’a yapıştırma) ve kalıcı Stüdyo Disk Tasarruf Sayacı eklendi.",
+        "9 yeni Türkçe tam destekli şık kalın (Bold) OFL yazı tipi eklendi (Space Grotesk, Outfit, Plus Jakarta Sans, Sora, Syne, Unbounded, Rubik, Montserrat, Chakra Petch — toplam 11 yazı tipi)."
+      ]
+    },
+    {
+      "version": "5.5.2",
+      "date": "2026-12-27",
+      "title": "Kapsül Yarıda Kalma Düzeltmesi ve 32 Modern Tema Yenilemesi",
+      "changes": [
+        "Canlı telemetri yenilemelerinde (Otomatik/FPS/CPU/GPU/Codec) veya asenkron ayar değişimlerinde (Geçiş hızı) cam kapsülün iki seçenek arasında takılı kalmasına yol açan AnimationController.value yeniden atama hatası giderildi; her kapsül artık hedefe kesintisiz ve kendini toparlayarak yerleşir.",
+        "Eski ve yeni tüm 32 yerleşik tema (25 koyu + 7 açık) sıfırdan yenilendi: boş/düz temalar kaldırıldı, her tema benzersiz renk uyumu, motif (prism/silk/orbit/halo/tide/ridge/fold), yüzey tonu, köşe yarıçapı ve Inter/Manrope tipografisi kazandı.",
+        "Windows arka plan motif görünürlüğü güçlendirildi; Linux’ta Klasik Radeon üzerindeki cam/plazma kısıtları kaldırıldı ve 4 sekmeli Linux üst çubuğu tek satır grid düzenine alındı."
+      ]
+    },
+    {
+      "version": "5.5.1",
+      "date": "2026-12-27",
+      "title": "Cam Kapsül ve Geçiş Akıcılığı İyileştirmeleri (Sıfır Takılma)",
+      "changes": [
+        "Cam kapsüllerde (Capsule) fare hareketi sırasında yay fiziğinin her pikselde yeniden başlamasına neden olan hover takılması giderildi; sekme ve kodek kapsülleri yüksek hassasiyetli toleransla son kare sıçraması olmadan akıcı hale getirildi.",
+        "Kapsül etiketlerindeki FontWeight değişiminden kaynaklanan metin yeniden yerleşimi kaldırılarak cam lensle senkronize pürüzsüz renk geçişine geçildi; oluk gölgesi tek geçişli degrade ile hızlandırıldı.",
+        "Sekme geçiş motorunda (_StudioDeck) çıkan sayfanın ilk karede yeniden oluşturulması kaldırılarak GPU önbellekli RepaintBoundary katmanı doğrudan yeniden kullanıldı; HoverLift, Press, akordeon (_GlassSection), anahtar (_LiquidSwitch), gezinti kapsülü (_LiquidRailHighlight) ve pencereler (dialog) bağımsız RepaintBoundary katmanlarına izole edilerek mikro takılmalar giderildi."
+      ]
+    },
+    {
+      "version": "5.5.0",
+      "date": "2026-12-27",
+      "title": "3D Kristal Sıvı Cam UI, Kodek Kapsülleri ve Sinematik Akıcılık",
+      "changes": [
+        "Radeon AMF, Ryzen CPU ve ProRes/DNxHR/FFV1/VP9 kodlayıcı seçicilerinin tamamı sürüklenebilir 3D Liquid Glass Kapsül (Capsule) motoruna geçirildi.",
+        "Tüm düğmeler, ayar kartları, açılır menüler ve canlı yük çubukları çerçevesiz 3D kristal kubbe parlaması (_GlassDome3D) ve gömülü 3D oluk derinliği (_RecessedWell3D) ile gerçek 3D hacim kazandı.",
+        "Ön plan arayüz tamamen sabit ve keskin metinli tutularak yalnızca arka plan Aurora ipeği ve 3D ışık kürelerinin akıcı paralaksla hareket etmesi sağlandı; tüm 8 yay fiziği sinematik kadife akıcılığına ayarlandı."
+      ]
+    },
+    {
+      "version": "5.4.1",
+      "date": "2026-12-27",
+      "title": "3D Mekansal Cam Stüdyo ve Sinematik Hareket Motoru",
+      "changes": [
+        "İmleç takipli 3D derinlik kamerası (_SpatialCamera) ile arka plan Aurora ipeği ve ön plan cam levhaları arasında çok katmanlı 3D mekansal paralaks eklendi.",
+        "Tüm paneller 3 katmanlı süzülen 3D gölge, iç optik kırılım ve alt kalınlık yüzeyli çerçevesiz prizma camına (_GlassEdge) yükseltildi; arayüzdeki son çerçeve/outline çizgileri tamamen kaldırıldı.",
+        "Tüm ayar, kodek ve rehber kartları gerçek 3D perspektif eğimli HoverLift ile, sekme geçişleri (_StudioDeck) ve pencereler (dialog) kadifemsi 3D derinlik ve açı geçişiyle sinematik hale getirildi."
+      ]
+    },
+    {
+      "version": "5.4.0",
+      "date": "2026-12-27",
+      "title": "2.5D Studio Glass Arayüz, iOS Yay Animasyonları, Pro Rehber ve 32 Tema",
+      "changes": [
+        "Gezinti çubuğuna kesintisiz yay fizikli dikey sıvı kapsül (_LiquidRailHighlight), tüm anahtarlara iOS 26 yaylı _LiquidSwitch ve her ayar kartına 2.5D HoverLift eklendi.",
+        "Her ayarın altına yapılandırılmış profesyonel açıklama + canlı donanım/kodek Uzman Önerisi şeridi ve hızlı erişimli ? bilgi rozeti eklendi.",
+        "Teknik Rehber (F1) etkileşimli kategori kapsülleri, renkli Etki rozetleri (Hız, Kalite/Boyut, VRAM, Renk) ve kademeli yay girişiyle baştan tasarlandı.",
+        "6 yeni 2026 amiral gemisi tema (VisionOS Spatial Glass, Mastering Carbon Slate, Kyoto Sakura Glass, Nordic Frost Light, RDNA Emerald Jade, Noir Obsidian Gold) ile toplam 32 tema ve çerçevesiz 2.5D mini önizlemeli Tema Koleksiyonu eklendi.",
+        "Kararlılık ve hata düzeltmeleri: Rust FFI null-işaretçi ve mutex-poison korumaları, NativeEngine kapanış sonrası use-after-free/bozuk JSON koruması, diyalog kapanışında post-await mounted denetimleri, HoverLift/Tilt25D ağaç kararlılığı ve Linux AsyncPipe bytearray güvenliği."
+      ]
+    },
+    {
+      "version": "5.3.1",
+      "date": "2026-12-27",
+      "title": "SVT-AV1 Essential & Linux LP Hız Düzeltmesi",
+      "changes": [
+        "AV1 Essential Anime profilinde FPS düşüren ve boyutu şişiren scm=2 (ekran içeriği modu) kaldırıldı; temporal filtering kapalı + dengeli variance boost ile SSIM korunurken +5–10% daha yüksek FPS ve %10–23 daha küçük dosya sağlandı.",
+        "rife-first işlem sırasında gereksiz Python GIL senkronizasyonu yaratan Exact Frame Reuse adımı otomatik atlanarak GPU boru hattı akıcılığı artırıldı (upscale-first ve RIFE kapalı işlerde AVX-512 ile tam etkin).",
+        "4K/QHD yazılım kodlamalarında DirectML RIFE oturum çakışması azaltılarak Ryzen CPU çekirdeklerinin SVT-AV1 ve x265’e tam ayrılması sağlandı.",
+        "Linux libsvtav1 kodlayıcısında lp parametresinin çekirdek sayısı yerine doğru paralel düzeye (1–5) bağlanması düzeltildi ve kodlayıcı rozetine aktif M-hız göstergesi eklendi."
+      ]
+    },
+    {
+      "version": "5.3.0",
+      "date": "2026-12-27",
+      "title": "Zen 4/5 AVX-512BW + RDNA 3/4 Nihai Motor ve Yeni Tema Stüdyosu",
+      "changes": [
+        "Zen 4/5 için gerçek 256 bayt/döngü AVX-512BW Rust SIMD çekirdekleri (frame_equal, frame_hash, frame_sad) ve ilk kareyi 4× erken gönderen uyarlamalı AsyncPipe eklendi.",
+        "RDNA 3/4 (VCN 4/5) için AMF adaptive mini-GOP, 12–16 derinlikli async kuyruk ve Linux VA-API donanım çözme (hwaccel vaapi) hızlandırması eklendi.",
+        "Zen 4/5 yazılım kodeklerinde kaliteyi keskinleştirip FPS’yi artıran libx265 (WPP + sao=0), libx264 (AQ2), libsvtav1 (auto-tiling) ve 24-slice FFV1 optimizasyonları eklendi.",
+        "6 yeni amiral gemisi tema (iOS 26 Liquid Glass, RDNA 4 Crimson Forge, Zen 5 Titanium, Cupertino Porcelain, Emerald Mastering, Midnight Velvet OLED) ve uyumlu rastgele palet üretici eklendi."
+      ]
+    },
+    {
+      "version": "5.2.0",
+      "date": "2026-12-27",
+      "title": "iOS Düzeyinde 60Hz+ Yay Fiziği, SilkScroll ve Linux 5.2.0",
+      "changes": [
+        "60 Hz ekranlarda dahi iOS/macOS akıcılığı veren SilkScroll ataletli tekerlek kaydırması ve elastik yaylı kaydırma fiziği eklendi.",
+        "Sekme geçişleri, akordeonlar, diyaloglar ve anahtarlar kesintisiz hız koruyan SpringSimulation yay fiziğine geçirildi; 60 Hz metin bulanıklığı sıfırlandı.",
+        "Canlı işlem paneline yumuşak geçişli sayısal göstergeler, seçili video için Canlı Çıktı Özeti şeridi ve hızlı Ctrl+L / Ctrl+P / Ctrl+Enter kısayolları eklendi.",
+        "Linux x86_64 sürümüne iOS eğrili 60 Hz GPU hızlandırmalı arayüz geçişleri, yerleşik Rust SIMD/AsyncPipe motoru ve tek komutluk --bench donanım testi eklendi."
+      ]
+    },
+    {
+      "version": "5.1.0",
+      "date": "2026-12-27",
+      "title": "RadeonEngine+ EG · Flutter AOT + Rust Stable",
+      "changes": [
+        "Flutter Dart AOT ve Rust (RadeonEngine+ EG) mimarisi kararlı 5.1.0 sürümüne geçirildi.",
+        "165Hz+ düşük gecikmeli çerçevesiz 2.5D Soft Liquid Glass arayüzü, hız takipli cam kapsül ve 2.5D eğimli kartlar.",
+        "Direct3D 11 paylaşımlı GPU önizleme dokusu (donanım çözücü başarısız olduğunda yazılım geri dönüşlü).",
+        "Ryzen için SVT-AV1 Essential 4.3.1, AMF AV1/HEVC/H.264, 10/12 bit renk ve HDR10 doğrulaması.",
+        "4.5.0 Stable ayarları, kişisel temalar, profiller, işlem geçmişi ve runtime modelleri kesintisiz aktarıldı."
+      ]
+    },
+    {
+      "version": "5.0.4-preview",
+      "date": "2026-12-27",
+      "title": "165Hz+ çerçevesiz 2.5D Soft Liquid Glass",
+      "changes": [
+        "Kare başına çalışan tüm BackdropFilter ve MaskFilter.blur maliyetleri kaldırılarak 165Hz+ düşük kare süresi hedeflendi.",
+        "Tüm arayüzden sert çerçeve çizgileri kaldırılıp katmanlı 2.5D gölge ve üst yüzey cam parlamasına geçildi.",
+        "Boşta sabit telemetri örneklerinde gereksiz grafik yeniden çizimleri kapatıldı.",
+        "Hız takipli sürüklenebilir cam kapsül, 2.5D eğimli kartlar ve çerçevesiz cam akordeonlar iyileştirildi."
+      ]
+    },
+    {
+      "version": "5.0.3-preview",
+      "date": "2026-12-27",
+      "title": "2.5D Soft Liquid Glass ve yay fiziği",
+      "changes": [
+        "GPU önbellekli arka plan dokusu ve kilitli yönlü 2.5D sekme geçiş motoru.",
+        "Sıfır yeniden oluşturmalı 2.5D eğim kartları ve hız takipli sürüklenebilir cam kapsül.",
+        "Bulanıklık değeri açık olan tüm temalarda gerçek Soft Liquid Glass optiği ve 6 hazır palet.",
+        "Özel cam akordeonlar, odak sıfırlama düzeltmeleri ve pürüzsüz modal geçişleri."
+      ]
+    },
+    {
+      "version": "5.0.0-preview.2",
+      "title": "Çalışma alanı ve performans analizi",
+      "changes": [
+        "Ryzen için SVT-AV1 Essential 4.3.1. 10 bit 4:2:0, otomatik döşeme, CRF ve hedef bit hızı.",
+        "Yeni profil çizimleri, hareketli sekmeler ve tema geçişleri.",
+        "CPU, GPU ve video kodlayıcı yükü için bağımsız grafikler.",
+        "Son tamamlanan işin aşama süreleri ve arayüz kare süresi ölçümü."
+      ]
+    },
+    {
+      "version": "5.0.0-preview.1",
+      "title": "RadeonEngine+ EG",
+      "changes": [
+        "Flutter ve Dart AOT tabanlı Windows arayüzü. Kodek profilleri ve 20 hazır tema.",
+        "Rust üzerinden kodlayıcı süreç yönetimi, işlemci ve bellek bütçeleri, çıktı doğrulama.",
+        "Direct3D 11 paylaşımlı önizleme dokusu. HDR10 ekran ve ışık düzeyi bilgilerinin çıkışta denetimi."
+      ]
+    },
+    {
+      "version": "4.5.0",
+      "date": "2026-12-22",
+      "title": "Yazılım kodlama ve tema stüdyosu",
+      "changes": [
+        "x264 ve x265 için ileri analiz, AQ gücü ve VBV tampon süresi eklendi.",
+        "VP9 iki geçiş ve yeni işlemci profilleri eklendi. Boyut hedefinde ses akışları hesaba katılıyor.",
+        "Dört yeni tema, iki desen, görsel konumu ve yüzey ayarları eklendi.",
+        "Dar panel düzeni, sekme geçişleri ve kodlayıcı değişiminde ayar eşitleme düzeltildi."
+      ]
+    },
+    {
+      "version": "4.0.1",
+      "date": "2026-12-22",
+      "title": "Arayüz ve hareket",
+      "changes": [
+        "Model seçicisinde sürükleme ve klavye desteği eklendi.",
+        "Panel ayırıcı, dar pencere yerleşimi ve sekme geçişleri düzeltildi.",
+        "Kuyruk araması, bildirimler ve azaltılmış hareket desteği iyileştirildi."
+      ]
+    },
+    {
+      "version": "4.0.0",
+      "date": "2026-12-22",
+      "title": "Windows ve Linux · Görüntü işleme",
+      "changes": [
+        "Gerçek çekimler için Real-ESRGAN General ve General WDN 4× modelleri eklendi.",
+        "Ryzen kodlamada beş hız profili, kodlayıcıya özel içerik ayarları ve x264/x265 için VBV sınırı eklendi.",
+        "DNxHR HQX, zamansal gürültü azaltma, NLMeans, renk gürültüsü ve titreşim düzeltme eklendi.",
+        "Linux x64 önizleme sürümünde FFmpeg, VA-API ve ONNX Runtime desteği eklendi."
+      ]
+    },
+    {
+      "version": "3.2.0",
+      "date": "2026-12-22",
+      "title": "Tema koleksiyonu ve tipografi",
+      "changes": [
+        "Sekiz yeni tema, desenli önizlemeler ve açık, koyu ve kişisel tema filtreleri eklendi.",
+        "Inter ve Manrope yazı tipleri, desen yoğunluğu ve köşe yarıçapı tema ayarlarına eklendi.",
+        "Altı seçenek grubuna sürükleme, tıklama ve yön tuşlarıyla kullanılabilen cam seçim göstergesi eklendi.",
+        "Panel, sekme ve tema geçişleri yenilendi. Azaltılmış hareket tercihi desteklenir.",
+        "Teknik rehber ve seçili kodlayıcıya göre önerilen ayarlar güncellendi."
+      ]
+    },
+    {
+      "version": "3.1.0",
+      "date": "2026-12-22",
+      "title": "Radeon Vulkan, ProRes ve arşiv kodlama",
+      "changes": [
+        "Radeon Vulkan ve Ryzen ile ProRes 422 Proxy, LT, Standard ve HQ kodlama eklendi.",
+        "FFV1 v3 ile kayıpsız arşiv ve libvpx VP9 ile 8/10 bit çıktı eklendi.",
+        "AMF paralel kare, CBR dolgu ve HRD ayarları sürücü testine bağlandı.",
+        "Kaynak kare şeridi, klavye kısayolları ve geçiş animasyonları eklendi.",
+        "Profil anahtarları, kodek uyumluluğu ve GOP göstergesi düzeltildi."
+      ]
+    },
+    {
+      "version": "3.0.0",
+      "date": "2026-12-22",
+      "title": "Üretim ve karşılaştırma araçları",
+      "changes": [
+        "Daraltılabilir menü, bölünebilir çalışma alanı, OLED Black ve Türkçe / İngilizce arayüz seçenekleri.",
+        "Radeon iş yükü ayarı, model bazlı akış profilleri, DirectML ve Vulkan ölçümleri.",
+        "Ses dalgası, sahne işaretleri, sahne başına model seçimi ve klip birleştirme.",
+        "Kodlayıcı karşılaştırması, renk eğrileri, bölgesel filtreler ve görüntü doğrulama.",
+        "Harici ses, LUFS hedefi, kanal düzeni, WebVTT, altyazı zamanlama ve biçimlendirme.",
+        "Kare kurtarma, iş önceliği, kuyruk ve güncelleme bildirimleri, onarım ve önceki kararlı sürüme dönüş."
+      ]
+    },
+    {
+      "version": "2.5.0",
+      "date": "2026-12-22",
+      "title": "Üretim, sahne düzenleme ve çıktı denetimi",
+      "changes": [
+        "Kodlama sonunda kare sayısı, süre, renk, görüntü ve ses akışları denetlenir.",
+        "Sahne taraması, kare önizlemesi ve aralık başına ayrı dosya kodlama eklendi.",
+        "Çoklu iş ön kontrolü ve kullanılabilir VRAM’e göre Radeon ayarı eklendi.",
+        "Yerel projeler, son açmayı geri alma ve kuyruk kurtarma eklendi.",
+        "Tam tarama, ses başlangıç farkı ve SHA-256 içeren JSON raporu eklendi.",
+        "İki geçişli işlem iptali, gerçekleşen kodek kaydı ve kırpılmış videonun başlangıç zamanı düzeltildi."
+      ]
+    },
+    {
+      "version": "2.0.4",
+      "date": "2026-12-21",
+      "title": "Kodlama, model uyumluluğu ve zamanlama",
+      "changes": [
+        "Değişken FPS zamanlaması, sahne geçişleri ve ONNX giriş boyutları düzeltildi.",
+        "Tam renk aralığı, 10 bit x264, AMF boyut denetimi ve CPU yedeği eklendi.",
+        "Kırpma sırasında altyazı zamanları ve ses kaydırma düzeltildi.",
+        "Kodlayıcı seçimi, renk göstergesi ve canlı performans grafikleri yenilendi.",
+        "CAS, dalgacık ve BM3D filtreleri, bant giderme eşiği ve çevrimdışı Manrope yazı tipi eklendi."
+      ]
+    },
+    {
+      "version": "2.0.3",
+      "date": "2026-12-21",
+      "title": "Sahne algılama ve profiller",
+      "changes": [
+        "RIFE için RGB, gri ton ve eş parlaklıktaki renk geçişlerinde sahne algılama.",
+        "Sabit kare denetiminde renk kanalları da karşılaştırılır.",
+        "Profil kartları, hedef FPS alanı ve sekme geçişleri yenilendi."
+      ]
+    },
+    {
+      "version": "2.0.2",
+      "date": "2026-12-21",
+      "title": "HTTPS güncellemeleri",
+      "changes": [
+        "Git kurulumu ve GitHub hesabı gerektirmeyen imzalı güncellemeler."
+      ]
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-21",
+      "title": "İmzalı Windows dağıtımı",
+      "changes": [
+        "Derlenmiş uygulama motoru ve imzalı kurulum.",
+        "Özel GitHub deposu üzerinden Stable ve Beta kanalları.",
+        "Bileşen bazında indirme, doğrulama ve kurulum hatasında geri alma."
+      ]
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-21",
+      "title": "Kararlı sürüm • Masaüstü ve görünüm",
+      "changes": [
+        "Windows başlatıcısı, bağımsız kurulum ve yerel paket doğrulaması.",
+        "Tema galerisi, görselli tema aktarımı ve kaydedilen panel düzeni.",
+        "CPU ve GPU grafikleri, kodlamada sade görünüm ve aranabilir geçmiş."
+      ]
+    },
+    {
+      "version": "1.7.1",
+      "date": "2026-12-21",
+      "title": "Kuyruk kararlılığı",
+      "changes": [
+        "Tamamlanan işler tekrar sıraya alınana kadar korunur. Okunabilen işler tek tek geri yüklenir.",
+        "Aynı klasörden ikinci kez açıldığında mevcut oturuma bağlanır.",
+        "Dosya sıralaması, altyazı uyumluluğu ve izlenen klasörde değişen dosyalar düzeltildi."
+      ]
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-12-21",
+      "title": "Kuyruk, ses ve altyazılar",
+      "changes": [
+        "Videoya özel ayarlar, duraklatma, sıralama, kaldığı işi yeniden başlatma ve geçmiş.",
+        "Zamanlama ve klasör izleme yalnızca bekleyen işleri başlatır.",
+        "Ses akışı seçimi, normalizasyon, ses zamanlaması, SRT ve ASS altyazıları."
+      ]
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-12-21",
+      "title": "AI ve model merkezi",
+      "changes": [
+        "ONNX inceleme ve yükleme, model zinciri ve DirectML akış testi.",
+        "Anime4K Restore, hale ve bant azaltma, gürültü filtreleri."
+      ]
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-21",
+      "title": "Karşılaştırmalı önizleme",
+      "changes": [
+        "Kare seçimi, kesme noktaları, deneme kodlaması, VMAF, PSNR ve SSIM."
+      ]
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-21",
+      "title": "Renk yönetimi",
+      "changes": [
+        "HDR → SDR, LUT, renk örnekleme ve ölçüm grafikleri."
+      ]
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-21",
+      "title": "AMD kodlama merkezi",
+      "changes": [
+        "AMF hız kontrolü, iki geçişli x264, boyut hedefi ve donanım ölçümü."
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "title": "Canlı Radeon sayaçları ve AMF testi",
+      "changes": [
+        "CPU, seçili GPU ve video motoru yüzdeleri. AMF kodlamasında aktif işin yükü ayrıca gösterilir.",
+        "Yedi kodlayıcı arasında hızlı seçim, kalite ve bit hızı kontrolleri, tahmini video boyutu ve sürücü testi.",
+        "Kişisel temaya uyumlu profil çizimleri, geçişler ve yüksek çözünürlüklü FPS grafiği.",
+        "RDNA 3 ve RDNA 4 için bellek önerileri ve RIFE ensemble modeli denetimi."
+      ]
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-21",
+      "title": "Soft Liquid Glass ve kodlama araçları",
+      "changes": [
+        "Görsel ve GIF arka planları, bannerlar ve kişisel tema ayarları.",
+        "Özel ONNX büyütme modelleri ve ölçek seçimi.",
+        "Kodlama başlangıçları, bit hızı, anahtar kare, ses ve video kesme ayarları.",
+        "Video açıklamasına coded by radeon studio EjderG kredisi.",
+        "FFmpeg 9.1, vs-mlrt 3.22.38 ve AMD odaklı VSORT 15.16 çalışma ortamı."
+      ]
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-21",
+      "title": "Radeon Studio by EjderG",
+      "changes": [
+        "Liquid Glass ve Klasik Radeon temaları, kişisel tema düzenleyicisi.",
+        "AMD RDNA 3/4 profilleri ve Ryzen işlemci ayarları.",
+        "AMF ve yazılım kodlayıcıları, kuyruk ve işlem önizlemesi.",
+        "Radeon Studio dosya yapısı ve otomatik çalışma ortamı seçimi."
+      ]
+    }
+  ],
+  "update_url": "",
+  "track": "stable",
+  "build": 60800,
+  "engine": "RadeonEngine+ EG (Pure Rust)"
+}
