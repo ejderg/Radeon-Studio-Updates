@@ -68,7 +68,7 @@ Bloğun tamamını normal kullanıcı terminaline yapıştırın. Betik, sistem 
   tmp="$(mktemp -d)"
   trap 'rm -rf -- "${tmp:?}"' EXIT
   curl -fL --retry 3 "https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/Radeon-Studio-Linux-x86_64-v6.13.0.tar.gz" -o "$tmp/studio.tar.gz"
-  printf '%s  %s\n' "ba4eccbebab12a4295554242bc47324fed457580ef64a65b3caee82b65714e0e" "$tmp/studio.tar.gz" | sha256sum -c -
+  printf '%s  %s\n' "2fff16e7fcf7feec03eeacbb68d8f2df6fa69617711eb027556b87eeb9ff68a8" "$tmp/studio.tar.gz" | sha256sum -c -
   tar -xzf "$tmp/studio.tar.gz" -C "$tmp"
   "$tmp/radeon-studio-linux/install-system.sh"
   if [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/radeon-studio.desktop" ]; then
@@ -89,7 +89,7 @@ Yeni bir terminalde `radeon-studio` komutunu çalıştırın. Hedefi kontrol etm
   tmp="$(mktemp -d)"
   trap 'rm -f -- "$tmp/studio.tar.gz" && rmdir -- "$tmp"' EXIT
   curl -fL --retry 3 "https://github.com/ejderg/Radeon-Studio-Updates/releases/download/v6.13.0/Radeon-Studio-Linux-x86_64-v6.13.0.tar.gz" -o "$tmp/studio.tar.gz"
-  printf '%s  %s\n' "ba4eccbebab12a4295554242bc47324fed457580ef64a65b3caee82b65714e0e" "$tmp/studio.tar.gz" | sha256sum -c -
+  printf '%s  %s\n' "2fff16e7fcf7feec03eeacbb68d8f2df6fa69617711eb027556b87eeb9ff68a8" "$tmp/studio.tar.gz" | sha256sum -c -
   mkdir -p "$HOME/RadeonStudio"
   tar -xzf "$tmp/studio.tar.gz" -C "$HOME/RadeonStudio" --strip-components=1
   "$HOME/RadeonStudio/install-desktop.sh"
