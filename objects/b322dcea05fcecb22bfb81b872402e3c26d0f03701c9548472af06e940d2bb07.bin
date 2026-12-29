@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+TARGET="/opt/radeon-studio"
+echo "[1/4] Sistem geneline kuruluyor: $TARGET ..."
+sudo mkdir -p "$TARGET"
+sudo cp -a "$HERE/." "$TARGET/"
+sudo chmod -R a+rX "$TARGET"
+sudo chmod 0755 "$TARGET/radeon-studio" "$TARGET/radeon_studio" "$TARGET/install-desktop.sh" "$TARGET/install-system.sh"
+sudo ln -sf "$TARGET/radeon-studio" /usr/local/bin/radeon-studio
+
+echo "[2/4] Sistem masaüstü kısayolu oluşturuluyor..."
+sudo tee /usr/share/applications/radeon-studio.desktop >/dev/null <<DESK
+[Desktop Entry]
+Type=Application
+Name=Radeon Studio by EjderG
+Comment=Pure Rust + Flutter AOT Video Encoding, AI Upscaling & Screen Recorder Pro
+Exec=/usr/local/bin/radeon-studio
+Path=/opt/radeon-studio
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+DESK
+
+echo "[3/4] AMD Radeon DRM/VA-API udev erişim kuralı ekleniyor..."
+sudo tee /etc/udev/rules.d/99-radeon-studio-drm.rules >/dev/null <<UDEV
+# Grant video/render group seamless VA-API / KMS access to AMD Radeon GPUs (vendor 0x1002)
+SUBSYSTEM=="drm", KERNEL=="renderD*", ATTRS{vendor}=="0x1002", GROUP="render", MODE="0660"
+SUBSYSTEM=="drm", KERNEL=="card*", ATTRS{vendor}=="0x1002", GROUP="video", MODE="0660"
+UDEV
+sudo udevadm control --reload-rules 2>/dev/null || true
+
+echo "[4/4] Kullanıcı systemd arka plan servisi (--tray) hazırlanıyor..."
+mkdir -p "$HOME/.config/systemd/user"
+cat > "$HOME/.config/systemd/user/radeon-studio.service" <<UNIT
+[Unit]
+Description=Radeon Studio by EjderG (Background Tray & Instant Replay Service)
+After=graphical-session.target pipewire.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/radeon-studio --tray
+WorkingDirectory=/opt/radeon-studio
+Environment=MESA_GLTHREAD=true
+Nice=-5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=0
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target
+UNIT
+systemctl --user daemon-reload 2>/dev/null || true
+systemctl --user enable radeon-studio.service 2>/dev/null || true
+echo "Tamamlandı! Başlatmak için: radeon-studio"
