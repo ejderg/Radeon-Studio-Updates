@@ -1,0 +1,73 @@
+RADEON STUDIO BY EJDERG — ÖZEL MÜLKİYET YAZILIM LİSANSI VE TELİF HAKKI BİLDİRİMİ
+PROPRIETARY SOFTWARE LICENSE AND COPYRIGHT NOTICE (ALL RIGHTS RESERVED)
+
+Telif Hakkı / Copyright © 2025–2026 EjderG (EjderGörkem).
+Tüm Hakları Saklıdır. / All Rights Reserved.
+
+===============================================================================
+1. SAHİPLİK VE FİKRİ MÜLKİYET HAKLARI (OWNERSHIP & INTELLECTUAL PROPERTY)
+===============================================================================
+"Radeon Studio", "Radeon Studio by EjderG", "RadeonEngine+ EG" ve bu yazılıma
+ait tüm kaynak kodları, derlenmiş ikili dosyalar (Windows: Radeon Studio.exe,
+radeon_engine_eg.dll, Studio.Update.exe; Linux: radeon_studio, radeon-studio,
+libradeon_engine_eg.so), kullanıcı arayüzü tasarımı, Liquid Glass görsel/hareket
+motoru, temalar, profiller, simgeler, kurulum betikleri, belgeler ve ticari
+markaların tüm yasal, mali, manevi ve fikri mülkiyet haklarının tek ve münhasır
+sahibi EjderG (EjderGörkem)'dir.
+
+All title, copyright, trade secrets, trademarks, and other intellectual property
+rights in and to "Radeon Studio", "Radeon Studio by EjderG", "RadeonEngine+ EG",
+all source code, compiled binaries (Windows and Linux), user interface designs,
+Liquid Glass visuals/motion engine, themes, presets, artwork, installers, and
+documentation are the sole and exclusive property of EjderG (EjderGörkem).
+
+===============================================================================
+2. KULLANIM İZNİ VE KISITLAMALAR (GRANT OF LICENSE & RESTRICTIONS)
+===============================================================================
+Bu yazılım açık kaynaklı DEĞİLDİR (Proprietary / Closed Source). EjderG
+(EjderGörkem) tarafından resmi kanallardan (Windows ve Linux ikili dağıtımları)
+sunulan derlenmiş uygulama, yalnızca son kullanıcı tarafından kişisel veya
+yetkilendirilmiş kullanım amacıyla çalıştırılabilir.
+
+EjderG (EjderGörkem)'in önceden alınmış açık ve yazılı izni olmaksızın aşağıdakiler
+kesinlikle YASAKTIR:
+  a) Yazılımın kaynak kodunu veya derlenmiş dosyalarını izinsiz kopyalamak,
+     çoğaltmak, yeniden dağıtmak, satmak, kiralamak veya alt lisanslamak;
+  b) Yazılım üzerinde tersine mühendislik (reverse engineering), kaynak koda
+     dönüştürme (decompile), sökme (disassemble) veya ikili yama (binary patch)
+     uygulamak;
+  c) Telif hakkı, mülkiyet, dijital imza (RSA-SHA256) veya marka bildirimlerini
+     kaldırmak, değiştirmek ya da gizlemek;
+  d) Yazılımı, adını, arayüzünü veya motorunu başka bir ürünün parçası olarak
+     yeniden markalamak (rebranding) veya ticari olarak kullanmak.
+
+Without prior express written permission from EjderG (EjderGörkem), you may NOT:
+  a) Copy, reproduce, redistribute, sell, rent, lease, or sublicense the Software;
+  b) Reverse engineer, decompile, disassemble, or modify any binaries or assets;
+  c) Remove, alter, or obscure any copyright, trademark, or RSA signature notices;
+  d) Rebrand or incorporate the Software or its engine into any other product.
+
+===============================================================================
+3. ÜÇÜNCÜ PARTİ AÇIK KAYNAK BİLEŞENLER (THIRD-PARTY COMPONENTS)
+===============================================================================
+Uygulamanın çalışma zamanında birlikte kullanılan üçüncü parti açık kaynak
+kütüphaneler ve yazı tipleri (Flutter, Rust standart/topluluk paketleri, OFL
+yazı tipleri, FFmpeg, ONNX Runtime vb.) kendi ilgili lisanslarına tabidir ve
+detayları THIRD_PARTY_NOTICES.txt dosyasında ile uygulama içindeki "Üçüncü
+Parti Lisanslar" penceresinde eksiksiz olarak belirtilmiştir. Bu bileşenlerin
+lisansları, EjderG (EjderGörkem)'e ait Radeon Studio kaynak kodu, motoru,
+tasarımı ve özgün tüm eserler üzerindeki münhasır mülkiyet haklarını etkilemez.
+
+===============================================================================
+4. GARANTİ REDDİ VE SORUMLULUK SINIRI (DISCLAIMER OF WARRANTY)
+===============================================================================
+Bu yazılım "OLDUĞU GİBİ" ("AS IS") sunulmaktadır. Yürürlükteki yasaların izin
+verdiği azami ölçüde, EjderG (EjderGörkem) yazılımın kullanımından doğabilecek
+doğrudan veya dolaylı zararlardan sorumlu tutulamaz.
+
+===============================================================================
+Yasal Hak Sahibi / Sole Legal Rights Owner:
+  EjderG (EjderGörkem)
+  Ürün / Product: Radeon Studio by EjderG (Windows & Linux)
+  Resmi Güncelleme Kanalı: https://github.com/ejderg/Radeon-Studio-Updates
+===============================================================================
