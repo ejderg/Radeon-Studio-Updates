@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+mkdir -p "$HOME/.local/share/applications"
+cat > "$HOME/.local/share/applications/radeon-studio.desktop" <<DESK
+[Desktop Entry]
+Type=Application
+Name=Radeon Studio by EjderG
+Comment=Pure Rust + Flutter AOT Video Encoding, AI Upscaling & Screen Recorder Pro
+Exec="$HERE/radeon-studio"
+Path=$HERE
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+DESK
+chmod +x "$HOME/.local/share/applications/radeon-studio.desktop"
+echo "Radeon Studio masaüstü menüsüne eklendi: $HOME/.local/share/applications/radeon-studio.desktop"
