@@ -1,8 +1,8 @@
 THIRD-PARTY OPEN SOURCE NOTICES — XARA STUDIO BY EJDERG
 ===============================================================================
-Xara Studio (Xaragoth Studio) by EjderG itself is proprietary software owned
-exclusively by EjderG (EjderGörkem) / Xaragoth Studio — Copyright © 2025–2026.
-"Xara" is the short name/abbreviation of "Xaragoth Studio".
+Xara Studio (Xaragoth's Studio) by EjderG itself is proprietary software owned
+exclusively by EjderG (EjderGörkem) / Xaragoth's Studio — Copyright © 2025–2026.
+"Xara" is the short name/abbreviation of "Xaragoth's Studio".
 All Rights Reserved. See LICENSE for full proprietary terms.
 
 The following independent third-party open-source components are used at
