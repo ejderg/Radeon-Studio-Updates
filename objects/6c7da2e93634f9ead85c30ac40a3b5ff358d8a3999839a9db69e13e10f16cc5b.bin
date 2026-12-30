@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+script="$(readlink -e -- "${BASH_SOURCE[0]}")" || exit 1
+HERE="$(dirname -- "$script")"
+export LD_LIBRARY_PATH="$HERE/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export XARA_DESKTOP_ROOT="$HERE"
+if [[ -d "$HERE/runtime" ]]; then
+  export XARA_BUNDLED_RUNTIME_DIR="$HERE/runtime"
+fi
+export MESA_GLTHREAD="${MESA_GLTHREAD:-true}"
+export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
+export MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-131072}"
+exec "$HERE/radeon_studio" "$@"

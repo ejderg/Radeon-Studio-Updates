@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/ejderg/Xara-Studio-Updates/main/xara-studio.png" alt="Xara Studio" width="112" height="112" />
 </p>
 
-<h1 align="center">Xara Studio by EjderG — v7.1.1 Stable</h1>
+<h1 align="center">Xara Studio by EjderG — v7.1.2 Stable</h1>
 
 <p align="center">
   <strong>Xara Engine+ EG · Pure Rust + Native Flutter AOT Desktop Suite (Windows x64 &amp; Linux x86_64 AppImage)</strong><br/>
@@ -11,23 +11,23 @@
 
 ---
 
-## İndirme / Download (`v7.1.1` · Build `70101`)
+## İndirme / Download (`v7.1.2` · Build `70102`)
 
 | Platform | Paket / Package | Boyut / Size | SHA-256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 10/11 (x64)** | [XaraStudio-Setup-v7.1.1-Win64.exe](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.1.1/XaraStudio-Setup-v7.1.1-Win64.exe) | 494.7 MB | `11475fa16a5c83cecf584232c861fc2ac2cf5ba2f79b06670390c3a910ce55e4` |
-| **Linux (x86_64 AppImage)** | [Xara-Studio-v7.1.1-x86_64.AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.1.1/Xara-Studio-v7.1.1-x86_64.AppImage) | 19.7 MB | `0deb8a59ce97bd63aab67553f9c2601315f79cd1d5961a582b5c84a9160837dd` |
+| **Windows 10/11 (x64)** | [XaraStudio-Setup-v7.1.2-Win64.exe](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.1.2/XaraStudio-Setup-v7.1.2-Win64.exe) | 494.9 MB | `3ddb15a0ca488120f4f8b863635387759e89f35452e563b24759bffa46e01f9d` |
+| **Linux (x86_64 AppImage)** | [Xara-Studio-v7.1.2-x86_64.AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.1.2/Xara-Studio-v7.1.2-x86_64.AppImage) | 246.3 MB | `3f996f1e18b312cc610417c3b1b07fa48873adb27461c79a18c671ce1bba0264` |
 
 ### Linux Tek-Dosya `.AppImage` Kurulumu / Quick Start
 
 ```bash
-curl -fL -o Xara-Studio-v7.1.1-x86_64.AppImage \
-  https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.1.1/Xara-Studio-v7.1.1-x86_64.AppImage
-chmod +x Xara-Studio-v7.1.1-x86_64.AppImage
-./Xara-Studio-v7.1.1-x86_64.AppImage
+curl -fL -o Xara-Studio-v7.1.2-x86_64.AppImage \
+  https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.1.2/Xara-Studio-v7.1.2-x86_64.AppImage
+chmod +x Xara-Studio-v7.1.2-x86_64.AppImage
+./Xara-Studio-v7.1.2-x86_64.AppImage
 ```
 
-> **Not / Note:** Linux `.AppImage` tek dosyadır, doğrudan çalışır, resmi `libonnxruntime.so` (v1.23.2) dahildir ve uygulama içinden RSA-3072 imzalı otomatik güncelleme destekler. Ekran kaydı ve kodlama için sisteminizde `ffmpeg` kurulu olması yeterlidir (`sudo apt install ffmpeg`).
+> **Not / Note:** Linux `.AppImage` tek dosyadır ve **21 AI Süper Çözünürlük + 10 RIFE (`v4.0–v4.10`) ONNX modeli + RNNoise (`bd.rnnn`) + resmi `libonnxruntime.so` (v1.23.2)** kurulu olarak gelir! Uygulama içinden RSA-3072 imzalı otomatik güncelleme destekler. Ekran kaydı ve kodlama için sisteminizde `ffmpeg` kurulu olması yeterlidir (`sudo apt install ffmpeg`).
 
 ---
 
@@ -36,22 +36,22 @@ chmod +x Xara-Studio-v7.1.1-x86_64.AppImage
 - **Yüksek FPS Video Kodlama (`Xara Engine+ EG`):**
   - Donanım kodlama: **AMD AMF / VA-API**, **NVIDIA NVENC**, **Intel QSV** (AV1, HEVC 10-bit, H.264).
   - CPU & Mastering kodlama: **SVT-AV1 Essential** (Paralel GOP iş paylaşımı), **SVT-AV1**, **x265**, **x264**, **ProRes 422**, **DNxHR**, **FFV1**, **VP9** + HandBrake tarzı MP4 Web Optimizasyonu (`+faststart`).
-- **AI Video Büyütme & RIFE Ara Kare Üretimi:**
-  - Windows'ta **DirectML GPU** (Auto-FP16), Linux'ta dahili **`libonnxruntime.so` Çok Çekirdekli SIMD** ile 2×/4× AI Upscale ve 60/120 FPS RIFE akıcılık; Quality Guardian 2.0 renk & luma doğrulaması.
+- **31 Dahili AI Büyütme & RIFE Ara Kare Modeli (Win + Linux):**
+  - Windows'ta **DirectML GPU** (Auto-FP16), Linux'ta dahili **`libonnxruntime.so` Çok Çekirdekli SIMD** ile **21 AI Upscale/Restore** ve **10 RIFE (`v4.0–v4.10`)** modeli kutudan çıkar çıkmaz hazır; Quality Guardian 2.0 renk & luma doğrulaması.
 - **YouTuber Stüdyo Ekran Kaydedici Pro (Win + Linux):**
-  - **DXGI / PipeWire / X11** yakalama, **Webcam / Facecam PiP** katmanı, **Broadcast Mikrofon DSP** + **Auto-Ducking**, **Anlık Tekrar (Instant Replay)** tamponu, canlı disk süresi & CLIP uyarılı VU metre, küresel kısayollar ve sıfır kare düşümlü CFR kayıt.
-- **Ultra-Akıcı 0-Outline 3D Sıvı Cam Arayüz & 38 Lüks Tema:**
-  - Windows'ta **1–2 ms**, Linux Mesa OpenGL & düşük VRAM iGPU'larda **5–12 ms** kare süresi; minimum boşta RAM/CPU ayak izi (`MALLOC_ARENA_MAX=2` + `malloc_trim(0)`), **Discord Rich Presence** ve tam **Türkçe / English** desteği.
+  - **DXGI / PipeWire / X11** yakalama, **Webcam / Facecam PiP** katmanı, **Broadcast Mikrofon DSP + dahili RNNoise** + **Auto-Ducking**, **Anlık Tekrar (Instant Replay)** tamponu, tek tıkla **Akıllı Donanım Ayarı**, canlı disk süresi & CLIP uyarılı VU metre, küresel kısayollar ve sıfır kare düşümlü CFR kayıt.
+- **Adaptif Donanım/UI Zekâsı, 0-Outline 3D Sıvı Cam Arayüz & 38 Lüks Tema:**
+  - Windows'ta **1–2 ms**, Linux Mesa OpenGL & düşük VRAM iGPU'larda **5–12 ms** kare süresi; canlı RAM ölçümü + tek tıkla **Belleği Temizle**, donanıma göre otomatik ilk açılış profili, **10 gerçek Laboratuvar/Kuyruk motoru**, **Discord Rich Presence** ve tam **Türkçe / English** desteği.
 
 ---
 
-## v7.1.1 Yenilikleri & Düzeltmeleri / Changelog
+## v7.1.2 Yenilikleri & Düzeltmeleri / Changelog
 
-- **Linux 21 ms → 5–12 ms GPU Optimizasyonu:** Tam ekran `FadeTransition` (`saveLayer` FBO) ve pencere başına 40+ gereksiz Mesa OpenGL fragment shader geçişi kaldırıldı; diyalog stencil `ClipRRect` maliyeti temizlendi.
-- **Linux Tema Yenilenme/Titreme Hatası Çözüldü:** `_svgMotifCache` taşma döngüsü (`2 → 12`) ve Tema Koleksiyonu kart yenilenmesi düzeltildi, arka plan CPU dalgalanmalarının `eco` modunu tetiklemesi engellendi, `XDG_STATE_HOME` boş değer koruması ve atomik yazma yedeği eklendi.
-- **Linux `onnxruntime.dll (DirectML)` Hatası Tamamen Giderildi:** Resmi `libonnxruntime.so` v1.23.2 doğrudan `.AppImage` içine gömüldü; çok çekirdekli Linux ONNX yürütücüsü, yazılabilir AppImage model dizini (`~/.local/state/EjderG/Xara Studio/runtime`), FFmpeg 4.4.2 (`-vsync cfr`) uyumluluğu ve otomatik VA-API donanım doğrulama/yedekleme eklendi.
-- **Minimal RAM & Boşta Sıfır Yük:** Linux `MALLOC_ARENA_MAX=2` + `MALLOC_MMAP_THRESHOLD_=131072`, periyodik `malloc_trim(0)` / `SetProcessWorkingSetSize`, 4 MB görsel önbelleği ve pencere simge durumunda GTK3/Windows uyku modu eklendi.
-- **Temiz Linux APU/GPU İsimleri & AppImage Servisi:** AMD APU kod adları (`Mendocino` → `AMD Radeon 610M`, `Phoenix` → `780M`, `Rembrandt` → `680M`) temizlendi ve Linux AppImage `systemd --user` başlangıç servisi kalıcı `$APPIMAGE` yoluna bağlandı.
+- **Linux `.AppImage` Artık 31 AI + RIFE + RNNoise Modeliyle Kurulu Gelir:** 21 ONNX Süper Çözünürlük/Onarım modeli, 10 RIFE ara kare modeli (`v4.0–v4.10`), RNNoise nöral mikrofon gürültü engelleme modeli (`bd.rnnn`) ve resmi `libonnxruntime.so` v1.23.2 doğrudan Linux `.AppImage` paketine gömüldü; çift katmanlı salt-okunur dahili + yazılabilir kullanıcı dizini mimarisiyle sıfır kopyalama gecikmesiyle anında çalışır.
+- **10 Eksik Laboratuvar & Kuyruk Motoru Gerçek Olarak Tamamlandı:** Kare Sürekliliği (`VFR/CFR`), Kodek Karşılaştırması, Preset Karşılaştırması, RIFE Backend Karşılaştırması, Akış Kalibrasyonu, Bekleyenlere Toplu Ayar Uygulama, Klasör İzleme, Zamanlanmış Kuyruk Otomatik Başlatıcı, Kayıpsız Klip Birleştirici (`-c copy`) ve Önceki Kuyruğu Geri Alma (`Undo`).
+- **Kritik Kök Hata Düzeltmeleri (Win + Linux):** Sahne algılamada FFmpeg 4.4.2 (`-vsync cfr`) uyumluluğu, `libvmaf` olmayan sistemlerde otomatik `SSIM + PSNR` kalite karşılaştırma yedeği, Linux ekran kaydedicide `AV1/HEVC VA-API → H.264 VA-API` akıllı donanım yedeği, taze Linux kurulumunda ONNX içe aktarma dizin oluşturma düzeltmesi ve panik korumaları.
+- **Adaptif Donanım, GPU & Kayıt Zekâsı:** İlk açılışta GPU/VRAM/RAM/CPU çekirdek sayısına göre otomatik profil (`Amiral Gemisi / Yüksek Performans / Dengeli / Hafif`), canlı P95 raster süresine duyarlı adaptif GPU çizim yolu (`Ultra / Dengeli / Lean`), Ekran Kaydedici Pro **Akıllı Ayar**, Performans Analizinde canlı **Uygulama Belleği (RAM)** + **Belleği Temizle** ve AI Model Yöneticisinde tek tıkla model indirme + **Dahili** rozetleri.
+- **Güncelleme Arayüzü İyileştirmeleri:** Canlı indirme ilerleme çubuğu (`MB / Toplam`) ve sürüm notları önizlemesi, 0 analiz uyarısı, tam Türkçe/İngilizce çeviri.
 
 ---
 
