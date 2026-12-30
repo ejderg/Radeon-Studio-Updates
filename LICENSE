@@ -7,19 +7,23 @@ Tüm Hakları Saklıdır. / All Rights Reserved.
 ===============================================================================
 1. SAHİPLİK VE FİKRİ MÜLKİYET HAKLARI (OWNERSHIP & INTELLECTUAL PROPERTY)
 ===============================================================================
-"Xara Studio", "Xara Studio by EjderG", "Xara Engine+ EG" ve bu yazılıma
-ait tüm kaynak kodları, derlenmiş ikili dosyalar (Windows: Xara Studio.exe,
-xara_engine_eg.dll, Studio.Update.exe; Linux: xara_studio, xara-studio,
-libxara_engine_eg.so), kullanıcı arayüzü tasarımı, Liquid Glass görsel/hareket
-motoru, temalar, profiller, simgeler, kurulum betikleri, belgeler ve ticari
-markaların tüm yasal, mali, manevi ve fikri mülkiyet haklarının tek ve münhasır
-sahibi EjderG (EjderGörkem)'dir.
+"Xara Studio" ("Xara", Xaragoth Studio'nun kısaltmasıdır — EjderG ve
+arkadaşları tarafından kurulan bağımsız stüdyo/ekip), "Xara Studio by EjderG",
+"Xara Engine+ EG" ve bu yazılıma ait tüm kaynak kodları, derlenmiş ikili
+dosyalar (Windows: Xara Studio.exe, xara_engine_eg.dll, Studio.Update.exe;
+Linux: xara_studio, xara-studio, libxara_engine_eg.so), kullanıcı arayüzü
+tasarımı, Liquid Glass görsel/hareket motoru, temalar, profiller, simgeler,
+kurulum betikleri, belgeler ve ticari markaların tüm yasal, mali, manevi ve
+fikri mülkiyet haklarının tek ve münhasır sahibi EjderG (EjderGörkem) /
+Xaragoth Studio'dur.
 
 All title, copyright, trade secrets, trademarks, and other intellectual property
-rights in and to "Xara Studio", "Xara Studio by EjderG", "Xara Engine+ EG",
-all source code, compiled binaries (Windows and Linux), user interface designs,
-Liquid Glass visuals/motion engine, themes, presets, artwork, installers, and
-documentation are the sole and exclusive property of EjderG (EjderGörkem).
+rights in and to "Xara Studio" ("Xara" is the short name/abbreviation of
+"Xaragoth Studio", an independent studio/collective founded by EjderG and
+friends), "Xara Studio by EjderG", "Xara Engine+ EG", all source code,
+compiled binaries (Windows and Linux), user interface designs, Liquid Glass
+visuals/motion engine, themes, presets, artwork, installers, and documentation
+are the sole and exclusive property of EjderG (EjderGörkem) / Xaragoth Studio.
 
 ===============================================================================
 2. KULLANIM İZNİ VE KISITLAMALAR (GRANT OF LICENSE & RESTRICTIONS)
@@ -67,7 +71,7 @@ doğrudan veya dolaylı zararlardan sorumlu tutulamaz.
 
 ===============================================================================
 Yasal Hak Sahibi / Sole Legal Rights Owner:
-  EjderG (EjderGörkem)
-  Ürün / Product: Xara Studio by EjderG (Windows & Linux)
+  EjderG (EjderGörkem) · Xaragoth Studio
+  Ürün / Product: Xara Studio by EjderG (Xaragoth Studio · Windows & Linux)
   Resmi Güncelleme Kanalı: https://github.com/ejderg/Xara-Studio-Updates
 ===============================================================================

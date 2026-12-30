@@ -1,0 +1,26 @@
+THIRD-PARTY OPEN SOURCE NOTICES — XARA STUDIO BY EJDERG
+===============================================================================
+Xara Studio (Xaragoth Studio) by EjderG itself is proprietary software owned
+exclusively by EjderG (EjderGörkem) / Xaragoth Studio — Copyright © 2025–2026.
+"Xara" is the short name/abbreviation of "Xaragoth Studio".
+All Rights Reserved. See LICENSE for full proprietary terms.
+
+The following independent third-party open-source components are used at
+runtime or build time under their respective upstream licenses:
+
+1. Flutter SDK & Dart Runtime
+   License: BSD 3-Clause License (Google LLC & Contributors)
+   Full notices are also viewable inside the app under "Üçüncü Parti Lisanslar".
+
+2. Rust Community Crates (serde, serde_json, rayon, sha2, base64, half, zip, ort)
+   Licenses: MIT / Apache-2.0 dual-licensed by their respective authors.
+
+3. Bundled Fonts (Inter, Manrope, Space Grotesk, Outfit, Plus Jakarta Sans,
+   Sora, Syne, Unbounded, Rubik, Montserrat, Chakra Petch)
+   License: SIL Open Font License 1.1 (OFL-1.1).
+
+4. External Media & Inference Runtimes (when installed / bundled in runtime/)
+   - FFmpeg / FFprobe: LGPL v2.1+ / GPL v2+ (https://ffmpeg.org)
+   - ONNX Runtime: MIT License (Microsoft Corporation)
+   - SVT-AV1 / SVT-AV1 Essential: BSD 3-Clause Clear License
+===============================================================================

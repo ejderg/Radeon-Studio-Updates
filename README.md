@@ -1,7 +1,8 @@
 # Xara Studio by EjderG
 
 **v7.0.0 Stable · Xara Engine+ EG · Windows x64 & Linux x86_64**
-**Copyright © 2025–2026 EjderG (EjderGörkem). Tüm Hakları Saklıdır / All Rights Reserved.**
+**"Xara", EjderG ve arkadaşları tarafından kurulan Xaragoth Studio'nun kısaltmasıdır ("Xara" = *Xaragoth Studio*).**
+**Copyright © 2025–2026 EjderG (EjderGörkem) / Xaragoth Studio. Tüm Hakları Saklıdır / All Rights Reserved.**
 
 > **Türkçe** · [English ↓](#english)
 
@@ -63,7 +64,7 @@ Bloğun tamamını normal kullanıcı terminaline yapıştırın. Betik, sistem 
   tmp="$(mktemp -d)"
   trap 'rm -rf -- "${tmp:?}"' EXIT
   curl -fL --retry 3 "https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.0.0/Xara-Studio-Linux-x86_64-v7.0.0.tar.gz" -o "$tmp/studio.tar.gz"
-  printf '%s  %s\n' "bde7691a7846962a7e5b55cd56dfcdf1bfe4f7c810863c4e858d8ff3ae392e8d" "$tmp/studio.tar.gz" | sha256sum -c -
+  printf '%s  %s\n' "03a7b2abf618f79238124c6a501d9f2a6c90f3f12cfa1c5070e533b1d3077b41" "$tmp/studio.tar.gz" | sha256sum -c -
   tar -xzf "$tmp/studio.tar.gz" -C "$tmp"
   "$tmp/xara-studio-linux/install-system.sh"
   if [ -f "${XDG_DATA_HOME:-$HOME/.local/share}/applications/xara-studio.desktop" ]; then
@@ -84,7 +85,7 @@ Yeni bir terminalde `xara-studio` komutunu çalıştırın. Hedefi kontrol etmek
   tmp="$(mktemp -d)"
   trap 'rm -f -- "$tmp/studio.tar.gz" && rmdir -- "$tmp"' EXIT
   curl -fL --retry 3 "https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.0.0/Xara-Studio-Linux-x86_64-v7.0.0.tar.gz" -o "$tmp/studio.tar.gz"
-  printf '%s  %s\n' "bde7691a7846962a7e5b55cd56dfcdf1bfe4f7c810863c4e858d8ff3ae392e8d" "$tmp/studio.tar.gz" | sha256sum -c -
+  printf '%s  %s\n' "03a7b2abf618f79238124c6a501d9f2a6c90f3f12cfa1c5070e533b1d3077b41" "$tmp/studio.tar.gz" | sha256sum -c -
   mkdir -p "$HOME/XaraStudio"
   tar -xzf "$tmp/studio.tar.gz" -C "$HOME/XaraStudio" --strip-components=1
   "$HOME/XaraStudio/install-desktop.sh"
@@ -98,7 +99,7 @@ Uygulamalar menüsünden veya `"$HOME/XaraStudio/xara-studio"` komutuyla başlat
 ## Sürüm ve imza doğrulaması
 
 - **v7.0.0 · Build 70000** — Güncelleme kanalları RSA-3072 ve SHA-256 ile doğrulanır.
-- **Yasal Haklar:** Bu depo yalnızca derlenmiş yayın dosyalarını ve imzalı güncelleme kanallarını barındırır; kaynak kodu içermez. Tüm hakları **EjderG (EjderGörkem)** adına saklıdır ([LICENSE](LICENSE), [COPYRIGHT.txt](COPYRIGHT.txt)).
+- **Yasal Haklar:** Bu depo yalnızca derlenmiş yayın dosyalarını ve imzalı güncelleme kanallarını barındırır; kaynak kodu içermez. "Xara", EjderG ve arkadaşları tarafından kurulan **Xaragoth Studio**'nun kısaltmasıdır. Tüm hakları **EjderG (EjderGörkem) / Xaragoth Studio** adına saklıdır ([LICENSE](LICENSE), [COPYRIGHT.txt](COPYRIGHT.txt)).
 
 ---
 
@@ -133,4 +134,4 @@ Uygulamalar menüsünden veya `"$HOME/XaraStudio/xara-studio"` komutuyla başlat
 
 ### License
 
-- **Copyright:** Proprietary software. All rights reserved by **EjderG (EjderGörkem)** ([LICENSE](LICENSE), [COPYRIGHT.txt](COPYRIGHT.txt)). This repository hosts compiled release artifacts and RSA-3072 signed update manifests only (no source code).
+- **Copyright:** Proprietary software. "Xara" is the abbreviation of **Xaragoth Studio** (founded by EjderG and friends). All rights reserved by **EjderG (EjderGörkem) / Xaragoth Studio** ([LICENSE](LICENSE), [COPYRIGHT.txt](COPYRIGHT.txt)). This repository hosts compiled release artifacts and RSA-3072 signed update manifests only (no source code).
