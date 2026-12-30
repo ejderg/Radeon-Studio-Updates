@@ -1,87 +1,61 @@
-# Xara Studio by EjderG · v7.1.0 (Stable)
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/ejderg/Xara-Studio-Updates/main/xara-studio.png" alt="Xara Studio" width="96" />
+  <img src="https://raw.githubusercontent.com/ejderg/Xara-Studio-Updates/main/xara-studio.png" alt="Xara Studio" width="112" height="112" />
 </p>
 
-> **Resmî Yayın & İmzalı Otomatik Güncelleme Deposu / Official Release & Signed Auto-Update Channel**
-> **Xara** = **Xaragoth's Studio** · **Motor / Engine:** `Xara Engine+ EG` (Saf Rust + Yerel Flutter AOT)
-> **Telif Hakkı / Copyright © 2025–2026 EjderG (EjderGörkem) / Xaragoth's Studio — Tüm Hakları Saklıdır / All Rights Reserved.**
+<h1 align="center">Xara Studio by EjderG — v7.1.1 Stable</h1>
+
+<p align="center">
+  <strong>Xara Engine+ EG · Pure Rust + Native Flutter AOT Desktop Suite (Windows x64 &amp; Linux x86_64 AppImage)</strong><br/>
+  <em>"Xara" is the abbreviation of <strong>Xaragoth's Studio</strong> — Copyright © 2025–2026 EjderG (EjderGörkem) / Xaragoth's Studio. All Rights Reserved.</em>
+</p>
 
 ---
 
-## 🇹🇷 Türkçe
+## İndirme / Download (`v7.1.1` · Build `70101`)
 
-### Xara Studio Nedir?
-**Xara Studio**, EjderG (Xaragoth's Studio) tarafından sıfırdan geliştirilen **Saf Rust (`Xara Engine+ EG`) + Yerel Flutter AOT** tabanlı, Windows x64 ve Linux x86_64 için yüksek performanslı video işleme, yapay zeka büyütme ve ekran kayıt stüdyosudur.
+| Platform | Paket / Package | Boyut / Size | SHA-256 |
+| :--- | :--- | :---: | :--- |
+| **Windows 10/11 (x64)** | [XaraStudio-Setup-v7.1.1-Win64.exe](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.1.1/XaraStudio-Setup-v7.1.1-Win64.exe) | 494.7 MB | `11475fa16a5c83cecf584232c861fc2ac2cf5ba2f79b06670390c3a910ce55e4` |
+| **Linux (x86_64 AppImage)** | [Xara-Studio-v7.1.1-x86_64.AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.1.1/Xara-Studio-v7.1.1-x86_64.AppImage) | 19.7 MB | `0deb8a59ce97bd63aab67553f9c2601315f79cd1d5961a582b5c84a9160837dd` |
 
-- **Çoklu Donanım & Yazılım Video Kodlama:** AV1 (`SVT-AV1 Essential`, `libsvtav1`, `av1_amf`, `av1_vaapi`), HEVC / H.265 (`libx265`, `hevc_amf`, `hevc_vaapi`), H.264 (`libx264`, `h264_amf`, `h264_vaapi`), VP9, ProRes, FFV1, DNxHR, 10-bit HDR, Dinamik İş Paylaşımlı Paralel GOP ve HandBrake tarzı MP4 Web Faststart.
-- **Yapay Zeka (AI) Video Büyütme & RIFE Ara Kare Üretimi:** DirectML ONNX (Auto-FP16) ile 2×/4× süper çözünürlük büyütme, RIFE v4 optik akış 60/120+ FPS kare üretimi, birleşik DirectML → P010LE / YUV420 sıfır-ara-bellek hattı ve Quality Guardian 2.0 renk aralığı doğrulaması.
-- **YouTuber Stüdyo Ekran Kaydedici Pro (Windows & Linux):** AMD AMF/VA-API, NVIDIA NVENC ve Intel QSV donanım kaydı, Facecam/Webcam PiP katmanı (konum, boyut, ayna modu), YouTube 4K60 / Oyun 60 Pro / E-Spor 120–240 / Shorts 9:16 / Eğitim+Podcast / Kurgu Master profilleri, 5 kademeli Broadcast Mikrofon DSP + Auto-Ducking, Çoklu Ses İzi, Anlık Tekrar tamponu, YouTube Bölüm İşaretleri (`.chapters.txt`) ve Hızlı Klip Kesici.
-- **Evrensel Gerçek GPU Algılama & Discord Rich Presence:** Windows (DXGI) ve Linux (DRM / `lspci` / `nvidia-smi`) üzerinde AMD Radeon, NVIDIA GeForce RTX ve Intel Arc ekran kartlarını otomatik algılar; üst çubukta, Performans Analizinde, Ekran Kaydedici Pro'da ve Discord durumunda gösterir.
-- **Sıfır Outline 3D Sıvı Cam Arayüz:** 38 özel tema, 3D Sıvı Cam kapsüller, profesyonel CRF/QVBR kalite kademesi çubuğu, Türkçe & İngilizce anında dil değişimi ve RSA-3072 imzalı otomatik güncelleme.
-
-### İndirme & Kurulum (v7.1.0)
-
-#### Windows (x64)
-1. [Releases sayfasından](https://github.com/ejderg/Xara-Studio-Updates/releases/latest) **`XaraStudio-Setup-v7.1.0-Win64.exe`** dosyasını indirin.
-2. Çift tıklayarak kurulumu tamamlayın (FFmpeg, DirectML/ONNX ve tüm gerekli bileşenler dahildir).
-
-#### Linux (x86_64 · Tek Dosya `.AppImage`)
-> **Gereksinim:** `ffmpeg` ve `libgtk-3-0` (Ubuntu 22.04/24.04, Linux Mint 21/22, Arch, Fedora, Pop!_OS uyumlu · `GLIBC <= 2.34`).
+### Linux Tek-Dosya `.AppImage` Kurulumu / Quick Start
 
 ```bash
-# 1) Tek dosya AppImage paketini indirin ve çalıştırma izni verin
-curl -fL "https://github.com/ejderg/Xara-Studio-Updates/releases/latest/download/Xara-Studio-v7.1.0-x86_64.AppImage" -o Xara-Studio-v7.1.0-x86_64.AppImage
-chmod +x Xara-Studio-v7.1.0-x86_64.AppImage
-
-# 2) Doğrudan başlatın (FUSE yoksa --appimage-extract-and-run ekleyin)
-./Xara-Studio-v7.1.0-x86_64.AppImage
+curl -fL -o Xara-Studio-v7.1.1-x86_64.AppImage \
+  https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.1.1/Xara-Studio-v7.1.1-x86_64.AppImage
+chmod +x Xara-Studio-v7.1.1-x86_64.AppImage
+./Xara-Studio-v7.1.1-x86_64.AppImage
 ```
 
-> **Not:** FUSE (`libfuse2`) kurulu olmayan sistemlerde:
-> ```bash
-> ./Xara-Studio-v7.1.0-x86_64.AppImage --appimage-extract-and-run
-> ```
+> **Not / Note:** Linux `.AppImage` tek dosyadır, doğrudan çalışır, resmi `libonnxruntime.so` (v1.23.2) dahildir ve uygulama içinden RSA-3072 imzalı otomatik güncelleme destekler. Ekran kaydı ve kodlama için sisteminizde `ffmpeg` kurulu olması yeterlidir (`sudo apt install ffmpeg`).
 
 ---
 
-## 🇬🇧 English
+## Xara Studio Ne Yapar? / What Does Xara Studio Do?
 
-### What is Xara Studio?
-**Xara Studio** (`Xara` = **Xaragoth's Studio**, created by **EjderG**) is a native **Pure Rust (`Xara Engine+ EG`) + Flutter AOT** desktop workstation for **Windows x64** and **Linux x86_64**, engineered for ultra-fast video encoding, AI upscaling & frame interpolation, and pro-grade screen recording.
-
-- **Multi-Codec Hardware & CPU Encoding:** AV1 (`SVT-AV1 Essential`, `libsvtav1`, `av1_amf`, `av1_vaapi`), HEVC (`libx265`, `hevc_amf`, `hevc_vaapi`), H.264 (`libx264`, `h264_amf`, `h264_vaapi`), VP9, ProRes, FFV1, DNxHR, 10-bit HDR, Dynamic Work-Stealing Parallel GOP, and MP4 Web Faststart.
-- **AI Super-Resolution & RIFE Frame Interpolation:** DirectML ONNX (Auto-FP16) 2×/4× upscaling, RIFE v4 optical-flow interpolation (60/120+ FPS), fused DirectML → P010LE / YUV420 zero-intermediate pipeline, and Quality Guardian 2.0 broadcast range verification.
-- **YouTuber Studio Screen Recorder Pro (Windows & Linux):** Hardware AMD AMF/VA-API, NVIDIA NVENC, and Intel QSV capture, Webcam/Facecam PiP overlay, YouTube 4K60 / Gaming 60 Pro / Esports 120–240 / Shorts 9:16 / Tutorial+Podcast / Editing Master presets, 5-mode Studio Microphone DSP + Auto-Ducking, Multi-Track Audio, Instant Replay buffer, YouTube Chapter Markers (`.chapters.txt`), and Lossless/Discord Clip Cutter.
-- **Universal Real GPU Detection & Discord Rich Presence:** Automatically detects your real discrete AMD Radeon, NVIDIA GeForce RTX, or Intel Arc GPU across the top bar, Performance Profiler, Screen Recorder, and Discord Rich Presence.
-- **Zero-Outline 3D Liquid Glass UI:** 38 curated themes, 3D Liquid Glass capsules, codec-aware Pro CRF/QVBR quality tiers, instant Turkish & English switching, and RSA-3072 signed auto-updates.
-
-### Download & Install (v7.1.0)
-
-#### Windows (x64)
-Download and run **`XaraStudio-Setup-v7.1.0-Win64.exe`** from [GitHub Releases](https://github.com/ejderg/Xara-Studio-Updates/releases/latest).
-
-#### Linux (x86_64 · Single-File `.AppImage`)
-
-```bash
-curl -fL "https://github.com/ejderg/Xara-Studio-Updates/releases/latest/download/Xara-Studio-v7.1.0-x86_64.AppImage" -o Xara-Studio-v7.1.0-x86_64.AppImage
-chmod +x Xara-Studio-v7.1.0-x86_64.AppImage
-./Xara-Studio-v7.1.0-x86_64.AppImage
-```
+- **Yüksek FPS Video Kodlama (`Xara Engine+ EG`):**
+  - Donanım kodlama: **AMD AMF / VA-API**, **NVIDIA NVENC**, **Intel QSV** (AV1, HEVC 10-bit, H.264).
+  - CPU & Mastering kodlama: **SVT-AV1 Essential** (Paralel GOP iş paylaşımı), **SVT-AV1**, **x265**, **x264**, **ProRes 422**, **DNxHR**, **FFV1**, **VP9** + HandBrake tarzı MP4 Web Optimizasyonu (`+faststart`).
+- **AI Video Büyütme & RIFE Ara Kare Üretimi:**
+  - Windows'ta **DirectML GPU** (Auto-FP16), Linux'ta dahili **`libonnxruntime.so` Çok Çekirdekli SIMD** ile 2×/4× AI Upscale ve 60/120 FPS RIFE akıcılık; Quality Guardian 2.0 renk & luma doğrulaması.
+- **YouTuber Stüdyo Ekran Kaydedici Pro (Win + Linux):**
+  - **DXGI / PipeWire / X11** yakalama, **Webcam / Facecam PiP** katmanı, **Broadcast Mikrofon DSP** + **Auto-Ducking**, **Anlık Tekrar (Instant Replay)** tamponu, canlı disk süresi & CLIP uyarılı VU metre, küresel kısayollar ve sıfır kare düşümlü CFR kayıt.
+- **Ultra-Akıcı 0-Outline 3D Sıvı Cam Arayüz & 38 Lüks Tema:**
+  - Windows'ta **1–2 ms**, Linux Mesa OpenGL & düşük VRAM iGPU'larda **5–12 ms** kare süresi; minimum boşta RAM/CPU ayak izi (`MALLOC_ARENA_MAX=2` + `malloc_trim(0)`), **Discord Rich Presence** ve tam **Türkçe / English** desteği.
 
 ---
 
-## SHA-256 Doğrulama / Verification (`v7.1.0`)
+## v7.1.1 Yenilikleri & Düzeltmeleri / Changelog
 
-| Dosya / File | SHA-256 |
-|---|---|
-| `XaraStudio-Setup-v7.1.0-Win64.exe` | `9322254ef0349010006d7fde993b850d1d251fca5df207daedb51459006f61aa` |
-| `Xara-Studio-v7.1.0-x86_64.AppImage` | `698f5f55b67e180142f4bbefc4dc4bb623a8dce4e47c94bbfd6fa6285a6e6516` |
+- **Linux 21 ms → 5–12 ms GPU Optimizasyonu:** Tam ekran `FadeTransition` (`saveLayer` FBO) ve pencere başına 40+ gereksiz Mesa OpenGL fragment shader geçişi kaldırıldı; diyalog stencil `ClipRRect` maliyeti temizlendi.
+- **Linux Tema Yenilenme/Titreme Hatası Çözüldü:** `_svgMotifCache` taşma döngüsü (`2 → 12`) ve Tema Koleksiyonu kart yenilenmesi düzeltildi, arka plan CPU dalgalanmalarının `eco` modunu tetiklemesi engellendi, `XDG_STATE_HOME` boş değer koruması ve atomik yazma yedeği eklendi.
+- **Linux `onnxruntime.dll (DirectML)` Hatası Tamamen Giderildi:** Resmi `libonnxruntime.so` v1.23.2 doğrudan `.AppImage` içine gömüldü; çok çekirdekli Linux ONNX yürütücüsü, yazılabilir AppImage model dizini (`~/.local/state/EjderG/Xara Studio/runtime`), FFmpeg 4.4.2 (`-vsync cfr`) uyumluluğu ve otomatik VA-API donanım doğrulama/yedekleme eklendi.
+- **Minimal RAM & Boşta Sıfır Yük:** Linux `MALLOC_ARENA_MAX=2` + `MALLOC_MMAP_THRESHOLD_=131072`, periyodik `malloc_trim(0)` / `SetProcessWorkingSetSize`, 4 MB görsel önbelleği ve pencere simge durumunda GTK3/Windows uyku modu eklendi.
+- **Temiz Linux APU/GPU İsimleri & AppImage Servisi:** AMD APU kod adları (`Mendocino` → `AMD Radeon 610M`, `Phoenix` → `780M`, `Rembrandt` → `680M`) temizlendi ve Linux AppImage `systemd --user` başlangıç servisi kalıcı `$APPIMAGE` yoluna bağlandı.
 
 ---
 
-## Lisans & Güvenlik / License & Security
-- Bu depo yalnızca imzalı güncelleme kanallarını (`channels/`), içerik adresli ikili nesneleri (`objects/`) ve resmî yayın paketlerini barındırır; kaynak kodu içermez.
-- **Zorunlu Sürüm Politikası:** `v6.10.1` öncesi eski sürümler engellidir; önceki `v6.13.0` / `v7.0.0` kurulumları doğrudan `v7.1.0` sürümüne yükseltilir.
-- **Copyright © 2025–2026 EjderG (EjderGörkem) / Xaragoth's Studio. All Rights Reserved.**
+## Yasal Bildirim / Legal Notice
+
+Bu depo yalnızca **Xara Studio by EjderG** (`Xaragoth's Studio`) için RSA-3072 imzalı güncelleme bildirimleri ve derlenmiş yayın dosyalarını barındırır; kaynak kodu içermez.
+**Copyright © 2025–2026 EjderG (EjderGörkem) / Xaragoth's Studio. Tüm Hakları Saklıdır / All Rights Reserved.**
