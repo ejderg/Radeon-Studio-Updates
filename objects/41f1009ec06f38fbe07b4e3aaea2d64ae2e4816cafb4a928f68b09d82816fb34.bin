@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+script="$(readlink -e -- "${BASH_SOURCE[0]}")" || exit 1
+HERE="$(dirname -- "$script")"
+export LD_LIBRARY_PATH="$HERE/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export XARA_DESKTOP_ROOT="$HERE"
+export MESA_GLTHREAD="${MESA_GLTHREAD:-true}"
+exec "$HERE/radeon_studio" "$@"

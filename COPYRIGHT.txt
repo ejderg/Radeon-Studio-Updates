@@ -1,8 +1,8 @@
-Radeon Studio by EjderG (Windows & Linux)
+Xara Studio by EjderG (Windows & Linux)
 Copyright © 2025–2026 EjderG (EjderGörkem). All Rights Reserved.
 Telif Hakkı © 2025–2026 EjderG (EjderGörkem). Tüm Hakları Saklıdır.
 
 Sole Legal & Intellectual Property Owner: EjderG (EjderGörkem)
 License: Proprietary — All Rights Reserved (see LICENSE).
-Engine: RadeonEngine+ EG (Pure Rust + Native Flutter AOT)
-Official Updates: https://github.com/ejderg/Radeon-Studio-Updates
+Engine: Xara Engine+ EG (Pure Rust + Native Flutter AOT)
+Official Updates: https://github.com/ejderg/Xara-Studio-Updates

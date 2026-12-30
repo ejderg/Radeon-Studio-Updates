@@ -1,0 +1,136 @@
+{
+  "balanced": {
+    "encoder": "av1_amf",
+    "bit_depth": 10,
+    "amf_quality": "quality",
+    "qvbr": 22,
+    "bitrate_kbps": 0,
+    "gop_seconds": 0,
+    "name": "AMD · Dengeli AV1"
+  },
+  "master": {
+    "encoder": "av1_amf",
+    "bit_depth": 10,
+    "amf_quality": "high_quality",
+    "qvbr": 14,
+    "bitrate_kbps": 0,
+    "gop_seconds": 0,
+    "name": "AMD · AV1 10 bit kalite"
+  },
+  "stream": {
+    "encoder": "h264_amf",
+    "bit_depth": 8,
+    "amf_quality": "balanced",
+    "bitrate_kbps": 8000,
+    "gop_seconds": 2,
+    "name": "AMD · H.264 8 Mb/sn"
+  },
+  "archive": {
+    "encoder": "hevc_amf",
+    "bit_depth": 10,
+    "amf_quality": "quality",
+    "qvbr": 18,
+    "bitrate_kbps": 0,
+    "gop_seconds": 0,
+    "name": "AMD · Yüksek kalite HEVC"
+  },
+  "compatible": {
+    "encoder": "h264_amf",
+    "bit_depth": 8,
+    "amf_quality": "quality",
+    "qvbr": 21,
+    "bitrate_kbps": 0,
+    "gop_seconds": 2,
+    "name": "AMD · Uyumlu H.264"
+  },
+  "film45": {
+    "encoder": "libx265",
+    "bit_depth": 10,
+    "software_preset": "quality",
+    "software_crf": 18,
+    "aq_mode": 3,
+    "aq_strength": 1,
+    "rc_lookahead": 40,
+    "bitrate_kbps": 0,
+    "gop_seconds": 0,
+    "name": "CPU · HEVC 10 bit / Film"
+  },
+  "anime45": {
+    "encoder": "libx264",
+    "bit_depth": 8,
+    "software_preset": "quality",
+    "software_tune": "animation",
+    "software_crf": 17,
+    "rc_lookahead": 40,
+    "bitrate_kbps": 0,
+    "gop_seconds": 0,
+    "name": "CPU · H.264 / Animasyon"
+  },
+  "vp945": {
+    "encoder": "libvpx-vp9",
+    "bit_depth": 10,
+    "software_preset": "balanced",
+    "bitrate_kbps": 4500,
+    "container": "mkv",
+    "gop_seconds": 4,
+    "two_pass": true,
+    "name": "CPU · VP9 / 4,5 Mb/sn · İki geçiş"
+  },
+  "cpu": {
+    "encoder": "libsvtav1",
+    "bit_depth": 10,
+    "software_preset": "quality",
+    "software_crf": 22,
+    "bitrate_kbps": 0,
+    "gop_seconds": 0,
+    "name": "CPU · SVT-AV1 kalite"
+  },
+  "essential": {
+    "encoder": "svtav1_essential",
+    "bit_depth": 10,
+    "chroma": "420",
+    "software_preset": "balanced",
+    "software_tune": "visual",
+    "software_crf": 23,
+    "ess_profile": "auto",
+    "ess_scd": true,
+    "bitrate_kbps": 0,
+    "gop_seconds": 0,
+    "name": "CPU · AV1 Essential / Dengeli (CRF 23)"
+  },
+  "essential_anime": {
+    "encoder": "svtav1_essential",
+    "bit_depth": 10,
+    "chroma": "420",
+    "software_preset": "balanced",
+    "software_tune": "visual",
+    "software_crf": 22,
+    "ess_profile": "anime",
+    "ess_variance_boost": 2,
+    "ess_variance_curve": 1,
+    "ess_tf_strength": 1,
+    "ess_scd": true,
+    "ess_zone_mode": "anime_lines",
+    "bitrate_kbps": 0,
+    "gop_seconds": 0,
+    "name": "CPU · AV1 Essential / Anime (CRF 22)"
+  },
+  "essential_live": {
+    "encoder": "svtav1_essential",
+    "bit_depth": 10,
+    "chroma": "420",
+    "software_preset": "balanced",
+    "software_tune": "visual",
+    "software_crf": 23,
+    "ess_profile": "live",
+    "ess_variance_boost": 3,
+    "ess_luma_bias": 15,
+    "ess_tf_strength": 2,
+    "ess_film_grain": 6,
+    "ess_scd": true,
+    "ess_zone_mode": "dark_detail",
+    "bitrate_kbps": 0,
+    "gop_seconds": 0,
+    "name": "CPU · AV1 Essential / Gerçek Görüntü (CRF 23)"
+  }
+}
