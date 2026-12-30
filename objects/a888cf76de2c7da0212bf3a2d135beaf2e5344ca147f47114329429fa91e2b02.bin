@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+set -euo pipefail
+script="$(readlink -e -- "${BASH_SOURCE[0]}")" || exit 1
+HERE="$(dirname -- "$script")"
+if [[ ! -x "$HERE/xara_studio" || ! -f "$HERE/lib/libxara_engine_eg.so" || ! -f "$HERE/data/icudtl.dat" ]]; then
+  printf 'Xara Studio: Eksik kurulum veya çalıştırma izni yok (%s).\n' "$HERE" >&2
+  exit 1
+fi
+TARGET="/opt/xara-studio"
+if (( EUID == 0 )) && [[ -n "${SUDO_USER:-}" && "$SUDO_USER" != root ]]; then
+  user_id="$(id -u -- "$SUDO_USER")"
+  exec sudo -H -u "$SUDO_USER" -- env XDG_RUNTIME_DIR="/run/user/$user_id" bash "$script"
+fi
+admin=()
+if (( EUID != 0 )); then
+  admin=(sudo)
+  sudo -v
+fi
+echo "[1/4] Sistem geneline kuruluyor: $TARGET ..."
+"${admin[@]}" install -d -m 0755 /usr/local/bin /usr/share/licenses/xara-studio /usr/share/applications /usr/share/icons/hicolor/256x256/apps /etc/udev/rules.d
+if [[ "$HERE" != "$TARGET" ]]; then
+  if [[ -L "$TARGET" ]]; then
+    echo "Hedef bir sembolik bağlantı: $TARGET" >&2
+    exit 1
+  fi
+  files=(xara-studio xara_studio install-desktop.sh install-system.sh studio-release.json xara_studio_product.json Publisher.pem studio.ico xara-studio.png LICENSE COPYRIGHT.txt THIRD_PARTY_NOTICES.txt compat/xara_studio_product.json lib data)
+  for item in "${files[@]}"; do
+    if [[ ! -e "$HERE/$item" || -L "$HERE/$item" ]]; then
+      printf 'Eksik veya geçersiz dosya: %s\n' "$item" >&2
+      exit 1
+    fi
+  done
+  "${admin[@]}" install -d -m 0755 "$TARGET"
+  (cd -- "$HERE" && tar -cf - -- "${files[@]}") | "${admin[@]}" tar --no-same-owner --no-same-permissions -xf - -C "$TARGET"
+fi
+"${admin[@]}" chmod 0755 "$TARGET/xara-studio" "$TARGET/xara_studio" "$TARGET/install-desktop.sh" "$TARGET/install-system.sh"
+"${admin[@]}" ln -sfnT "$TARGET/xara-studio" /usr/local/bin/xara-studio
+"${admin[@]}" install -m 0644 "$TARGET/LICENSE" "$TARGET/COPYRIGHT.txt" "$TARGET/THIRD_PARTY_NOTICES.txt" /usr/share/licenses/xara-studio/
+if [[ -f "$TARGET/xara-studio.png" ]]; then
+  "${admin[@]}" install -m 0644 "$TARGET/xara-studio.png" /usr/share/icons/hicolor/256x256/apps/xara-studio.png
+  "${admin[@]}" gtk-update-icon-cache -f -t /usr/share/icons/hicolor >/dev/null 2>&1 || true
+fi
+
+echo "[2/4] Sistem masaüstü kısayolu oluşturuluyor..."
+"${admin[@]}" tee /usr/share/applications/xara-studio.desktop >/dev/null <<DESK
+[Desktop Entry]
+Type=Application
+Name=Xara Studio by EjderG
+X-GNOME-FullName=Xara Studio (Xaragoth's Studio) by EjderG (Copyright © 2025-2026 EjderG / Xaragoth's Studio)
+Comment=Video Encoding, AI Upscaling & Screen Recorder — All Rights Reserved
+Exec=/usr/local/bin/xara-studio
+Path=/opt/xara-studio
+Icon=xara-studio
+StartupWMClass=xara_studio
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+DESK
+
+echo "[3/4] GPU DRM/VA-API udev erişim kuralı ekleniyor..."
+"${admin[@]}" tee /etc/udev/rules.d/99-xara-studio-drm.rules >/dev/null <<UDEV
+# Grant video/render group seamless VA-API / KMS access to hardware GPUs
+SUBSYSTEM=="drm", KERNEL=="renderD*", GROUP="render", MODE="0660"
+SUBSYSTEM=="drm", KERNEL=="card*", GROUP="video", MODE="0660"
+UDEV
+"${admin[@]}" udevadm control --reload-rules 2>/dev/null || true
+
+echo "[4/4] Kullanıcı systemd arka plan servisi (--tray) hazırlanıyor..."
+if (( EUID == 0 )); then
+  echo "Sistem kurulumu tamamlandı. Kullanıcı hizmeti root hesabında etkinleştirilmedi."
+  exit 0
+fi
+mkdir -p "$HOME/.config/systemd/user"
+cat > "$HOME/.config/systemd/user/xara-studio.service" <<UNIT
+[Unit]
+Description=Xara Studio by EjderG (Background Tray & Instant Replay Service)
+After=graphical-session.target pipewire.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/xara-studio --tray
+WorkingDirectory=/opt/xara-studio
+Environment=MESA_GLTHREAD=true
+Environment=MESA_NO_ERROR=1
+Environment=MESA_SHADER_CACHE_DISABLE=false
+Environment=MALLOC_ARENA_MAX=2
+Environment=MALLOC_MMAP_THRESHOLD_=131072
+IOSchedulingClass=best-effort
+IOSchedulingPriority=0
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target
+UNIT
+if ! systemctl --user daemon-reload || ! systemctl --user enable xara-studio.service; then
+  echo "Kullanıcı hizmeti etkinleştirilemedi. Grafik oturumunda systemctl --user enable xara-studio.service çalıştırın." >&2
+fi
+echo "Tamamlandı! Başlatmak için: xara-studio"
