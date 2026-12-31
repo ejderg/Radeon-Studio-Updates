@@ -2,7 +2,7 @@
 
 # Xara Studio by EjderG
 
-**8.5.1 · 80501** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.5.1)
+**8.5.0 · 80500** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.5.0)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -10,31 +10,24 @@ Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bi
 
 | Sistem | İndir | Doğrulama |
 | --- | --- | --- |
-| Windows x64 | [Kurulum dosyası](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.1/XaraStudio-Setup-v8.5.1-Win64.exe) (495.5 MB) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.1/XaraStudio-Setup-v8.5.1-Win64.exe.sha256) |
-| Linux x86_64 | [AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.1/Xara-Studio-v8.5.1-x86_64.AppImage) (239.56 MB) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.1/Xara-Studio-v8.5.1-x86_64.AppImage.sha256) |
+| Windows x64 | [Kurulum dosyası](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe.sha256) |
+| Linux x86_64 | [AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/Xara-Studio-v8.5.0-x86_64.AppImage) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/Xara-Studio-v8.5.0-x86_64.AppImage.sha256) |
 
 Windows’ta kurulum dosyasını çalıştırın. Yerel yayıncı sertifikasını tanımayan sistemler güven uyarısı gösterebilir. Dosyanın özetini indirme tablosundaki değerle karşılaştırın.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\XaraStudio-Setup-v8.5.1-Win64.exe
+Get-FileHash -Algorithm SHA256 .\XaraStudio-Setup-v8.5.0-Win64.exe
 ```
 
 Linux’ta AppImage ile SHA-256 dosyasını aynı dizine indirin. Terminalde o dizinden çalıştırın.
 
 ```bash
-sha256sum -c Xara-Studio-v8.5.1-x86_64.AppImage.sha256 &&
-chmod +x Xara-Studio-v8.5.1-x86_64.AppImage &&
-./Xara-Studio-v8.5.1-x86_64.AppImage
+sha256sum -c Xara-Studio-v8.5.0-x86_64.AppImage.sha256 &&
+chmod +x Xara-Studio-v8.5.0-x86_64.AppImage &&
+./Xara-Studio-v8.5.0-x86_64.AppImage
 ```
 
 Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap gerekmez.
-
-## 8.5.1 sürüm notları
-
-- **Gerçek FFmpeg ilerleme takibi:** AI/RIFE kodlama hattında `%93–99` arasında donan ilerleme göstergesi artık doğrudan FFmpeg’in gerçek kare, FPS ve hız verilerini okur ve sonlandırma boyunca akıcı şekilde `%100`’e ilerler.
-- **İptal edilebilir asenkron boru hattı (`AsyncPipe`):** Boru tamamen dolduğunda veya kodlayıcı yavaşladığında **Durdur** düğmesi kilitlenmeden anında yanıt verir.
-- **Sonlandırma zaman aşımı koruması & çözücü tanılaması:** 120 sn yanıt vermeme koruması ve çözücü kare sayısı/hata günlüğü eklendi.
-- **SVT-AV1 Essential Kalite optimizasyonu:** `lookahead=32` sınırıyla son kare beklemesi kısaltıldı ve halka tampon boyutu dengelendi.
 
 ## Xara Cut Pro
 
@@ -42,19 +35,27 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 - **Görüntü** · Önce ve sonra görünümünü karşılaştırın. RGB histogramı, parlaklık dalga biçimi ve kanal grafiklerini kullanarak gölge, orta ton ve parlak alanları ayarlayın.
 - **Hareket** · Anahtar kareler, geçiş eğrileri, metin katmanları ve görüntü bindirmeleriyle kompozisyon oluşturun.
 - **Ses** · Klip seviyesini, beş bantlı ekolayzırı ve müzik seviyesini ayrı ayarlayın. Konuşma sırasında arka plan sesini otomatik azaltın.
-- **Çıktı** · Kayıpsız kesim için tek bir klip seçin. Filtreler, geçişler ve ses miksi için yeniden kodlama kullanın.
+- **Çıktı** · Kayıpsız kesim için tek bir klip seçin. Filtreler, geçişler ve ses miksi için yeniden kodlama kullanın. Proje dosyası kaynak videoların yollarını saklar. Arşivlerken kaynakları da koruyun.
 
 ## Ekran kaydı ve dönüştürme
 
-**Kayıt** bölümünde ekranı veya pencereyi, çıktı klasörünü ve kare hızını seçin. **Kayıt profilleri** hazır ayarları, **Gelişmiş ayarlar** renk derinliği, anahtar kare aralığı, anlık tekrar ve otomatik durdurma seçeneklerini içerir.
+**Kayıt** bölümünde ekranı veya pencereyi, çıktı klasörünü ve kare hızını seçin. **Kayıt profilleri** hazır ayarları, **Gelişmiş ayarlar** renk derinliği, anahtar kare aralığı, anlık tekrar ve otomatik durdurma seçeneklerini içerir. Ses, yayın ve kaplama ayarlarına ayrı sekmelerden ulaşabilirsiniz.
 
-Dönüştürme kuyruğunda H.264, HEVC ve AV1 kodlama, ONNX ile çözünürlük artırma ve kare oluşturma seçenekleri bulunur.
+Dönüştürme kuyruğunda H.264, HEVC ve AV1 kodlama, ONNX ile çözünürlük artırma ve kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
+
+## 8.5.0 sürüm notları
+
+- Sahne, sessizlik ve ritim kesimleri seçili klibe uygulanır. Diğer klipler korunur.
+- Geçiş süresi, bitişik kliplerin uzunluğuna göre sınırlanır. Görüntü, ses ve geçiş efektleri aynı süreyi kullanır.
+- Projeler kodlayıcı, kalite, seçili klip ve oynatma imleciyle yeniden açılır.
+- GIF çıktısı ses girişlerini atlar. Katmanlı çıktı kısa bir üst video bittiğinde devam eder.
+- Kayıt başlatma denetimi ile durum sorguları ayrıldı. Anlık tekrar günlüğü ve disk sorgularının kaynak kullanımı sınırlandı.
 
 ## English
 
-Xara Studio combines screen capture, timeline editing and batch encoding. Version 8.5.1 fixes encoding stalls and progress freezes around 93–99% by tracking real FFmpeg frame/FPS/speed output, making `AsyncPipe` cancellation-aware, adding a 120s flush stall watchdog, logging decoder truncation diagnostics, capping SVT-AV1 Essential Quality lookahead at 32, and tightening ring buffer sizing.
+Xara Studio combines screen capture, timeline editing and batch encoding. Open a recording in Xara Cut Pro, adjust clips and audio, then send the result to the processing queue. Version 8.5.0 adds clip looping and gain, preserves adjacent clips during automatic cuts, and aligns video and audio transitions. Recording presets and advanced controls are grouped separately.
 
-Download the x64 installer or x86_64 AppImage above. Verify the matching SHA-256 file before use. Existing installations support signed in-app updates without an account.
+Download the x64 installer or x86_64 AppImage above. Verify the matching SHA-256 file before use. The installer uses a local publisher certificate that may trigger a trust warning. Existing installations support signed in-app updates without an account.
 
 ---
 
