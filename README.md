@@ -1,66 +1,101 @@
-<p align="center">
-  <img src="https://raw.githubusercontent.com/ejderg/Xara-Studio-Updates/main/xara-studio.png" alt="Xara Studio" width="112" height="112" />
-</p>
+<p align="center"><img src="xara-studio.png" width="96" height="96" alt="Xara Studio"></p>
 
-<h1 align="center">Xara Studio by EjderG — v7.8.0 Stable</h1>
+<h1 align="center">Xara Studio</h1>
+<p align="center"><strong>by EjderG</strong> · 8.0.0 · Build 80000</p>
 
-<p align="center">
-  <strong>Xara Engine+ EG · Pure Rust + Native Flutter AOT Desktop Suite (Windows x64 &amp; Linux x86_64 AppImage)</strong><br/>
-  <em>"Xara" is the abbreviation of <strong>Xaragoth's Studio</strong> — Copyright © 2025–2026 EjderG (EjderGörkem) / Xaragoth's Studio. All Rights Reserved.</em>
-</p>
+Xara Studio, videoyu hazırlamadan teslim dosyasına kadar aynı projede çalışmak için tasarlanmış bir masaüstü uygulamasıdır. Bir kaydı kırpabilir, farklı kaynaklardan gelen klipleri birleştirebilir, görüntü ve sesi ayrı düzenleyebilir, çıktı için donanım veya yazılım kodlayıcısı seçebilirsiniz.
 
----
+[İndir](#indirme) · [Kurgu](#xara-cut-pro) · [Kodlama](#kodlama) · [Yayın](#canlı-yayın) · [English](#english) · [8.0.0 sürüm notları](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.0.0)
 
-## İndirme / Download (`v7.8.0` · Build `70800`)
+## İndirme
 
-| Platform | Paket / Package | Boyut / Size | SHA-256 |
-| :--- | :--- | :---: | :--- |
-| **Windows 10/11 (x64)** | [XaraStudio-Setup-v7.8.0-Win64.exe](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.8.0/XaraStudio-Setup-v7.8.0-Win64.exe) | 495.4 MB | `d78038efe2d77c07001dc5faca2ae0c4174cdb142ac55576b7051c0d988a569f` |
-| **Linux (x86_64 AppImage)** | [Xara-Studio-v7.8.0-x86_64.AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.8.0/Xara-Studio-v7.8.0-x86_64.AppImage) | 239.4 MB | `89f25dcc0425235406f457c996326646ab8957690816de22d82b7e13f2382678` |
+| Platform | Uygulama | Dosya doğrulama |
+| --- | --- | --- |
+| Windows x64 | [Kurulum dosyası](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.0.0/XaraStudio-Setup-v8.0.0-Win64.exe) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.0.0/XaraStudio-Setup-v8.0.0-Win64.exe.sha256) |
+| Linux x86_64 | [AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.0.0/Xara-Studio-v8.0.0-x86_64.AppImage) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.0.0/Xara-Studio-v8.0.0-x86_64.AppImage.sha256) |
 
-### Linux Tek-Dosya `.AppImage` Kurulumu / Quick Start
+### Windows
 
-```bash
-curl -fL -o Xara-Studio-v7.8.0-x86_64.AppImage \
-  https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.8.0/Xara-Studio-v7.8.0-x86_64.AppImage
-chmod +x Xara-Studio-v7.8.0-x86_64.AppImage
-./Xara-Studio-v7.8.0-x86_64.AppImage
+Kurulum paketinin özetini indirme tablosundaki SHA-256 değeriyle karşılaştırın. Kurulum yerel yayıncı sertifikasıyla imzalanmıştır. Sistem sertifikayı tanımıyorsa yayıncı uyarısı gösterebilir.
+
+```powershell
+Get-FileHash -Algorithm SHA256 .\XaraStudio-Setup-v8.0.0-Win64.exe
 ```
 
-> **Not / Note:** Linux `.AppImage` tek dosyadır ve **AI Süper Çözünürlük + 10 RIFE (`v4.0–v4.10`) ONNX modelleri + RNNoise (`bd.rnnn`) + resmi `libonnxruntime.so` (v1.23.2)** kurulu olarak gelir (Windows'a özgü DirectML/DML dosyaları tamamen temizlenmiştir). Uygulama içinden tek indirmeli, canlı MB/sn ilerlemeli RSA-3072 imzalı otomatik güncelleme destekler.
+### Linux
+
+AppImage ile SHA-256 dosyasını aynı dizine indirin. Medya işlemleri için `ffmpeg` ve `ffprobe` gerekir. Donanım kodlama ve ekran yakalama desteği, sürücülere, oturum türüne ve medya aygıtı izinlerine bağlıdır.
+
+```bash
+sha256sum -c Xara-Studio-v8.0.0-x86_64.AppImage.sha256 &&
+chmod +x Xara-Studio-v8.0.0-x86_64.AppImage &&
+./Xara-Studio-v8.0.0-x86_64.AppImage
+```
+
+FUSE bulunmayan sistemlerde doğrulanmış AppImage dosyasını `--appimage-extract-and-run` seçeneğiyle çalıştırabilirsiniz.
+
+## Xara Cut Pro
+
+**Kurgu** sekmesinde ilk videoyu açın. İlk kaynağın kare hızı ve boyutları, farklı görüntüler bir araya geldiğinde ortak zaman tabanını ve tuvali belirler.
+
+1. **Klip ekle** ile projeye ikinci bir kaynak ekleyin. Bir projede 32 farklı kaynak kullanılabilir.
+2. **Klip sırası** listesinden çalışacağınız klibi seçin. Kaynak görüntüleyicide giriş ve çıkış noktalarını ayarlayın. Klipleri çoğaltabilir, sıralayabilir veya geçici olarak devre dışı bırakabilirsiniz.
+3. Ses seviyesi, parlaklık, doygunluk ve yatay çevirme klip bazında çalışır. Sessiz klipler ses izinde kendi süreleri kadar yer tutar.
+4. Geçiş, renk, hareket, altyazı, görsel ve efekt kanallarını düzenleyin. Kurgu projesini kaydedin, ardından çıktı profilini seçin.
+
+Proje dosyası kaynaklara başvurur. Düzenleme tamamlanana kadar kaynak dosyaları aynı dizinde tutun. Kaynak önizlemesi ile son render arasında efekt ve renk farkları olabilir.
+
+| Kısayol | İşlem |
+| --- | --- |
+| Boşluk | Oynat veya duraklat |
+| ← / → | Bir kare geri veya ileri |
+| I / O | Seçili klibin giriş veya çıkış noktası |
+| S | İmleçte böl |
+| K | Anahtar kare ekle veya seç |
+| Ctrl + Z / Ctrl + Y | Geri al veya yinele |
+
+## Kodlama
+
+| İş akışı | Başlangıç ayarı |
+| --- | --- |
+| Genel paylaşım | H.264, 8 bit, MP4, AAC |
+| Yüksek sıkıştırma | AV1 veya HEVC, kaynakla uyumlu renk aralığı |
+| Yazılım kodlama | AV1 Essential, x264 veya x265. Kısa bir kesitte kalite ve süre karşılaştırması |
+| Büyütme ve kare üretimi | ONNX modeli, ölçek ve RIFE hedef hızı. Sahne kesimlerinde önce önizleme |
+| Çoklu ses ve altyazı | MKV, gerekli dil izleri ve uyumlu akışlarda doğrudan kopyalama |
+
+**Xara Engine+ EG** donanım kodlamasında AMF, QSV, NVENC veya VA-API yollarını sürücü ve biçim desteğine göre kullanır. Uyumlu işlemlerde görüntü bellekteki donanım yüzeyinde kalır. Filtre, renk dönüşümü veya model işlemi ek aktarım gerektirebilir.
+
+10 bit SDR ve HDR10 farklı renk aktarım eğrileri kullanır. HDR10 ekran kaydı için uyumlu bir PQ kaynağı ve desteklenen Windows yakalama yolu gerekir.
+
+## Ekran kaydı
+
+Monitörü veya pencereyi seçin, mikrofon ve sistem sesi seviyelerini denetleyin. Kurgu için 60 FPS ile başlayın. Yüksek yenileme hızında kaçırılan kare ve kodlama hızı sayaçlarını izleyin. Sabit kare hızı, kaynak yetişmediğinde kare tekrarı içerebilir.
+
+## Canlı yayın
+
+**Ekran Kaydet → Canlı Yayın** bölümünde kayıt, yayın veya yayınla eşzamanlı MKV çıkışını seçin.
+
+- **Manuel bağlantı** için sunucu adresini ve anahtarı ayrı alanlara girin. Bağlantı testi ağ erişimini ölçer. Kanal yetkisini doğrulamaz.
+- **Hesap bağla** tarayıcıda OAuth onayı ister. İlgili hizmette kayıtlı bir istemci kimliği ve `http://127.0.0.1:47821/` yönlendirme adresi gerekir. Yalnızca kendi istemci bilgilerinizi kullanın. Hesap parolanızı uygulamaya girmeyin.
+- **Planlanmış etkinlik** için etkinlik kimliğini girin. Bağlı akışta otomatik başlatma ve durdurmayı açın. Yayın başlamadan önce görünürlüğü kontrol edin.
+- **Kanal bağlantısı** için hizmetin sunduğu izinlere göre yayın anahtarı otomatik alınır veya kanal panelindeki RTMPS adresi ve anahtar kullanılır.
+- **Yayını bitir** yerel aktarımı keser. Desteklenen planlanmış etkinliklerde ayrıca tamamlama isteği gönderilir. Diğer bağlı hesaplarda kanal durumu sorgulanır. Çevrimdışı onayı alınmazsa yayın panelini kontrol edin.
+
+Bağlantı bilgileri oturumla sınırlıdır. Önceki sürümden geçmeden yayın ayarlarınızı güvenli bir yerde saklayın. Yayın anahtarı, kodlayıcı çalışırken yerel süreç bilgilerine erişebilen kullanıcılara görünebilir.
+
+## Güncellemeler
+
+Uygulama yayıncı imzasını ve dosya özetlerini kontrol eder. Güncelleme için hesap veya sürüm kontrol aracı gerekmez. Yeni kuruluma geçmeden önce etkin kaydı sonlandırın ve açık projelerinizi kaydedin.
+
+## English
+
+Xara Studio combines video conversion, multitrack editing, desktop capture and live streaming. Use the [download table](#indirme) for the Windows x64 installer or Linux x86_64 AppImage. Compare the SHA-256 digest before launching. The installer uses a local publisher certificate. Linux media processing requires `ffmpeg` and `ffprobe`.
+
+**Xara Cut Pro** supports up to 32 source videos in a project. The first source defines the canvas and frame rate. Add clips, mark in and out points, change their order and adjust audio and colour per clip. Keep source files in place when reopening saved projects.
+
+**Live streaming** supports manual RTMP/RTMPS and session-only OAuth. Register a client with the redirect URI `http://127.0.0.1:47821/`. Scheduled events require a bound stream with automatic start and stop enabled. Some services also require your channel key. Ending transmission requests event completion where supported. Check the dashboard if the application cannot confirm offline status.
 
 ---
 
-## v7.8.0 Yenilikleri / What's New
-
-- **Tam Kare Yapay Zeka İşleme — Tiling Tamamen Kaldırıldı (Win + Linux):**
-  - Yapay zeka büyütmede derinlik algısını ve kenar bütünlüğünü bozan `VRAM parça boyutu` (`tile_size`) ayarı ve gizli otomatik tiling motoru hem Windows hem Linux sürümlerinden tamamen kaldırıldı; tüm ONNX modelleri artık %100 tam kare tek geçişte işlenir.
-- **Linux Sıfır-DirectML (0-DML) + Gerçek AMD AMF + Wayland Ekran Kaydedici Düzeltmesi:**
-  - Linux'ta tüm `_DML.onnx` modelleri, `DirectML akışları` ve Windows'a özgü DirectML arayüz metinleri hem paket düzeyinde hem motor/arayüz düzeyinde tamamen temizlendi.
-  - Linux'ta hem Video Kodlama hem Ekran Kaydedici doğrudan yerel **AMD AMF (`av1_amf` / `hevc_amf` / `h264_amf`)** motorunu kullanır (sistemde `libamfrt64` yoksa dahili kesintisiz DRM köprüsüyle).
-  - Wayland oturumlarında yaşanan *"Kayıt dosyası oluşturulamadı"* hatası `gpu-screen-recorder`, `wl-screenrec`, düzeltilmiş `wf-recorder`, `kmsgrab`, `hyprctl`/`wlr-randr` monitör algılama, hızlı `SIGINT` durdurma ve gerçek hata tanılama desteğiyle kökünden çözüldü.
-- **Kodlayıcıya Göre Dinamik Arayüz & Açık AMF / NVENC / QSV Donanım Kartı (Win + Linux):**
-  - Kodlama ve Ekran Kaydedici bölümlerinde **AMD AMF**, **NVIDIA NVENC** ve **Intel QSV** donanım kodlayıcılarının tamamı açıkça seçilebilir hale getirildi.
-  - Arayüz artık aktif kodlayıcıya göre akıllıca filtrelenir: CPU kodlayıcı seçildiğinde GPU/AMF ayarları, GPU seçildiğinde ise CPU preset/CRF/iş parçacığı ayarları gizlenir.
-- **Intel Arc B580 QSV Sıfır-Kopya (Zero-Copy) Ekran Kaydı & Intel i5-14100F (4C/8T AVX2) Mega FPS Boost:**
-  - Windows Intel QSV ekran kaydında tam VRAM hattı (`ddagrab` + `hwmap=derive_device=qsv:extra_hw_frames=16,vpp_qsv`) ve temiz OneVPL ICQ hız denetimi ile takılma ve düşük bit hızı darboğazı giderildi.
-  - 8 iş parçacıklı Intel AVX2 işlemciler için 7 kodlayıcı thread bütçesi, 2-işçili Paralel GOP (`lp=2`), `lp=0:pin=0` tek-işçi ölçekleme, Windows `D3D11VA` donanım kod çözme boşaltması ve SVT-AV1 Essential optimizasyonlarıyla dev FPS artışı sağlandı.
-- **YouTube Live & Kick Hesap Girişli Canlı Yayın (RTMP/RTMPS):**
-  - Canlı yayın motorunda otomatik H.264 8-bit + 2 sn GOP + `-flvflags no_duration_filesize`, ses seçili değilse otomatik 48 kHz sessiz AAC enjeksiyonu ve canlı TCP/TLS RTMP bağlantı testi eklendi.
-  - Ekran Kaydedici Canlı Yayın sekmesine tek tıkla **YouTube Live** ve **Kick** hesap bağlama, yönetme ve geçiş kartları eklendi.
-
----
-
-## Temel Özellikler / Core Features
-
-- **Çerçevesiz Modern 3D Arayüz (0 Outline · 1–3 ms · Win & Linux):** Özel sürüklenebilir başlık çubuğu, Windows 11 yuvarlatılmış köşeler ve 3 ana çalışma alanı (**Video Dönüştür · Xara Cut Pro · Ekran Kaydet**).
-- **Xara Cut Pro (Tam Ekran NLE Stüdyosu):** 8 hız eğrisi grafiği, 6-eksenli elmas (`◆`) keyframe (+Döndürme), prosedürel kamera sarsıntısı, 3D `.CUBE` LUT, 3-Yönlü renk dengesi, 15 görsel efekt, özel shader geçişleri, AI Sessizlik & Sahne Kesici, `.SRT` altyazı, 7 prosedürel SFX, ProRes 422 HQ & GIF dışa aktarma.
-- **Stüdyo Seviyesi Ekran Kaydedici & Canlı Yayın Pro:** 3-izli ses mikseri, RNNoise/FFT+NLM mikrofon DSP, PNG logo & canlı saat, YouTube/Kick/Twitch RTMP/RTMPS canlı yayın + eşzamanlı MKV kayıt ve Anlık Tekrar.
-- **Saf Rust Motor (`Xara Engine+ EG`) & Yerleşik AI/RIFE Modelleri:** AVX-512/AVX2 SIMD çekirdekleri, Paralel GOP iş paylaşımı, donanım hızlandırmalı AMD AMF / NVIDIA NVENC / Intel QSV ve tam kare ONNX Süper Çözünürlük + RIFE.
-
----
-
-## Yasal Bildirim / Legal Notice
-
-Bu depo yalnızca **Xara Studio by EjderG** (`Xaragoth's Studio`) için RSA-3072 imzalı güncelleme bildirimleri ve derlenmiş yayın dosyalarını barındırır; kaynak kodu içermez.
-**Copyright © 2025–2026 EjderG (EjderGörkem) / Xaragoth's Studio. Tüm Hakları Saklıdır / All Rights Reserved.**
+© 2025–2026 EjderG · Xaragoth's Studio · [Lisans](LICENSE) · [Bileşen bildirimleri](THIRD_PARTY_NOTICES.txt)

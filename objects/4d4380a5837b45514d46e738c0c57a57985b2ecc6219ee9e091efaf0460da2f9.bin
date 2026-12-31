@@ -1,0 +1,43 @@
+XARA STUDIO BY EJDERG — ÖZEL MÜLKİYET YAZILIM LİSANSI VE TELİF HAKKI BİLDİRİMİ
+PROPRIETARY SOFTWARE LICENSE AND COPYRIGHT NOTICE (ALL RIGHTS RESERVED)
+
+Telif Hakkı / Copyright © 2025–2026 EjderG (EjderGörkem).
+Tüm Hakları Saklıdır. / All Rights Reserved.
+
+1. SAHİPLİK VE FİKRİ MÜLKİYET HAKLARI
+"Xara Studio" ("Xara", Xaragoth's Studio'nun kısaltmasıdır — EjderG ve
+arkadaşları tarafından kurulan bağımsız stüdyo/ekip), "Xara Studio by EjderG",
+"Xara Engine+ EG" ve bu yazılıma ait tüm kaynak kodları, derlenmiş ikili
+dosyalar (Windows & Linux), arayüz tasarımı, Liquid Glass görsel/hareket
+motoru, temalar, profiller, simgeler, kurulum betikleri, belgeler ve ticari
+markaların tüm yasal, mali, manevi ve fikri mülkiyet haklarının tek ve münhasır
+sahibi EjderG (EjderGörkem) / Xaragoth's Studio'dur.
+
+All title, copyright, trade secrets, trademarks, and other intellectual property
+rights in and to "Xara Studio" ("Xara" is the short name/abbreviation of
+"Xaragoth's Studio", an independent studio/collective founded by EjderG and
+friends), "Xara Studio by EjderG", "Xara Engine+ EG", all source code, compiled
+binaries (Windows & Linux), UI design, themes, presets, artwork, installers,
+and documentation are the sole and exclusive property of EjderG (EjderGörkem)
+/ Xaragoth's Studio.
+
+2. KISITLAMALAR (PROPRIETARY / CLOSED SOURCE)
+EjderG (EjderGörkem)'in önceden alınmış açık ve yazılı izni olmaksızın:
+• Kopyalama, çoğaltma, yeniden dağıtma, satma, kiralama veya alt lisanslama;
+• Tersine mühendislik (reverse engineering), decompile, disassemble veya yama;
+• Telif hakkı, mülkiyet, RSA-SHA256 dijital imza veya marka bildirimlerini
+  kaldırma ya da değiştirme;
+• Başka bir ürün altında yeniden markalama (rebranding) kesinlikle yasaktır.
+
+3. ÜÇÜNCÜ PARTİ AÇIK KAYNAK BİLEŞENLER
+Çalışma zamanında kullanılan üçüncü parti açık kaynak bileşenler (Flutter, Rust
+paketleri, OFL yazı tipleri, FFmpeg, ONNX Runtime) kendi lisanslarına tabidir
+(bkz. THIRD_PARTY_NOTICES.txt ve "Üçüncü Parti Lisanslar"). Bu durum EjderG
+(EjderGörkem)'in Xara Studio üzerindeki münhasır mülkiyet haklarını etkilemez.
+
+4. GARANTİ REDDİ
+Yazılım "OLDUĞU GİBİ" ("AS IS") sunulmaktadır.
+
+Yasal Hak Sahibi / Sole Legal Owner: EjderG (EjderGörkem) · Xaragoth's Studio
+Platformlar: Windows (x86_64) & Linux (x86_64 Native AOT)
+Resmi Kanal: https://github.com/ejderg/Xara-Studio-Updates
