@@ -4,7 +4,7 @@
 
 # Xara Studio by EjderG
 
-**8.6.0 · 80600** · [Sürüm dosyaları / Downloads](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fejderg%2FXara-Studio-Updates%2Freleases%2Ftag%2Fv8.6.0)
+**8.7.0 · 80700** · [Sürüm dosyaları / Downloads](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fejderg%2FXara-Studio-Updates%2Freleases%2Ftag%2Fv8.7.0)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -12,21 +12,21 @@ Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bi
 
 | Sistem | İndir | Doğrulama |
 | :--- | :--- | :--- |
-| Windows x64 | [Kurulum dosyası](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fejderg%2FXara-Studio-Updates%2Freleases%2Fdownload%2Fv8.6.0%2FXaraStudio-Setup-v8.6.0-Win64.exe) | [SHA-256](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fejderg%2FXara-Studio-Updates%2Freleases%2Fdownload%2Fv8.6.0%2FXaraStudio-Setup-v8.6.0-Win64.exe.sha256) |
-| Linux x86_64 | [AppImage](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fejderg%2FXara-Studio-Updates%2Freleases%2Fdownload%2Fv8.6.0%2FXara-Studio-v8.6.0-x86_64.AppImage) | [SHA-256](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fejderg%2FXara-Studio-Updates%2Freleases%2Fdownload%2Fv8.6.0%2FXara-Studio-v8.6.0-x86_64.AppImage.sha256) |
+| Windows x64 | [Kurulum dosyası](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fejderg%2FXara-Studio-Updates%2Freleases%2Fdownload%2Fv8.7.0%2FXaraStudio-Setup-v8.7.0-Win64.exe) | [SHA-256](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fejderg%2FXara-Studio-Updates%2Freleases%2Fdownload%2Fv8.7.0%2FXaraStudio-Setup-v8.7.0-Win64.exe.sha256) |
+| Linux x86_64 | [AppImage](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fejderg%2FXara-Studio-Updates%2Freleases%2Fdownload%2Fv8.7.0%2FXara-Studio-v8.7.0-x86_64.AppImage) | [SHA-256](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2Fejderg%2FXara-Studio-Updates%2Freleases%2Fdownload%2Fv8.7.0%2FXara-Studio-v8.7.0-x86_64.AppImage.sha256) |
 
 Windows’ta kurulum dosyasını çalıştırın. Yerel yayıncı sertifikasını tanımayan sistemler güven uyarısı gösterebilir. Dosyanın özetini indirme tablosundaki değerle karşılaştırın.
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\XaraStudio-Setup-v8.6.0-Win64.exe
+Get-FileHash -Algorithm SHA256 .\XaraStudio-Setup-v8.7.0-Win64.exe
 ```
 
 Linux’ta AppImage ile SHA-256 dosyasını aynı dizine indirin. Terminalde o dizinden çalıştırın.
 
 ```bash
-sha256sum -c Xara-Studio-v8.6.0-x86_64.AppImage.sha256 &&
-chmod +x Xara-Studio-v8.6.0-x86_64.AppImage &&
-./Xara-Studio-v8.6.0-x86_64.AppImage
+sha256sum -c Xara-Studio-v8.7.0-x86_64.AppImage.sha256 &&
+chmod +x Xara-Studio-v8.7.0-x86_64.AppImage &&
+./Xara-Studio-v8.7.0-x86_64.AppImage
 ```
 
 Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap gerekmez.
@@ -45,7 +45,7 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 
 Dönüştürme kuyruğunda AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1 ve SVT-AV1-Essential ile H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
 
-## 8.6.0 sürüm notları
+## 8.7.0 sürüm notları
 
 - DirectML AI büyütme ve RIFE çıkarımında Rayon iş parçacığı havuzu ile oturum kilidi arasındaki kilitlenme giderildi; FP16 dönüşümü ve bellek iadesi kilit dışına alındı.
 - Motor genelinde tiling tamamen kapatıldı; AI büyütme tam kare tek geçişte, SVT-AV1 / SVT-AV1-Essential (ekran kaydı dahil) sıfır tile ile ve libaom-av1 1×1 olarak çalışır.
@@ -56,7 +56,7 @@ Dönüştürme kuyruğunda AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1 ve SVT-AV1-
 
 ## English
 
-Xara Studio combines screen capture, timeline editing and batch encoding. Open a recording in Xara Cut Pro, adjust clips and audio, then send the result to the processing queue. Version 8.6.0 eliminates the DirectML/Rayon deadlock, disables tiling engine-wide across AI and AV1 encoders, adds Windows Zero-Copy CUDA capture for NVENC and native Linux AMF/QSV/NVENC hardware paths without VA-API, and upgrades multi-GPU scheduling, SVT-AV1-Essential quality, Quality Guardian 2.0 calibration and cancel stability.
+Xara Studio combines screen capture, timeline editing and batch encoding. Open a recording in Xara Cut Pro, adjust clips and audio, then send the result to the processing queue. Version 8.7.0 eliminates the DirectML/Rayon deadlock, disables tiling engine-wide across AI and AV1 encoders, adds Windows Zero-Copy CUDA capture for NVENC and native Linux AMF/QSV/NVENC hardware paths without VA-API, and upgrades multi-GPU scheduling, SVT-AV1-Essential quality, Quality Guardian 2.0 calibration and cancel stability.
 
 Download the x64 installer or x86_64 AppImage above. Verify the matching SHA-256 file before use. The installer uses a local publisher certificate that may trigger a trust warning. Existing installations support signed in-app updates without an account.
 
