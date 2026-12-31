@@ -4,7 +4,7 @@
 
 # Xara Studio by EjderG
 
-**8.7.2 · 80702** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.7.2)
+**8.7.4 · 80704** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.7.4)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -45,16 +45,16 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 
 Dönüştürme kuyruğunda AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1 ve SVT-AV1-Essential ile H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
 
-## 8.7.2 sürüm notları
+## 8.7.4 sürüm notları
 
-- Mikrofon gürültü önleme motoru (Windows + Linux) yenilendi: 48 kHz float-planar kilidi, `50/60 Hz` elektrik uğultusu kesimi, daha doğal uyarlamalı `afftdn` + genişletilmiş `anlmdn` cilası ve kelime kesmeyen `4 ms` saldırılı `agate` eklendi.
-- AMD AMF ekran kaydında yerel `≤ 60 FPS` `quality` profili, 8-bit `h264_amf`/`hevc_amf` için `-vbaq true`, `-filler_data false` ve Linux `kmsgrab` için `nv12`/`p010le` piksel biçimi düzeltmesi eklendi.
-- NVIDIA NVENC yerel ekran kayıtları `p6` önayarı, `-aq-strength 10` ve adaptif sahne kesimi (`-no-scenecut 0`) ile keskinleştirildi.
-- Intel QSV için `vpp_qsv` `scale_mode=hq`, `hevc_qsv`/`h264_qsv` `-adaptive_i 1 -adaptive_b 1` ve `hevc_qsv` `-rdo 1` eklendi; Linux PulseAudio/PipeWire ses girişleri 48 kHz stereo ve 10 ms düşük gecikmeli tampona kilitlendi.
+- AMD AMF ekran kaydına `%100` sıfır-kopya VRAM yolu (`d3d11va → amf → vpp_amf`) eklendi; 8-bit (`nv12`) ve 10-bit (`p010`) renk dönüşümü ile bicubic ölçekleme PCIe'ye inmeden doğrudan GPU VRAM içinde yapılır.
+- `libsvtav1`, `libx264` ve `libx265` CPU ekran kayıtlarında `scale_d3d11` ile BGRA → NV12/P010 dönüşümü GPU içinde yapılıp indirilir; PCIe bant genişliği %62.5'e kadar düşer ve işlemcinin tamamı sıkıştırmaya kalır.
+- Windows (`SetThreadAffinityMask`) ve Linux (`sched_setaffinity`) için gerçek işletim sistemi çekirdek sabitleme (`pin_current_thread_to_core`) eklendi; boru yazıcı iş parçacığı izole çekirdeğe sabitlenerek L3 önbellek sıçramaları önlenir.
+- Motor genelinde %0 tiling, VA-API dokunulmazlığı ve 48 kHz stüdyo mikrofon gürültü önleme zinciri korundu.
 
 ## English
 
-Xara Studio combines screen capture, timeline editing and batch encoding. Open a recording in Xara Cut Pro, adjust clips and audio, then send the result to the processing queue. Version 8.7.2 upgrades screen recording across Windows and Linux with studio-grade 48 kHz microphone noise suppression (50/60 Hz hum notch, smoother adaptive spectral/NLM denoise, anti-chop gate), higher-quality AMD AMF, NVIDIA NVENC, and Intel QSV encoder tuning (zero tiling, no VA-API changes), and low-latency 48 kHz Linux PulseAudio/PipeWire capture.
+Xara Studio combines screen capture, timeline editing and batch encoding. Open a recording in Xara Cut Pro, adjust clips and audio, then send the result to the processing queue. Version 8.7.4 adds 100% zero-copy AMD AMF VRAM screen capture (vpp_amf), GPU D3D11 color conversion (scale_d3d11) before DMA readback for CPU encoders (libsvtav1/libx264/libx265), and OS-level Windows/Linux thread affinity isolation for pipe writer threads while preserving zero tiling and studio 48 kHz mic noise suppression.
 
 Download the x64 installer or x86_64 AppImage above. Verify the matching SHA-256 file before use. The installer uses a local publisher certificate that may trigger a trust warning. Existing installations support signed in-app updates without an account.
 
