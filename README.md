@@ -2,7 +2,7 @@
   <img src="https://raw.githubusercontent.com/ejderg/Xara-Studio-Updates/main/xara-studio.png" alt="Xara Studio" width="112" height="112" />
 </p>
 
-<h1 align="center">Xara Studio by EjderG — v7.4.0 Stable</h1>
+<h1 align="center">Xara Studio by EjderG — v7.5.0 Stable</h1>
 
 <p align="center">
   <strong>Xara Engine+ EG · Pure Rust + Native Flutter AOT Desktop Suite (Windows x64 &amp; Linux x86_64 AppImage)</strong><br/>
@@ -11,20 +11,20 @@
 
 ---
 
-## İndirme / Download (`v7.4.0` · Build `70400`)
+## İndirme / Download (`v7.5.0` · Build `70500`)
 
 | Platform | Paket / Package | Boyut / Size | SHA-256 |
 | :--- | :--- | :---: | :--- |
-| **Windows 10/11 (x64)** | [XaraStudio-Setup-v7.4.0-Win64.exe](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.4.0/XaraStudio-Setup-v7.4.0-Win64.exe) | 495.1 MB | `865765d04ffdce6dab7fdce8e32c832018d8c05538187a6c8959b00e6e545d7d` |
-| **Linux (x86_64 AppImage)** | [Xara-Studio-v7.4.0-x86_64.AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.4.0/Xara-Studio-v7.4.0-x86_64.AppImage) | 246.8 MB | `f33cd4d500b5c1a742bb62f9944f8ca5b85e85be6b3b8083dd8a309077043020` |
+| **Windows 10/11 (x64)** | [XaraStudio-Setup-v7.5.0-Win64.exe](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.5.0/XaraStudio-Setup-v7.5.0-Win64.exe) | 495.1 MB | `ee95e65c81e1d289db395e385edb4e3252e99472a9a8482d83fca66586f1c14f` |
+| **Linux (x86_64 AppImage)** | [Xara-Studio-v7.5.0-x86_64.AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.5.0/Xara-Studio-v7.5.0-x86_64.AppImage) | 246.8 MB | `72bb7ef9c2b375f4a5722f2f763074539339589baf3e640650b6946b7d50f83b` |
 
 ### Linux Tek-Dosya `.AppImage` Kurulumu / Quick Start
 
 ```bash
-curl -fL -o Xara-Studio-v7.4.0-x86_64.AppImage \
-  https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.4.0/Xara-Studio-v7.4.0-x86_64.AppImage
-chmod +x Xara-Studio-v7.4.0-x86_64.AppImage
-./Xara-Studio-v7.4.0-x86_64.AppImage
+curl -fL -o Xara-Studio-v7.5.0-x86_64.AppImage \
+  https://github.com/ejderg/Xara-Studio-Updates/releases/download/v7.5.0/Xara-Studio-v7.5.0-x86_64.AppImage
+chmod +x Xara-Studio-v7.5.0-x86_64.AppImage
+./Xara-Studio-v7.5.0-x86_64.AppImage
 ```
 
 > **Not / Note:** Linux `.AppImage` tek dosyadır ve **21 AI Süper Çözünürlük + 10 RIFE (`v4.0–v4.10`) ONNX modeli + RNNoise (`bd.rnnn`) + resmi `libonnxruntime.so` (v1.23.2)** kurulu olarak gelir! Uygulama içinden tek indirmeli, canlı MB/sn ilerlemeli RSA-3072 imzalı otomatik güncelleme destekler. Ekran kaydı, Xara Cut Pro ve kodlama için sisteminizde `ffmpeg` kurulu olması yeterlidir (`sudo apt install ffmpeg`).
@@ -33,30 +33,28 @@ chmod +x Xara-Studio-v7.4.0-x86_64.AppImage
 
 ## Xara Studio Ne Yapar? / What Does Xara Studio Do?
 
-- **Xara Cut Pro v3 · CapCut + Adobe Premiere Seviyesi Tam Ekran Video Stüdyosu (Win & Linux):**
-  - **12 Görsel Efekt (FX) Kütüphanesi:** Parıltı (Bloom), RGB Glitch (`rgbashift`), VHS/CRT, Hayalet Hareket İzi, 2.39:1 Sinema Bantları, Film Halation, HDR Canlılık, Ayna Bölünme, 8-Bit Piksel, Antika Sepya, Ritim Flaş ve Negatif X-Ray.
-  - **24 Hazır Geçiş + Özel Geçiş Oluşturucu (`xfade=transition=custom:expr=...`):** 6 düzenlenebilir matematiksel shader şablonu (Işık Patlaması, Glitch Tarama, Çapraz Perde, İris Halka, Jaluzi, Dalga Savurma), ses geçiş eğrisi (`tri`/`exp`/`log`/`qsin`), otomatik geçiş SFX ve kalıcı özel geçiş kaydetme/silme (`CutTransitions.json`).
-  - **Gerçek Elmas (`◆`) Keyframe Animasyon Sistemi:** Zoom/Ölçek (`1.0×–2.5×`), Yatay/Dikey Pan (`X/Y`), Opaklık ve Odak Geçişi (Rack-Focus Blur) + Smoothstep/Doğrusal eğri — önizlemede **120 FPS canlı** izlenebilir ve FFmpeg'e kare-duyarlı derlenir; zaman çizelgesinde tıklanabilir altın `◆` noktaları ve `K` kısayolu.
-  - **Tam Çok Kanallı Zaman Çizelgesi:** 20 karelik film şeridi + 0 ms LRU kare önbelleği, 200 çubuklu gerçek ses dalga formu (`A1`), klip kenarından doğrudan kırpma, klip bazlı hız (`0.25×–8×`) + Kare Dondurma, Kanal `V2` B-Roll/PiP/Logo & Yeşil Perde (`Chroma Key`), Kanal `T1` fareyle taşınabilir 6 CapCut viral metin şablonu + `.SRT` içe/dışa aktarım, Kanal `A2` müzik Auto-Duck + 5 prosedürel SFX, AI Sessizlik & Sahne Algılama, 40 adımlı Undo/Redo ve `.xaracut` proje kayıtları.
+- **Çerçevesiz Modern Pencere & Gerçek Sade 3D Arayüz (0 Outline · Win & Linux):**
+  - Eski Windows/Linux sistem başlık çubuğu tamamen kaldırıldı; yerine sürüklenebilir, çift tıkla tam ekran olabilen, Windows 11 yuvarlatılmış köşeli ve 8 kenardan boyutlandırılabilir özel başlık çubuğu getirildi.
+  - Tüm sahte sert plastik gölgeler (`blurRadius: 0`) ve koyu kenar çizgileri tamamen temizlendi; yerine yumuşak fiziksel ortam+temas derinlik gölgeleri ve üstten süzülen saf stüdyo aydınlatması eklendi (Windows **`0.26 ms` Build / `0.92 ms` Raster P50 / `2.15 ms` Frame P95**, Linux **`5–12 ms`**).
+  - Sol menü **3 ana çalışma alanına** (**Video Dönüştür · Xara Cut Pro · Ekran Kaydet**) ve 3 sade yardımcı araca (**AI Modelleri · Araçlar · Tema Stüdyosu**) indirildi; boştayken sağ paneldeki gereksiz boş kadran ve sayaç kalabalığı gizlenip işlem başlayınca otomatik açılır hale getirildi.
+- **Xara Cut Pro v4 · CapCut Pro + Adobe Premiere Pro + Alight Motion Rakibi Tam Ekran Gömülü Stüdyo (Win & Linux):**
+  - Doğrudan ana pencere içinde tam genişlikte çalışan, 0 videoyla bile anında açılan modern çok kanallı NLE stüdyosu!
+  - **Alight Motion Hareket Motoru:** 8 hız eğrisi grafiği (`Linear`, `Ease In`, `Ease Out`, `Smoothstep`, `Expo Out`, `Back Out Overshoot`, `Elastic Spring`, `Bounce`), **6 eksenli Elmas (`◆`) Keyframe** (`Ölçek/Zoom`, `Pan X/Y`, `Döndürme -180°..+180°`, `Opaklık`, `Odak Blur`), **Kamera Sarsıntısı** (`El Kamerası`, `Darbe/Beat`, `Deprem`), **V2 Karışım Modları** (`Normal`, `Screen`, `Multiply`, `Overlay`, `Lighten`, `Addition`) ve **Şekil Maskeleri**.
+  - **Adobe Premiere Pro Renk & Mastering:** 3D `.CUBE` / `.3DL` LUT yükleyici (`lut3d`), **3-Yönlü Renk Dengesi** (Gölgeler / Orta Tonlar / Parlaklar), 12 Sinema Görünümü, Lumetri ayarları, `J/K/L` oynatma, `I/O` hızlı kırpma ve **ProRes 422 HQ** 10-bit master çıktı.
+  - **CapCut Pro Hızı & Araçları:** 15 Görsel Efekt (Bloom, RGB Glitch, Balıkgözü Warp, Chroma Pulse, Duotone, VHS/CRT, Hareket İzi, Halation, HDR Pop, Ritim Flaş vb.), 24 hazır + özel shader geçiş oluşturucu, klip bazlı hız & kare dondurma, AI Sessizlik & Sahne Kesici, viral altyazı + `.SRT` içe/dışa aktarım, 7 prosedürel stüdyo SFX, **GIF Döngüsü**, Discord <10 MB ve `.xaracut` projeler.
 - **OBS Studio Seviyesi Ekran Kaydedici & Canlı Yayın Pro (Win & Linux):**
-  - 4 temiz sekme (**Kayıt & Sahne · Ses Mikseri 3-İz · Canlı Yayın RTMP · Kaplama & Kısayollar**) + 6 tek-tık sahne profili.
-  - **OBS 3-İzli Ses Kaydı:** İz 1 Miks Master + İz 2 Oyun/Masaüstü + İz 3 Temiz Mikrofon (RNNoise/FFT+NLM DSP + Auto-Ducking + Canlı VU Metre).
-  - **Canlı RTMP Yayın + Eşzamanlı Kayıt (`-f tee`):** YouTube Live, Twitch, Kick ve Özel RTMP için tek GPU kodlamasıyla aynı anda canlı yayın + çökme korumalı MKV kayıt, gizli anahtar maskeleme, **şeffaf PNG kanal logosu** ve **canlı saat bindirmesi (`HH:MM:SS`)** + tek tıkla **`Kaydet + Xara Cut`**.
-- **Daha Kolay & Ulaşılabilir 3D Liquid Glass Arayüz + Gelişmiş Özel Tema Stüdyosu:**
-  - Görsel 3B Sıvı Cam tasarım %100 korunurken kafa karışıklığı giderildi: `STÜDYO` / `ARAÇLAR` gruplu sol menü, Sade Mod / Pro Mod anahtarı, sağ panel en üstünde hızlı Başlat/Duraklat/Durdur çubuğu, Windows'ta **`0.40 ms` Build / `1.51 ms` Frame P95**, Linux'ta **`5–12 ms`** akıcılık.
-  - **Seçerek Özel Tema Silme** (`Seçerek Sil` toplu silme + tek tık çöp simgesi) ve **Gelişmiş Tema Stüdyosu** (Renk Harmonisi oluşturucu, tek tık WCAG kontrast düzeltici, 5 adet 3D cam malzeme ön ayarı ve panodan JSON tema içe aktarma).
+  - Tam genişlik stüdyo görünümü, **OBS 3-İzli Ses Kaydı** (İz 1 Miks + İz 2 Oyun/Sistem + İz 3 Temiz Mikrofon), RNNoise/FFT+NLM gürültü engelleme, PNG kanal logosu & canlı saat bindirmesi, YouTube/Twitch/Kick RTMP canlı yayın + eşzamanlı MKV kayıt (`-f tee`) ve anlık tekrar.
 - **Sıfır-Darboğaz Saf Rust Engine (`Xara Engine+ EG`) & 31 Dahili AI/RIFE Modeli:**
-  - **AVX2+FMA 8-piksel SIMD** YUV420P10LE / P010LE / YUV420P8 / NV12 çekirdekleri, **~10× hızlı ayrılabilir Catmull-Rom bicubic**, sıfır-kopya AVX2 zamansal tutarlılık, **4K ham kare bellek havuzu (`RAW_U8_POOL`)**, **8 MB Windows çekirdek borusu**, en-uzun-önce paralel GOP, **kalıcı 8-işçili IPC havuzu** ve **21 AI Upscale + 10 RIFE (`v4.0–v4.10`)** modeli.
+  - AVX2+FMA 8-piksel SIMD çekirdekleri, ayrılabilir Catmull-Rom bicubic, 4K ham kare havuzu (`RAW_U8_POOL`), 8 MB Windows çözücü borusu, 8-işçili IPC havuzu ve 21 AI Upscale + 10 RIFE (`v4.0–v4.10`) modeli.
 
 ---
 
-## v7.4.0 Yenilikleri / Changelog
+## v7.5.0 Yenilikleri / Changelog
 
-- **Daha Kolay & Ulaşılabilir Stüdyo Arayüzü (Win + Linux):** Tasarım %100 korunarak sol menü `STÜDYO / ARAÇLAR` şeklinde gruplandı, üst çubuk sadeleştirildi, Sade Mod / Pro Mod anahtarı eklendi, Başlat/Duraklat/Durdur çubuğu sağ panelin en üstüne taşındı ve motor günlüğü varsayılan kapalı hale getirildi.
-- **OBS Studio Rakibi Ekran Kaydedici & Canlı Yayın Pro (Win + Linux):** 4 sekmeli düzenli arayüz, OBS 3-İzli ses kaydı, PNG kanal logosu & canlı saat bindirmesi, YouTube/Twitch/Kick RTMP canlı yayın + tek GPU kodlamasıyla eşzamanlı `-f tee` yayın+kayıt ve tek tıkla `Kaydet + Xara Cut` eklendi.
-- **Xara Cut Pro v3 · CapCut + Premiere Pro Rakibi (Win + Linux):** 12 görsel efekt kütüphanesi, 24 hazır geçiş + matematiksel formüllü Özel Geçiş Oluşturucu (kaydet/sil + ses eğrisi + otomatik SFX), canlı 120 FPS önizlemeli gerçek Elmas (`◆`) Keyframe sistemi (Zoom/Pan/Opacity/Blur), 0 ms LRU kare önbelleği, 200 çubuklu ses dalga formu, V2 Chroma Key, T1 `.SRT` ve `.xaracut` proje sistemi eklendi.
-- **Gelişmiş Özel Tema Stüdyosu & Seçerek Silme (Win + Linux):** Çoklu seçimle toplu özel tema silme, Renk Harmonisi oluşturucu, tek tık WCAG kontrast düzeltici, 5 adet 3D cam malzeme ön ayarı ve panodan JSON tema içe aktarma eklendi.
-- **Sıfır-Darboğaz Rust Engine Optimizasyonu (Win + Linux):** AVX2+FMA SIMD renk çekirdekleri, ~10× hızlı ayrılabilir bicubic, 4K `RAW_U8_POOL` kare havuzu, 8 MB çözücü borusu ve kalıcı 8-işçili IPC havuzuyla maksimum FPS ve minimum gecikme (`1.51 ms` Frame P95) sağlandı.
+- **Çerçevesiz Özel Pencere Başlık Çubuğu (Win + Linux):** Eski mor/sistem Windows & Linux başlık çubuğu tamamen kaldırıldı; Xara Studio üst çubuğu doğrudan sürüklenebilir başlık çubuğu oldu (özel Küçült / Tam Ekran / Kapat tuşları, çift tıkla büyütme, Win11 yuvarlatılmış köşeler ve 8 kenardan boyutlandırma).
+- **Gerçek Sade 3D Tasarım (0 Outline · Win + Linux):** Tüm `blurRadius: 0` sert plastik gölgeler ve koyu kenar çizgileri silinip yerine yumuşak fiziksel ortam+temas derinlik gölgeleri getirildi (`0.92 ms` Raster P50 / `2.15 ms` Frame P95).
+- **Kokpitsiz Sadeleştirilmiş Arayüz (Win + Linux):** `Sade Mod` tuşu tamamen kaldırıldı; sol menü 3 ana çalışma alanına (`Video Dönüştür · Xara Cut Pro · Ekran Kaydet`) sadeleştirildi; sağ panel boştayken temiz Kuyruk + Başlat görünümüne geçirildi; Xara Cut Pro ve Ekran Kaydedici artık tam genişlik stüdyo alanı kullanır.
+- **Xara Cut Pro v4 · Tam Ekran Gömülü Stüdyo (CapCut + Premiere + Alight Motion):** Açılmama (Navigator) hatası kökünden çözüldü; Alight Motion 8 eğri grafiği, 6-eksenli keyframe (+Döndürme), Kamera Sarsıntısı, V2 Blend Modları, Şekil Maskeleri, 15 FX, Adobe Premiere 3D `.CUBE` LUT + 3-Yönlü renk dengesi, 7 SFX ve GIF dışa aktarma eklendi.
 
 ---
 
