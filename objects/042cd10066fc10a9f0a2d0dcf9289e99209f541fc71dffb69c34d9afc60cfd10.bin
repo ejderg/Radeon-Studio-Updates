@@ -1,0 +1,474 @@
+{
+  "name": "Xara Studio",
+  "creator": "EjderG (EjderGörkem)",
+  "owner": "EjderG (EjderGörkem)",
+  "copyright": "Copyright © 2025–2026 EjderG (EjderGörkem) · Xaragoth's Studio. Tüm Hakları Saklıdır / All Rights Reserved.",
+  "license": "Proprietary — All Rights Reserved (EjderG / Xaragoth's Studio)",
+  "trademarks": "Xara Studio (Xaragoth's Studio) & Xara Engine+ EG — EjderG (EjderGörkem)",
+  "legal_notice": "\"Xara\", EjderG ve arkadaşları tarafından kurulan Xaragoth's Studio'nun kısaltmasıdır. Bu yazılımın (Xara Studio, Xara Engine+ EG, kaynak kodu, derlenmiş Windows/Linux ikili dosyaları, arayüz tasarımı, temaları ve tüm bileşenleri) tüm yasal, mali, manevi ve fikri mülkiyet haklarının tek sahibi EjderG (EjderGörkem) / Xaragoth's Studio'dur. Yazılı izin olmadan kopyalanamaz, değiştirilemez, tersine mühendislik yapılamaz veya dağıtılamaz.",
+  "version": "7.7.0",
+  "channel": "Stable",
+  "releases": [
+    {
+      "version": "7.7.0",
+      "date": "2026-12-31",
+      "title": "Kayıt zamanlaması ve kurgu",
+      "changes": [
+        "Ekran kaydı ve bölümlü MP4 çıktısı için sabit kare hızı (CFR).",
+        "AV1 Essential ve diğer yazılım kodlayıcılarında bellek ve çekirdek sayısına göre paralel iş sınırı.",
+        "10 bit SDR ve HDR10 için ayrı kayıt seçenekleri.",
+        "Görsel, altyazı ve ses efektleri için bağımsız kurgu kanalları."
+      ],
+      "title_en": "Capture timing and editing",
+      "changes_en": [
+        "Constant frame rate (CFR) for screen capture and segmented MP4 output.",
+        "Memory and CPU limits for parallel encoding with AV1 Essential and other software codecs.",
+        "Separate 10-bit SDR and HDR10 capture modes.",
+        "Independent image, caption and sound effect tracks."
+      ]
+    },
+    {
+      "version": "7.6.0",
+      "date": "2026-12-31",
+      "title": "Hibrit işlemciler, dil ve oturum ayarları",
+      "changes": [],
+      "title_en": "Hybrid CPUs, language and session settings"
+    },
+    {
+      "version": "7.5.0",
+      "date": "2026-12-31",
+      "title": "Çalışma alanı ve klip düzenleme",
+      "changes": [],
+      "title_en": "Workspace and clip editing"
+    },
+    {
+      "version": "7.4.0",
+      "date": "2026-12-31",
+      "title": "Ekran kaydı ve ses girişleri",
+      "changes": [],
+      "title_en": "Screen capture and audio inputs"
+    },
+    {
+      "version": "7.3.0",
+      "date": "2026-12-30",
+      "title": "Çok kanallı zaman çizelgesi",
+      "changes": [],
+      "title_en": "Multitrack timeline"
+    },
+    {
+      "version": "7.2.0",
+      "date": "2026-12-30",
+      "title": "İş kuyruğu ve çıktı yönetimi",
+      "changes": [],
+      "title_en": "Queue and output management"
+    },
+    {
+      "version": "7.1.2",
+      "date": "2026-12-30",
+      "title": "SVT-AV1 iş parçacıkları",
+      "changes": [],
+      "title_en": "SVT-AV1 threading"
+    },
+    {
+      "version": "7.1.1",
+      "date": "2026-12-30",
+      "title": "Video belleği bütçesi",
+      "changes": [],
+      "title_en": "Video memory budget"
+    },
+    {
+      "version": "7.1.0",
+      "date": "2026-12-30",
+      "title": "Grafik aygıtı seçimi",
+      "changes": [],
+      "title_en": "Graphics device selection"
+    },
+    {
+      "version": "7.0.0",
+      "date": "2026-12-30",
+      "title": "Xara Studio ürün kimliği",
+      "changes": [],
+      "title_en": "Xara Studio identity"
+    },
+    {
+      "version": "6.13.0",
+      "date": "2026-12-29",
+      "title": "Çoklu GPU ile ekran kaydı",
+      "changes": [],
+      "title_en": "Multi-GPU capture"
+    },
+    {
+      "version": "6.12.0",
+      "date": "2026-12-29",
+      "title": "Tema koleksiyonu",
+      "changes": [],
+      "title_en": "Theme library"
+    },
+    {
+      "version": "6.11.0",
+      "date": "2026-12-29",
+      "title": "Etkinlik durumu",
+      "changes": [],
+      "title_en": "Activity status"
+    },
+    {
+      "version": "6.10.1",
+      "date": "2026-12-29",
+      "title": "Lisans ve yayıncı bilgileri",
+      "changes": [],
+      "title_en": "Licensing and publisher information"
+    },
+    {
+      "version": "6.10.0",
+      "date": "2026-12-29",
+      "title": "Kare süresi ölçümü",
+      "changes": [],
+      "title_en": "Frame time metrics"
+    },
+    {
+      "version": "6.9.0",
+      "date": "2026-12-29",
+      "title": "İşlemci zamanlaması",
+      "changes": [],
+      "title_en": "CPU scheduling"
+    },
+    {
+      "version": "6.8.0",
+      "date": "2026-12-29",
+      "title": "Çok kanallı ses ve dosya aktarımı",
+      "changes": [],
+      "title_en": "Multitrack audio and file import"
+    },
+    {
+      "version": "6.7.0",
+      "date": "2026-12-29",
+      "title": "Tema seçici ve renk paletleri",
+      "changes": [],
+      "title_en": "Theme selector and colour palettes"
+    },
+    {
+      "version": "6.6.0",
+      "date": "2026-12-29",
+      "title": "Masaüstü platform uyumluluğu",
+      "changes": [],
+      "title_en": "Desktop compatibility"
+    },
+    {
+      "version": "6.5.0",
+      "date": "2026-12-29",
+      "title": "GTK pencere yönetimi",
+      "changes": [],
+      "title_en": "GTK window management"
+    },
+    {
+      "version": "6.4.0",
+      "date": "2026-12-29",
+      "title": "Sistem sesi yakalama",
+      "changes": [],
+      "title_en": "System audio capture"
+    },
+    {
+      "version": "6.3.0",
+      "date": "2026-12-29",
+      "title": "Anlık tekrar tamponu",
+      "changes": [],
+      "title_en": "Replay buffer"
+    },
+    {
+      "version": "6.2.0",
+      "date": "2026-12-29",
+      "title": "Yerel kayıt modülü",
+      "changes": [],
+      "title_en": "Native recorder"
+    },
+    {
+      "version": "6.1.1",
+      "date": "2026-12-28",
+      "title": "4K model çıkarımı",
+      "changes": [],
+      "title_en": "4K inference"
+    },
+    {
+      "version": "6.1.0",
+      "date": "2026-12-28",
+      "title": "P010 ve NV12 piksel biçimleri",
+      "changes": [],
+      "title_en": "P010 and NV12 pixel formats"
+    },
+    {
+      "version": "6.0.0",
+      "date": "2026-12-28",
+      "title": "Yerel motor ve ön derleme",
+      "changes": [],
+      "title_en": "Native engine and ahead-of-time compilation"
+    },
+    {
+      "version": "5.8.0",
+      "date": "2026-12-28",
+      "title": "Çıktı kalite denetimi",
+      "changes": [],
+      "title_en": "Output quality checks"
+    },
+    {
+      "version": "5.7.1",
+      "date": "2026-12-28",
+      "title": "Arayüz kaynaklarının dağıtımı",
+      "changes": [],
+      "title_en": "Interface asset delivery"
+    },
+    {
+      "version": "5.7.0",
+      "date": "2026-12-27",
+      "title": "Kaynak planlama",
+      "changes": [],
+      "title_en": "Resource scheduling"
+    },
+    {
+      "version": "5.6.0",
+      "date": "2026-12-27",
+      "title": "Hedef dosya boyutu",
+      "changes": [],
+      "title_en": "Target file size"
+    },
+    {
+      "version": "5.5.2",
+      "date": "2026-12-27",
+      "title": "Tema uyumluluğu",
+      "changes": [],
+      "title_en": "Theme compatibility"
+    },
+    {
+      "version": "5.5.1",
+      "date": "2026-12-27",
+      "title": "Hızlı erişim çubuğu",
+      "changes": [],
+      "title_en": "Quick access bar"
+    },
+    {
+      "version": "5.5.0",
+      "date": "2026-12-27",
+      "title": "Kodlayıcı denetimleri",
+      "changes": [],
+      "title_en": "Encoder controls"
+    },
+    {
+      "version": "5.4.1",
+      "date": "2026-12-27",
+      "title": "Panel derinliği ve gölgeler",
+      "changes": [],
+      "title_en": "Panel depth and shadows"
+    },
+    {
+      "version": "5.4.0",
+      "date": "2026-12-27",
+      "title": "Saydamlık ve bulanıklık",
+      "changes": [],
+      "title_en": "Transparency and blur"
+    },
+    {
+      "version": "5.3.1",
+      "date": "2026-12-27",
+      "title": "SVT-AV1 paralellik düzeyi",
+      "changes": [],
+      "title_en": "SVT-AV1 parallelism"
+    },
+    {
+      "version": "5.3.0",
+      "date": "2026-12-27",
+      "title": "Vektör komutları ve işlemci seçimi",
+      "changes": [],
+      "title_en": "Vector instructions and CPU dispatch"
+    },
+    {
+      "version": "5.2.0",
+      "date": "2026-12-27",
+      "title": "Kaydırma ve gezinme",
+      "changes": [],
+      "title_en": "Scrolling and navigation"
+    },
+    {
+      "version": "5.1.0",
+      "date": "2026-12-27",
+      "title": "Yerel motor ve masaüstü arayüzü",
+      "changes": [],
+      "title_en": "Native engine and desktop interface"
+    },
+    {
+      "version": "5.0.4-preview",
+      "date": "2026-12-27",
+      "title": "Çerçevesiz pencere",
+      "changes": [],
+      "title_en": "Frameless window"
+    },
+    {
+      "version": "5.0.3-preview",
+      "date": "2026-12-27",
+      "title": "Yay tabanlı geçişler",
+      "changes": [],
+      "title_en": "Spring transitions"
+    },
+    {
+      "version": "5.0.0-preview.2",
+      "title": "Çalışma alanları",
+      "changes": [],
+      "title_en": "Workspaces"
+    },
+    {
+      "version": "5.0.0-preview.1",
+      "title": "Yerel video önizlemesi",
+      "changes": [],
+      "title_en": "Native video preview"
+    },
+    {
+      "version": "4.5.0",
+      "date": "2026-12-22",
+      "title": "Yazılım kodlayıcıları",
+      "changes": [],
+      "title_en": "Software encoders"
+    },
+    {
+      "version": "4.0.1",
+      "date": "2026-12-22",
+      "title": "Arayüz geçişleri",
+      "changes": [],
+      "title_en": "Interface transitions"
+    },
+    {
+      "version": "4.0.0",
+      "date": "2026-12-22",
+      "title": "Çoklu platform desteği",
+      "changes": [],
+      "title_en": "Cross-platform support"
+    },
+    {
+      "version": "3.2.0",
+      "date": "2026-12-22",
+      "title": "Tipografi ve filtreler",
+      "changes": [],
+      "title_en": "Typography and filters"
+    },
+    {
+      "version": "3.1.0",
+      "date": "2026-12-22",
+      "title": "Vulkan ve ara kurgu biçimleri",
+      "changes": [],
+      "title_en": "Vulkan and intermediate formats"
+    },
+    {
+      "version": "3.0.0",
+      "date": "2026-12-22",
+      "title": "Kaynak ve çıktı karşılaştırması",
+      "changes": [],
+      "title_en": "Source and output comparison"
+    },
+    {
+      "version": "2.5.0",
+      "date": "2026-12-22",
+      "title": "Sahne sınırları ve kesme",
+      "changes": [],
+      "title_en": "Scene boundaries and trimming"
+    },
+    {
+      "version": "2.0.4",
+      "date": "2026-12-21",
+      "title": "Model yönetimi",
+      "changes": [],
+      "title_en": "Model management"
+    },
+    {
+      "version": "2.0.3",
+      "date": "2026-12-21",
+      "title": "Zamanlama profilleri",
+      "changes": [],
+      "title_en": "Timing profiles"
+    },
+    {
+      "version": "2.0.2",
+      "date": "2026-12-21",
+      "title": "HTTPS güncelleme kanalı",
+      "changes": [],
+      "title_en": "HTTPS update channel"
+    },
+    {
+      "version": "2.0.1",
+      "date": "2026-12-21",
+      "title": "İmzalı kurulum paketi",
+      "changes": [],
+      "title_en": "Signed installer"
+    },
+    {
+      "version": "2.0.0",
+      "date": "2026-12-21",
+      "title": "Kararlı sürüm kanalı",
+      "changes": [],
+      "title_en": "Stable release channel"
+    },
+    {
+      "version": "1.7.1",
+      "date": "2026-12-21",
+      "title": "Kuyrukta yeniden deneme",
+      "changes": [],
+      "title_en": "Queue retries"
+    },
+    {
+      "version": "1.7.0",
+      "date": "2026-12-21",
+      "title": "Ses ve altyazı akışları",
+      "changes": [],
+      "title_en": "Audio and subtitle streams"
+    },
+    {
+      "version": "1.6.0",
+      "date": "2026-12-21",
+      "title": "ONNX model desteği",
+      "changes": [],
+      "title_en": "ONNX model support"
+    },
+    {
+      "version": "1.5.0",
+      "date": "2026-12-21",
+      "title": "İşlem önizlemesi",
+      "changes": [],
+      "title_en": "Processing preview"
+    },
+    {
+      "version": "1.4.0",
+      "date": "2026-12-21",
+      "title": "HDR ve SDR renk yönetimi",
+      "changes": [],
+      "title_en": "HDR and SDR colour management"
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-21",
+      "title": "AMF kodlama profilleri",
+      "changes": [],
+      "title_en": "AMF encoding profiles"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-21",
+      "title": "Canlı performans ölçümleri",
+      "changes": [],
+      "title_en": "Live performance metrics"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-21",
+      "title": "Arka plan ve tema ayarları",
+      "changes": [],
+      "title_en": "Background and theme settings"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-21",
+      "title": "Video işleme ve kodlama",
+      "changes": [],
+      "title_en": "Video processing and encoding"
+    }
+  ],
+  "update_url": "",
+  "track": "stable",
+  "build": 70700,
+  "engine": "Xara Engine+ EG"
+}
