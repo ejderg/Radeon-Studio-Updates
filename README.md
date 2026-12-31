@@ -4,7 +4,7 @@
 
 # Xara Studio by EjderG
 
-**8.7.0 · 80700** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.7.0)
+**8.7.1 · 80701** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.7.1)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -45,17 +45,16 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 
 Dönüştürme kuyruğunda AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1 ve SVT-AV1-Essential ile H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
 
-## 8.7.0 sürüm notları
+## 8.7.1 sürüm notları
 
-- AI büyütmede FP32 çıktılı modellerde çift GPU çıkarımı kaldırıldı; AMF ve YUV420 ham boru hatları tek geçişte işlenir.
-- Motor genelinde döşeme (tiling) kapalıdır; Windows ve Linux'ta yerel AMD AMF, NVIDIA NVENC, Intel QSV ve SVT-AV1-Essential yüksek kalite profilleriyle çalışır.
-- Durum sorguları, kuyruk zamanlayıcı ve masaüstü bildirimleri kilit dışına alındı; 6 karelik storyboard `rayon` ile paralel çıkarılır ve Linux `nvidia-smi` sorgusu 2 sn önbelleklenir.
-- Xara Cut Pro oynatıcıda başlat/durdur yarış durumu ve kare tamponu kopyalama maliyeti giderildi; sessiz dışa aktarımlar 80 ms iptal izleyicisiyle anında durdurulur.
-- Yüksek VRAM 3-akış kilidi tüm AMD, NVIDIA ve Intel kartlara açıldı; aktif kayıtta WASAPI tampon taşması, Win32 boru tutamacı sızıntısı ve Flutter arayüzündeki eski durum / kare düşmesi hataları düzeltildi.
+- VRAM ön-boşaltma ve 1-model önbellek koruması eklendi; çift aşamalı tam kare büyütme + RIFE işlerinde akış sayısı dengelenerek AMD, NVIDIA ve Intel kartlarda (Windows + Linux) VRAM taşması ve PCIe disk belleği darboğazı giderildi.
+- DirectML/ONNX oturum kilidi ham tensör kopyalanır kopyalanmaz serbest bırakılır; YUV420, P010 ve NV12 dönüşümleri tüm CPU çekirdeklerinde paralel `rayon` + AVX2/FMA ile koşarken GPU sonraki kareye beklemeden geçer.
+- SVT-AV1-Essential tarafında döşeme (tiling) %0 kapalı kalarak `draft`/`fast`/`balanced` kademelerinde `fast-decode=1` geri getirildi; ağır `variance-boost` + QM + AQ kombinasyonu `quality`/`archive` kademelerine ayrıldı.
+- Flutter arayüzünde aktif kodlama hafif GPU (`eco`) eşiği %60 GPU / %75 CPU seviyesine indirildi ve tüm görünür telemetri alanlarını izleyen `telemetryHash` ile 0.5–1.5 ms düzeyinde akıcılık sağlandı.
 
 ## English
 
-Xara Studio combines screen capture, timeline editing and batch encoding. Open a recording in Xara Cut Pro, adjust clips and audio, then send the result to the processing queue. Version 8.7.0 removes redundant FP32 AI double-inference, disables tiling engine-wide across Windows and Linux (AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1-Essential), eliminates server lock contention with parallel storyboard extraction, hardens Xara Cut Pro playback and instant cancel, and fixes WASAPI buffer overflow and Flutter idle state updates.
+Xara Studio combines screen capture, timeline editing and batch encoding. Open a recording in Xara Cut Pro, adjust clips and audio, then send the result to the processing queue. Version 8.7.1 adds VRAM pre-eviction and single-model cache protection across AMD, NVIDIA, and Intel (Windows and Linux), releases ONNX/DirectML session locks before multi-core Rayon + AVX2/FMA YUV/P010 conversion, restores high-FPS SVT-AV1-Essential balance with zero tiling, and lowers Flutter's active-encoding lean GPU threshold with telemetry deduplication for 0.5-1.5 ms UI fluidity.
 
 Download the x64 installer or x86_64 AppImage above. Verify the matching SHA-256 file before use. The installer uses a local publisher certificate that may trigger a trust warning. Existing installations support signed in-app updates without an account.
 
