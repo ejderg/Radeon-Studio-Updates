@@ -4,7 +4,7 @@
 
 # Xara Studio by EjderG
 
-**8.8.2 · 80802** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.8.2)
+**8.8.5 · 80805** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.8.5)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -45,16 +45,16 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 
 Dönüştürme kuyruğunda AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1 ve SVT-AV1-Essential ile H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
 
-## Xara Studio 8.8.2 · Windows
+## 8.8.5 · Windows & Linux
 
-- 120 FPS ve üzerindeki QSV masaüstü kayıtları için Windows grafik yakalama yoluna geçildi.
-- Sabit kare hızı çıkışta uygulanır. Tekrarlanan ve düşen kareler kayıt sırasında ayrı gösterilir.
-
-Kayıt sırasında WGC göstergesi yeni yakalama yolunun etkin olduğunu belirtir. Ekran içeriği hedef hızdan daha seyrek değiştiğinde sabit hız için kareler tekrarlanabilir. B580 üzerinde canlı performans doğrulaması bekleniyor.
+- Sıfır gecikmeli yerel Rust WASAPI mikrofon DSP zinciri eklendi; ses filtreleri açıkken kare hızı korunur.
+- Canlı yayın ses mastering zinciri sıfır ön-bakışlı gerçek zamanlı kompresör ve limiter ile yenilendi.
+- Windows ve Linux için Intel Hibrit P-çekirdek + E-çekirdek iş yükü zamanlayıcısı eklendi (AMD işlemciler doğal zamanlayıcıyı korur).
+- Renk derinliği 8-bit SDR, 10-bit SDR ve Windows DXGI 10-bit HDR olarak ayrıldı; tüm TR/EN açıklamalar ve presetler doğrulandı.
 
 ## English
 
-- QSV desktop recording at 120 fps and above now uses Windows Graphics Capture.
-- Constant frame rate is applied at output. Repeated frames and dropped frames are reported separately during recording.
-
-The WGC indicator identifies the active capture path. Repeats can occur when desktop updates arrive below the target rate. Live performance on B580 hardware remains unverified.
+- Added zero-latency native Rust WASAPI microphone DSP so active voice filters never stall capture FPS.
+- Replaced live mastering with zero-lookahead real-time compression and peak limiting.
+- Added Intel Hybrid P-core & E-core workload scheduling on Windows and Linux (AMD scheduling remains untouched).
+- Split Color Depth into 8-bit SDR, 10-bit SDR, and Windows DXGI 10-bit HDR; aligned all TR/EN descriptions and presets.
