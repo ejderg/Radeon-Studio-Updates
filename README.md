@@ -4,7 +4,7 @@
 
 # Xara Studio by EjderG
 
-**8.8.0 · 80800** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.8.0)
+**8.8.1 · 80801** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.8.1)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -45,16 +45,18 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 
 Dönüştürme kuyruğunda AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1 ve SVT-AV1-Essential ile H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
 
-## 8.8.0 · Windows
+## Xara Studio 8.8.1 · Windows
 
-- Oynatma sırasında kesimler, geçişler ve ses efektleri aynı zaman çizelgesini izler. Önizleme 60 kare/sn hızına kadar çalışır.
-- Klipleri sürükleyerek sıralayın. Ctrl ve Shift ile çoklu seçim yapın. Yukarı ve aşağı oklarla kesimler arasında geçiş yapın.
-- Klip sesini bağımsız olarak kısın, susturun veya giriş ve çıkış sürelerini ayarlayın. Görsel efektleri seçili zaman aralığına uygulayın.
-- Donanım kodlaması başarısız olursa yazılım kodlayıcısı aynı video biçimini korur.
+- 120 ve 240 FPS ekran kaydında QSV için görüntü yakalama ve kodlama kuyrukları ayrıldı.
+- Sistem sesi girişinde başlangıç tamponu küçültüldü. Yazılım kodlamasında çözme ve filtre iş parçacıkları işlemci kapasitesine göre sınırlandırıldı.
+- Xara Cut Pro artık fotoğraf klipleri, kamera profilleri, alan seçimi ve PNG kare kaydını destekliyor.
+
+120 ve 240 FPS profilleri otomatik testlerden geçti. B580 üzerinde canlı kayıt performansı henüz ölçülmedi.
 
 ## English
 
-- Continuous playback includes transitions and sound effects, with previews up to 60 fps.
-- Drag clips to reorder, select multiple clips with Ctrl or Shift, and navigate cuts with the up and down arrows.
-- Adjust gain, mute and fades per clip. Apply visual effects to a selected time range.
-- Software fallback preserves the selected video codec when hardware encoding fails.
+- High frame rate QSV capture releases desktop surfaces before encoding at 120 and 240 fps.
+- System audio probing starts with a smaller buffer. Software encoding shares CPU capacity with decoding and filters.
+- Xara Cut Pro supports photo clips, camera profiles, range selection and PNG snapshots.
+
+The 120 and 240 fps profiles passed automated checks. Live capture performance on B580 hardware has not been measured.
