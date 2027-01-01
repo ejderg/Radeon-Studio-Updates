@@ -4,7 +4,7 @@
 
 # Xara Studio by EjderG
 
-**8.8.1 · 80801** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.8.1)
+**8.8.2 · 80802** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.8.2)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -45,18 +45,16 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 
 Dönüştürme kuyruğunda AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1 ve SVT-AV1-Essential ile H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
 
-## Xara Studio 8.8.1 · Windows
+## Xara Studio 8.8.2 · Windows
 
-- 120 ve 240 FPS ekran kaydında QSV için görüntü yakalama ve kodlama kuyrukları ayrıldı.
-- Sistem sesi girişinde başlangıç tamponu küçültüldü. Yazılım kodlamasında çözme ve filtre iş parçacıkları işlemci kapasitesine göre sınırlandırıldı.
-- Xara Cut Pro artık fotoğraf klipleri, kamera profilleri, alan seçimi ve PNG kare kaydını destekliyor.
+- 120 FPS ve üzerindeki QSV masaüstü kayıtları için Windows grafik yakalama yoluna geçildi.
+- Sabit kare hızı çıkışta uygulanır. Tekrarlanan ve düşen kareler kayıt sırasında ayrı gösterilir.
 
-120 ve 240 FPS profilleri otomatik testlerden geçti. B580 üzerinde canlı kayıt performansı henüz ölçülmedi.
+Kayıt sırasında WGC göstergesi yeni yakalama yolunun etkin olduğunu belirtir. Ekran içeriği hedef hızdan daha seyrek değiştiğinde sabit hız için kareler tekrarlanabilir. B580 üzerinde canlı performans doğrulaması bekleniyor.
 
 ## English
 
-- High frame rate QSV capture releases desktop surfaces before encoding at 120 and 240 fps.
-- System audio probing starts with a smaller buffer. Software encoding shares CPU capacity with decoding and filters.
-- Xara Cut Pro supports photo clips, camera profiles, range selection and PNG snapshots.
+- QSV desktop recording at 120 fps and above now uses Windows Graphics Capture.
+- Constant frame rate is applied at output. Repeated frames and dropped frames are reported separately during recording.
 
-The 120 and 240 fps profiles passed automated checks. Live capture performance on B580 hardware has not been measured.
+The WGC indicator identifies the active capture path. Repeats can occur when desktop updates arrive below the target rate. Live performance on B580 hardware remains unverified.
