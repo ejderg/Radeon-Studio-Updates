@@ -4,7 +4,7 @@
 
 # Xara Studio by EjderG
 
-**8.8.5 · 80805** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.8.5)
+**8.9.0 · 80900** · [Windows sürüm notları / Release notes](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.9.0)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -43,18 +43,24 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 
 **Kayıt** bölümünde ekranı veya pencereyi, çıktı klasörünü ve kare hızını seçin. **Kayıt profilleri** hazır ayarları, **Gelişmiş ayarlar** renk derinliği, anahtar kare aralığı, anlık tekrar ve otomatik durdurma seçeneklerini içerir. Ses, yayın ve kaplama ayarlarına ayrı sekmelerden ulaşabilirsiniz.
 
-Dönüştürme kuyruğunda AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1 ve SVT-AV1-Essential ile H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
+Dönüştürme kuyruğunda donanım veya yazılım kodlayıcılarıyla H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
 
-## 8.8.5 · Windows & Linux
+## Xara Studio 8.9.0 · Windows
 
-- Sıfır gecikmeli yerel Rust WASAPI mikrofon DSP zinciri eklendi; ses filtreleri açıkken kare hızı korunur.
-- Canlı yayın ses mastering zinciri sıfır ön-bakışlı gerçek zamanlı kompresör ve limiter ile yenilendi.
-- Windows ve Linux için Intel Hibrit P-çekirdek + E-çekirdek iş yükü zamanlayıcısı eklendi (AMD işlemciler doğal zamanlayıcıyı korur).
-- Renk derinliği 8-bit SDR, 10-bit SDR ve Windows DXGI 10-bit HDR olarak ayrıldı; tüm TR/EN açıklamalar ve presetler doğrulandı.
+- Xara Cut Pro’da başlıkları doğrudan önizlemede seçip düzenleyin. Bitişik klipleri Ctrl+G ile birleştirin, Ctrl+Shift+G ile ayırın.
+- Anahtar kareleri tek kare hassasiyetinde taşıyın. Ses efektlerini zaman çizelgesinde kendi sürelerine göre kırpın.
+- Anlık tekrar uygulama açıldığında otomatik başlatılabilir. Alt+F8 ile son 60 saniyeyi kaydedin. Klip süresi 15–180 saniye arasında seçilebilir.
+- Mikrofon kazancı, başlık konturları ve dışa aktarma iptali düzeltildi. Çekirdek ve bellek kullanımı donanım kapasitesine göre sınırlandırıldı.
+
+**Kullanım** · Kayıt bölümünde “Açılışta anlık tekrarı başlat” seçeneğini açın. Uygulama açıkken seçili ekran ve ses geçici disk alanında tutulur. Kısayol son tamamlanan parçaları kaydeder. Klip sınırı, yaklaşık bir saniyelik kayıt parçasına göre değişebilir.
+
+**Kurulum** · 8.9.0 mevcut Windows kurulumlarına uygulama içinden dağıtılır. [Yeni kurulum](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe) sonrasında güncellemeleri denetleyin.
 
 ## English
 
-- Added zero-latency native Rust WASAPI microphone DSP so active voice filters never stall capture FPS.
-- Replaced live mastering with zero-lookahead real-time compression and peak limiting.
-- Added Intel Hybrid P-core & E-core workload scheduling on Windows and Linux (AMD scheduling remains untouched).
-- Split Color Depth into 8-bit SDR, 10-bit SDR, and Windows DXGI 10-bit HDR; aligned all TR/EN descriptions and presets.
+- Select and edit titles directly in the Xara Cut Pro preview. Group adjacent clips with Ctrl+G and ungroup with Ctrl+Shift+G.
+- Nudge keyframes one frame at a time. Trim sound effects on the timeline using their actual durations.
+- Instant replay can start automatically when the app opens. Press Alt+F8 to save the last 60 seconds. Choose clip lengths from 15 to 180 seconds.
+- Corrected microphone gain, title outlines and export cancellation. Core and memory limits account for available hardware resources.
+
+**Getting started** · Enable “Start replay on launch” under Recording. Selected screen and audio sources are buffered on disk while the app is open. Clips use complete segments, so the boundary can vary by about one second. Install the update from the Windows app.
