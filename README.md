@@ -4,7 +4,7 @@
 
 # Xara Studio by EjderG
 
-**8.7.4 · 80704** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.7.4)
+**8.7.5 · 80705** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.7.5)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -45,19 +45,17 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 
 Dönüştürme kuyruğunda AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1 ve SVT-AV1-Essential ile H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
 
-## 8.7.4 sürüm notları
+## 8.7.5 · Windows
 
-- AMD AMF ekran kaydına `%100` sıfır-kopya VRAM yolu (`d3d11va → amf → vpp_amf`) eklendi; 8-bit (`nv12`) ve 10-bit (`p010`) renk dönüşümü ile bicubic ölçekleme PCIe'ye inmeden doğrudan GPU VRAM içinde yapılır.
-- `libsvtav1`, `libx264` ve `libx265` CPU ekran kayıtlarında `scale_d3d11` ile BGRA → NV12/P010 dönüşümü GPU içinde yapılıp indirilir; PCIe bant genişliği %62.5'e kadar düşer ve işlemcinin tamamı sıkıştırmaya kalır.
-- Windows (`SetThreadAffinityMask`) ve Linux (`sched_setaffinity`) için gerçek işletim sistemi çekirdek sabitleme (`pin_current_thread_to_core`) eklendi; boru yazıcı iş parçacığı izole çekirdeğe sabitlenerek L3 önbellek sıçramaları önlenir.
-- Motor genelinde %0 tiling, VA-API dokunulmazlığı ve 48 kHz stüdyo mikrofon gürültü önleme zinciri korundu.
+
+- Zaman çizelgesi geçiş sürelerini ve devre dışı klipleri çıktı süresiyle eşleştirir.
+- Enter ile altı saniyelik işlenmiş görüntü ve ses önizlemesi açılır.
+- Metin ve katman süreleri çift tıklamayla düzenlenebilir. SRT içe aktarmada 48 kayıt sınırı kaldırıldı.
+- Proje kaydetme, geri alma, yakınlaştırma bulanıklığı ve dar pencere yerleşimi düzeltildi.
 
 ## English
 
-Xara Studio combines screen capture, timeline editing and batch encoding. Open a recording in Xara Cut Pro, adjust clips and audio, then send the result to the processing queue. Version 8.7.4 adds 100% zero-copy AMD AMF VRAM screen capture (vpp_amf), GPU D3D11 color conversion (scale_d3d11) before DMA readback for CPU encoders (libsvtav1/libx264/libx265), and OS-level Windows/Linux thread affinity isolation for pipe writer threads while preserving zero tiling and studio 48 kHz mic noise suppression.
-
-Download the x64 installer or x86_64 AppImage above. Verify the matching SHA-256 file before use. The installer uses a local publisher certificate that may trigger a trust warning. Existing installations support signed in-app updates without an account.
-
----
-
-© 2025–2026 EjderG · [Lisans](LICENSE) · [Bileşen bildirimleri](THIRD_PARTY_NOTICES.txt)
+- Timeline timing accounts for transitions and disabled clips.
+- Press Enter for a six-second rendered preview with audio.
+- Double-click to edit text and layer timing. SRT import supports more than 48 cues.
+- Fixed project saves, undo, zoom blur and compact layouts.
