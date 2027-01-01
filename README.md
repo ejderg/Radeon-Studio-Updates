@@ -4,7 +4,7 @@
 
 # Xara Studio by EjderG
 
-**8.7.5 · 80705** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.7.5)
+**8.8.0 · 80800** · [Sürüm dosyaları / Downloads](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.8.0)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -45,17 +45,16 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 
 Dönüştürme kuyruğunda AMD AMF, NVIDIA NVENC, Intel QSV, SVT-AV1 ve SVT-AV1-Essential ile H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
 
-## 8.7.5 · Windows
+## 8.8.0 · Windows
 
-
-- Zaman çizelgesi geçiş sürelerini ve devre dışı klipleri çıktı süresiyle eşleştirir.
-- Enter ile altı saniyelik işlenmiş görüntü ve ses önizlemesi açılır.
-- Metin ve katman süreleri çift tıklamayla düzenlenebilir. SRT içe aktarmada 48 kayıt sınırı kaldırıldı.
-- Proje kaydetme, geri alma, yakınlaştırma bulanıklığı ve dar pencere yerleşimi düzeltildi.
+- Oynatma sırasında kesimler, geçişler ve ses efektleri aynı zaman çizelgesini izler. Önizleme 60 kare/sn hızına kadar çalışır.
+- Klipleri sürükleyerek sıralayın. Ctrl ve Shift ile çoklu seçim yapın. Yukarı ve aşağı oklarla kesimler arasında geçiş yapın.
+- Klip sesini bağımsız olarak kısın, susturun veya giriş ve çıkış sürelerini ayarlayın. Görsel efektleri seçili zaman aralığına uygulayın.
+- Donanım kodlaması başarısız olursa yazılım kodlayıcısı aynı video biçimini korur.
 
 ## English
 
-- Timeline timing accounts for transitions and disabled clips.
-- Press Enter for a six-second rendered preview with audio.
-- Double-click to edit text and layer timing. SRT import supports more than 48 cues.
-- Fixed project saves, undo, zoom blur and compact layouts.
+- Continuous playback includes transitions and sound effects, with previews up to 60 fps.
+- Drag clips to reorder, select multiple clips with Ctrl or Shift, and navigate cuts with the up and down arrows.
+- Adjust gain, mute and fades per clip. Apply visual effects to a selected time range.
+- Software fallback preserves the selected video codec when hardware encoding fails.
