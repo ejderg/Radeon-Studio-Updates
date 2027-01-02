@@ -4,7 +4,7 @@
 
 # Xara Studio by EjderG
 
-**8.9.0 · 80900** · [Windows sürüm notları / Release notes](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.9.0)
+**8.9.5 · 80905** · [Sürüm notları / Release notes](https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v8.9.5)
 
 Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bir masaüstü uygulamasıdır. Kaydı doğrudan Xara Cut Pro’da açabilir, düzenlenmiş videoyu çözünürlük ve kare hızı işlemleri için kuyruğa aktarabilirsiniz.
 
@@ -13,7 +13,7 @@ Xara Studio, ekran kaydı, çok katmanlı kurgu ve video dönüştürme için bi
 | Sistem | İndir | Doğrulama |
 | :--- | :--- | :--- |
 | Windows x64 | [Kurulum dosyası](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe.sha256) |
-| Linux x86_64 | [AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/Xara-Studio-v8.5.0-x86_64.AppImage) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/Xara-Studio-v8.5.0-x86_64.AppImage.sha256) |
+| Linux x86_64 | [AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.9.5/Xara-Studio-v8.9.5-x86_64.AppImage) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.9.5/Xara-Studio-v8.9.5-x86_64.AppImage.sha256) |
 
 Windows’ta kurulum dosyasını çalıştırın. Yerel yayıncı sertifikasını tanımayan sistemler güven uyarısı gösterebilir. Dosyanın özetini indirme tablosundaki değerle karşılaştırın.
 
@@ -24,9 +24,9 @@ Get-FileHash -Algorithm SHA256 .\XaraStudio-Setup-v8.5.0-Win64.exe
 Linux’ta AppImage ile SHA-256 dosyasını aynı dizine indirin. Terminalde o dizinden çalıştırın.
 
 ```bash
-sha256sum -c Xara-Studio-v8.5.0-x86_64.AppImage.sha256 &&
-chmod +x Xara-Studio-v8.5.0-x86_64.AppImage &&
-./Xara-Studio-v8.5.0-x86_64.AppImage
+sha256sum -c Xara-Studio-v8.9.5-x86_64.AppImage.sha256 &&
+chmod +x Xara-Studio-v8.9.5-x86_64.AppImage &&
+./Xara-Studio-v8.9.5-x86_64.AppImage
 ```
 
 Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap gerekmez.
@@ -45,22 +45,28 @@ Mevcut kurulumlar uygulama içinden güncellenebilir. Güncelleme için hesap ge
 
 Dönüştürme kuyruğunda donanım veya yazılım kodlayıcılarıyla H.264, HEVC ve AV1 kodlama, ONNX ile tam kare çözünürlük artırma ve RIFE kare oluşturma seçenekleri bulunur. Donanım seçenekleri sürücüye, işletim sistemine ve desteklenen piksel biçimlerine bağlıdır.
 
-## Xara Studio 8.9.0 · Windows
+## Xara Studio 8.9.5 · Windows ve Linux
 
-- Xara Cut Pro’da başlıkları doğrudan önizlemede seçip düzenleyin. Bitişik klipleri Ctrl+G ile birleştirin, Ctrl+Shift+G ile ayırın.
-- Anahtar kareleri tek kare hassasiyetinde taşıyın. Ses efektlerini zaman çizelgesinde kendi sürelerine göre kırpın.
-- Anlık tekrar uygulama açıldığında otomatik başlatılabilir. Alt+F8 ile son 60 saniyeyi kaydedin. Klip süresi 15–180 saniye arasında seçilebilir.
-- Mikrofon kazancı, başlık konturları ve dışa aktarma iptali düzeltildi. Çekirdek ve bellek kullanımı donanım kapasitesine göre sınırlandırıldı.
+- Hız ve Denge profilleri 2× Adore Renarchi ve 60 FPS kullanır. Profil kartları doğrudan ilgili ayarlara bağlandı.
+- Video analizi seçili kaynakla eşleştirildi. Bekleyen işler çıktı boyutuna ve kare hızına göre sıralanabilir.
+- Xara Cut Pro’da seçili klipleri birlikte sessize alın veya ses ayarlarını sıfırlayın. Page Up ve Page Down ile işaretler arasında geçiş yapın.
+- Linux sürümünde geçişler, ses eşitleme ve anlık tekrar güncellendi.
 
 **Kullanım** · Kayıt bölümünde “Açılışta anlık tekrarı başlat” seçeneğini açın. Uygulama açıkken seçili ekran ve ses geçici disk alanında tutulur. Kısayol son tamamlanan parçaları kaydeder. Klip sınırı, yaklaşık bir saniyelik kayıt parçasına göre değişebilir.
 
-**Kurulum** · 8.9.0 mevcut Windows kurulumlarına uygulama içinden dağıtılır. [Yeni kurulum](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe) sonrasında güncellemeleri denetleyin.
+**Linux x86_64** · [AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.9.5/Xara-Studio-v8.9.5-x86_64.AppImage) · [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.9.5/Xara-Studio-v8.9.5-x86_64.AppImage.sha256)
+
+Kurgu ve kayıt için sistemde ffmpeg ve ffprobe bulunmalı. Anlık tekrar X11Grab veya gerekli erişim izinleriyle KMSGrab kullanır. Wayland oturumlarında masaüstü ortamı genel kısayolları sınırlayabilir.
+
+**Windows** · 8.9.5 uygulama içinden dağıtılır. [Yeni kurulum](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe) sonrasında güncellemeleri denetleyin.
 
 ## English
 
-- Select and edit titles directly in the Xara Cut Pro preview. Group adjacent clips with Ctrl+G and ungroup with Ctrl+Shift+G.
-- Nudge keyframes one frame at a time. Trim sound effects on the timeline using their actual durations.
-- Instant replay can start automatically when the app opens. Press Alt+F8 to save the last 60 seconds. Choose clip lengths from 15 to 180 seconds.
-- Corrected microphone gain, title outlines and export cancellation. Core and memory limits account for available hardware resources.
+- Speed and Balanced use 2× Adore Renarchi at 60 FPS. Each profile card maps to its own settings.
+- Video analysis follows the selected source. Sort pending jobs by estimated output workload.
+- Mute or reset audio for selected clips in Xara Cut Pro. Use Page Up and Page Down to navigate markers.
+- Updated transitions, audio timing and instant replay on Linux.
 
 **Getting started** · Enable “Start replay on launch” under Recording. Selected screen and audio sources are buffered on disk while the app is open. Clips use complete segments, so the boundary can vary by about one second. Install the update from the Windows app.
+
+**Linux x86_64** · [AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.9.5/Xara-Studio-v8.9.5-x86_64.AppImage) · [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.9.5/Xara-Studio-v8.9.5-x86_64.AppImage.sha256). Install ffmpeg and ffprobe for editing and recording. Replay requires X11Grab or KMSGrab with device access. Global shortcuts depend on the desktop session.

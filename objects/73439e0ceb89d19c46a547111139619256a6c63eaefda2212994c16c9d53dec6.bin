@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+script="$(readlink -e -- "${BASH_SOURCE[0]}")" || exit 1
+HERE="$(dirname -- "$script")"
+if [[ ! -x "$HERE/radeon_studio" || ! -f "$HERE/lib/libradeon_engine_eg.so" || ! -f "$HERE/data/icudtl.dat" ]]; then
+  printf 'Xara Studio: Eksik kurulum veya çalıştırma izni yok (%s).\n' "$HERE" >&2
+  exit 1
+fi
+export LD_LIBRARY_PATH="$HERE/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export XARA_DESKTOP_ROOT="$HERE"
+if [[ -d "$HERE/runtime" ]]; then
+  export XARA_BUNDLED_RUNTIME_DIR="$HERE/runtime"
+fi
+export MESA_GLTHREAD="${MESA_GLTHREAD:-true}"
+export MESA_NO_ERROR="${MESA_NO_ERROR:-1}"
+export MESA_SHADER_CACHE_DISABLE="${MESA_SHADER_CACHE_DISABLE:-false}"
+export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
+export MALLOC_MMAP_THRESHOLD_="${MALLOC_MMAP_THRESHOLD_:-131072}"
+if [[ -z "${DRI_PRIME:-}" ]] && [[ -e /dev/dri/renderD129 ]]; then
+  for v in /sys/class/drm/card*/device/vendor; do
+    if [[ -f "$v" ]] && grep -qi "0x1002" "$v"; then
+      export DRI_PRIME=1
+      break
+    fi
+  done
+fi
+exec "$HERE/radeon_studio" "$@"

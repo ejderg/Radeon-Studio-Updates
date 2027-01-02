@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+script="$(readlink -e -- "${BASH_SOURCE[0]}")" || exit 1
+HERE="$(dirname -- "$script")"
+if [[ ! -x "$HERE/radeon_studio" || ! -f "$HERE/lib/libradeon_engine_eg.so" || ! -f "$HERE/data/icudtl.dat" ]]; then
+  printf 'Xara Studio: Eksik kurulum veya çalıştırma izni yok (%s).\n' "$HERE" >&2
+  exit 1
+fi
+appdir="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+icondir="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/256x256/apps"
+mkdir -p "$appdir" "$icondir"
+icon_entry="radeon-studio"
+if [[ -f "$HERE/radeon-studio.png" ]]; then
+  install -m 0644 "$HERE/radeon-studio.png" "$icondir/radeon-studio.png"
+fi
+launcher="$(printf '%s' "$HERE/radeon-studio" | sed -e 's/[%]/%%/g' -e 's/["`$]/\\\\&/g')"
+cat > "$appdir/radeon-studio.desktop" <<DESK
+[Desktop Entry]
+Type=Application
+Name=Xara Studio by EjderG
+X-GNOME-FullName=Xara Studio (Xaragoth's Studio) by EjderG (Copyright © 2025-2026 EjderG / Xaragoth's Studio)
+Comment=Video Encoding, AI Upscaling & Screen Recorder — All Rights Reserved
+Exec="$launcher"
+Path=$HERE
+Icon=$icon_entry
+StartupWMClass=radeon_studio
+Terminal=false
+Categories=AudioVideo;Video;Recorder;
+DESK
+chmod +x "$appdir/radeon-studio.desktop"
+command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -f -t "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor" >/dev/null 2>&1 || true
+echo "Xara Studio masaüstü menüsüne eklendi: $appdir/radeon-studio.desktop"
