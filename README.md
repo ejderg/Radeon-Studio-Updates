@@ -5,13 +5,13 @@
 <h1 align="center">Xara Studio by EjderG</h1>
 
 <p align="center">
-  <strong>Xaragoth's Studio · Xara Engine+ EG · v9.8.0 (Build 90800)</strong><br />
+  <strong>Xaragoth's Studio · Xara Engine+ EG · v9.8.1 (Build 90801)</strong><br />
   Saf Rust + Yerel Flutter AOT · Çoklu GPU Video Kodlama, Hibrit Çekirdek Motoru, Sıfır Gecikmeli Kayıt & Xara Cut Pro Çoklu-Sekans NLE<br />
   <em>Pure Rust + Native Flutter AOT · Multi-GPU Video Encoding, Hybrid Core Engine, Zero-Latency Capture & Xara Cut Pro Multi-Sequence NLE</em>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v9.8.0">Sürüm Notları / Release Notes (v9.8.0)</a> ·
+  <a href="https://github.com/ejderg/Xara-Studio-Updates/releases/tag/v9.8.1">Sürüm Notları / Release Notes (v9.8.1)</a> ·
   <a href="#kurulum--installation">Kurulum / Installation</a> ·
   <a href="#xara-cut-pro-nle">Xara Cut Pro</a> ·
   <a href="#english">English Overview</a>
@@ -34,11 +34,11 @@
 
 | Platform | İndirme / Download | Doğrulama / Checksum | Notlar |
 | :--- | :--- | :--- | :--- |
-| **Windows x64** | [XaraStudio-Setup-v8.5.0-Win64.exe](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe.sha256) | Kurulum sonrası uygulama içinden **v9.8.0**'a tek tıkla imzalı güncelleme |
-| **Linux x86_64** | [Xara-Studio-v9.8.0-x86_64.AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v9.8.0/Xara-Studio-v9.8.0-x86_64.AppImage) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v9.8.0/Xara-Studio-v9.8.0-x86_64.AppImage.sha256) | Doğrudan çalıştırılabilir; ONNX & RIFE modelleri gömülüdür |
+| **Windows x64** | [XaraStudio-Setup-v8.5.0-Win64.exe](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe.sha256) | Kurulum sonrası uygulama içinden **v9.8.1**'a tek tıkla imzalı güncelleme |
+| **Linux x86_64** | [Xara-Studio-v9.8.1-x86_64.AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v9.8.1/Xara-Studio-v9.8.1-x86_64.AppImage) | [SHA-256](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v9.8.1/Xara-Studio-v9.8.1-x86_64.AppImage.sha256) | Doğrudan çalıştırılabilir; ONNX & RIFE modelleri gömülüdür |
 
 ### Windows x64
-1. Mevcut bir Xara Studio kurulumunuz varsa uygulamayı açıp **Hakkında → Güncelle** ile doğrudan **v9.8.0** sürümüne geçebilirsiniz (RSA-SHA256 imzalı delta güncelleme; hesap gerekmez).
+1. Mevcut bir Xara Studio kurulumunuz varsa uygulamayı açıp **Hakkında → Güncelle** ile doğrudan **v9.8.1** sürümüne geçebilirsiniz (RSA-SHA256 imzalı delta güncelleme; hesap gerekmez).
 2. Yeni kurulum için kurulum dosyasını indirip özet değerini doğrulayın:
 ```powershell
 Get-FileHash -Algorithm SHA256 .\XaraStudio-Setup-v8.5.0-Win64.exe
@@ -47,9 +47,9 @@ Get-FileHash -Algorithm SHA256 .\XaraStudio-Setup-v8.5.0-Win64.exe
 ### Linux x86_64 (AppImage)
 `AppImage` ve `.sha256` dosyasını aynı klasöre indirip doğrulayın ve çalıştırın (`ffmpeg` ve `ffprobe` sistemde kurulu olmalıdır):
 ```bash
-sha256sum -c Xara-Studio-v9.8.0-x86_64.AppImage.sha256 && \
-chmod +x Xara-Studio-v9.8.0-x86_64.AppImage && \
-./Xara-Studio-v9.8.0-x86_64.AppImage
+sha256sum -c Xara-Studio-v9.8.1-x86_64.AppImage.sha256 && \
+chmod +x Xara-Studio-v9.8.1-x86_64.AppImage && \
+./Xara-Studio-v9.8.1-x86_64.AppImage
 ```
 
 ---
@@ -73,7 +73,7 @@ chmod +x Xara-Studio-v9.8.0-x86_64.AppImage && \
 
 ---
 
-## v9.8.0 Yenilikleri
+## v9.8.1 Yenilikleri
 
 - **Tek Kare Doğruluğu & Rasyonel Zaman Tabanı:** 80 ms sınırı kaldırıldı (`1–4` kare 60 FPS kesimleri + kesirli `24000/1001`–`60000/1001`), tam kare anahtarlı scrub önbelleği ve sürekli Zaman Yeniden Eşleme eklendi.
 - **Çoklu Sekans (v2) & Akıllı Senkronizasyon:** Bağımsız `16:9` / `9:16` sekanslar, iç içe kompozisyon döngü koruması, süre sabitken otomatik yayılım ve süre değiştiğinde sekans bazlı onay + tek adımlı atomik geri alma eklendi.
@@ -88,7 +88,7 @@ chmod +x Xara-Studio-v9.8.0-x86_64.AppImage && \
 
 **Xara Studio by EjderG** (*"Xara"* is short for **Xaragoth's Studio**) is a unified Pure Rust (`Xara Engine+ EG`) + Native Flutter AOT desktop production suite for **Windows x64** and **Linux x86_64**, combining multi-GPU video encoding, Hybrid P+E core scheduling, full-frame ONNX AI upscaling & RIFE frame interpolation, crash-safe zero-latency screen recording & RTMP streaming, and the multi-sequence **Xara Cut Pro** NLE.
 
-### What's New in v9.8.0
+### What's New in v9.8.1
 - **Single-Frame Accuracy & Rational Timebase:** Removed the legacy 80 ms clip floor (`1–4` frame 60 FPS cuts + fractional `24000/1001`–`60000/1001`), exact frame-indexed scrub preview cache (`Fast / Final 1:1`), and continuous forward/hold/reverse Time Remapping.
 - **Versioned Multi-Sequence Projects (v2) & Smart Sync:** Shared deduplicated Media Pool, 1-click independent `9:16` Vertical Copy, cycle-guarded nested compositions, auto-propagating same-duration edits, per-sequence duration-change approval (`90→60` / `180→120` frames) with 1-step atomic Undo, non-destructive v1 migration, and fingerprint-verified Smart Relink (`size + head SHA-256`).
 - **Unlimited (>32 / 100 / 300+) Windowed Multi-Source Render & 10-Bit Integrity:** Removed the 32-source hard cap via bounded `<=20`-decoder windows preserving transitions, music, and captions across boundaries; end-to-end 10-bit `yuv420p10le`, frozen-revision isolated multi-job deliver queue, and real 2-frame hardware encoder capability probing.
@@ -96,7 +96,7 @@ chmod +x Xara-Studio-v9.8.0-x86_64.AppImage && \
 
 ### Quick Install
 - **Windows x64:** Existing installations update directly inside the app via RSA-SHA256 signed delta channels. For fresh installs, run [XaraStudio-Setup-v8.5.0-Win64.exe](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v8.5.0/XaraStudio-Setup-v8.5.0-Win64.exe) and check for updates in-app.
-- **Linux x86_64:** Download [Xara-Studio-v9.8.0-x86_64.AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v9.8.0/Xara-Studio-v9.8.0-x86_64.AppImage) and its `.sha256`, verify with `sha256sum -c`, `chmod +x`, and launch (requires system `ffmpeg` and `ffprobe`).
+- **Linux x86_64:** Download [Xara-Studio-v9.8.1-x86_64.AppImage](https://github.com/ejderg/Xara-Studio-Updates/releases/download/v9.8.1/Xara-Studio-v9.8.1-x86_64.AppImage) and its `.sha256`, verify with `sha256sum -c`, `chmod +x`, and launch (requires system `ffmpeg` and `ffprobe`).
 
 ---
 
